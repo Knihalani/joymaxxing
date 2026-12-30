@@ -1,0 +1,99 @@
+{
+ "size": 2048,
+ "extent_m": 40000,
+ "metres_per_pixel": 19.53125,
+ "center": {
+  "lat": -2.09,
+  "lon": 29.76
+ },
+ "bounds": {
+  "west": 29.580218169470278,
+  "south": -2.2708743465914227,
+  "east": 29.939781830529725,
+  "north": -1.909125653408577
+ },
+ "height": {
+  "file": "height.png",
+  "decode": "metres = offset_m + (R*256 + G) * step_m  (R,G 0..255; B unused)",
+  "offset_m": 1364,
+  "step_m": 0.1,
+  "min_m": 1364.4,
+  "max_m": 2253.1,
+  "row0": "north",
+  "col0": "west",
+  "note": "Load without colour management: colorSpace NoColorSpace, premultiplyAlpha none, NearestFilter (decode to a float texture before filtering)."
+ },
+ "color": {
+  "file": "color.webp",
+  "colorspace": "sRGB",
+  "note": "Same grid as height"
+ },
+ "places": [
+  {
+   "name": "Zipline Muhanga hub",
+   "lat": -2.0792548,
+   "lon": 29.7803631,
+   "east_m": 2265,
+   "north_m": 1188,
+   "u": 0.55663,
+   "v": 0.4703,
+   "elev_m": 1894.5,
+   "note": "OpenStreetMap node 7184498485 \"Zipline Muhanga\""
+  },
+  {
+   "name": "Kabgayi hospital",
+   "lat": -2.103581,
+   "lon": 29.750775,
+   "east_m": -1026,
+   "north_m": -1502,
+   "u": 0.47434,
+   "v": 0.53754,
+   "elev_m": 1858.3,
+   "note": "OSM point is Kabgayi Eye Hospital, on the Kabgayi hospital campus"
+  },
+  {
+   "name": "Muhororo Hospital",
+   "lat": -1.9349622,
+   "lon": 29.6250902,
+   "east_m": -15008,
+   "north_m": 17143,
+   "u": 0.1248,
+   "v": 0.07142,
+   "elev_m": 1685.5,
+   "note": "OSM"
+  },
+  {
+   "name": "Remera-Rukoma Hospital",
+   "lat": -1.93819,
+   "lon": 29.9093031,
+   "east_m": 16609,
+   "north_m": 16786,
+   "u": 0.91523,
+   "v": 0.08034,
+   "elev_m": 1831.1,
+   "note": "OSM"
+  },
+  {
+   "name": "Gitwe Hospital",
+   "lat": -2.2475164,
+   "lon": 29.6892858,
+   "east_m": -7867,
+   "north_m": -17417,
+   "u": 0.30333,
+   "v": 0.93543,
+   "elev_m": 1692.0,
+   "note": "OSM"
+  },
+  {
+   "name": "Ruhango Provincial Hospital (Kinazi)",
+   "lat": -2.1951081,
+   "lon": 29.9061474,
+   "east_m": 16258,
+   "north_m": -11622,
+   "u": 0.90646,
+   "v": 0.79056,
+   "elev_m": 1495.2,
+   "note": "OSM"
+  }
+ ]
+}

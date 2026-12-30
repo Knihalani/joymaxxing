@@ -1,0 +1,5 @@
+[
+{"file":"height.png","title":"AWS Terrain Tiles (Terrarium), zoom 13; SRTM elevation","author":"Mapzen / Tilezen, from NASA/USGS SRTM data","source_url":"https://registry.opendata.aws/terrain-tiles/","licence":"US government public domain source (SRTM, courtesy of the U.S. Geological Survey); attribution requested"},
+{"file":"color.webp","title":"Cloud-free composite of four Sentinel-2 L2A scenes (2022-01-12, 2024-03-17, 2026-05-13, 2026-06-25)","author":"European Union, Copernicus Sentinel-2, processed by ESA; hosted by Element 84 / AWS","source_url":"https://registry.opendata.aws/sentinel-2-l2a-cogs/","licence":"Copernicus Sentinel data terms: free, full and open, including commercial use. Required credit: Contains modified Copernicus Sentinel data 2022-2026"},
+{"file":"meta.json (place positions)","title":"OpenStreetMap","author":"OpenStreetMap contributors","source_url":"https://www.openstreetmap.org/node/7184498485","licence":"ODbL 1.0, credit OpenStreetMap contributors"}
+]

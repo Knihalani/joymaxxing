@@ -1,0 +1,226 @@
+[
+ {
+  "file": "dog.glb",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_crowd.glb",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_crowd.vat.bin",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_crowd.vat.json",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_crowd_near.glb",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_crowd_near.vat.bin",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_crowd_near.vat.json",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "dog_old_coat.webp",
+  "title": "Dog",
+  "author": "LastDies (lastdies)",
+  "source_url": "https://sketchfab.com/3d-models/dog-3207e243f9bb42ffa33ee8a2c67eaeb4",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged, reshaped, re-textured and animated for this project"
+ },
+ {
+  "file": "egret.glb",
+  "title": "seagull v1",
+  "author": "Julian Johnson-Mortimer (FreddyFoxFreddy)",
+  "source_url": "https://sketchfab.com/3d-models/seagull-v1-f3fa166ff6bd4ffe8133f6f6eed74d64",
+  "licence": "CC-BY 4.0",
+  "changes": "Reshaped into an egret, recoloured, simplified, rigged and animated for this project"
+ },
+ {
+  "file": "egret_lite.glb",
+  "title": "seagull v1",
+  "author": "Julian Johnson-Mortimer (FreddyFoxFreddy)",
+  "source_url": "https://sketchfab.com/3d-models/seagull-v1-f3fa166ff6bd4ffe8133f6f6eed74d64",
+  "licence": "CC-BY 4.0",
+  "changes": "Reshaped into an egret, recoloured, simplified, rigged and animated for this project"
+ },
+ {
+  "file": "elephant.glb",
+  "title": "Elephant",
+  "author": "Felix.Barthel",
+  "source_url": "https://sketchfab.com/3d-models/elephant-6cad81c7b8354744b9c387e9b788c30d",
+  "licence": "CC-BY 4.0",
+  "changes": "Simplified, rigged and animated for this project"
+ },
+ {
+  "file": "elephant_calf.glb",
+  "title": "Elephant",
+  "author": "Felix.Barthel",
+  "source_url": "https://sketchfab.com/3d-models/elephant-6cad81c7b8354744b9c387e9b788c30d",
+  "licence": "CC-BY 4.0",
+  "changes": "Reproportioned as a calf, tusks removed, simplified, rigged and animated for this project"
+ },
+ {
+  "file": "people/boy.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/girl.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/man_afro.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/man_denim.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/man_hood.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/man_older.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/man_track.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/medic_m.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/nurse_f.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/woman_dress.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/woman_pink.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/woman_purple.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people/woman_suit.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people_clips.glb",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "people_clips.json",
+  "title": "Microsoft Rocketbox Avatar Library",
+  "author": "Microsoft (Copyright (c) 2020 Microsoft Corporation)",
+  "source_url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changes": "Simplified, merged to one material and moved to a shared skeleton"
+ },
+ {
+  "file": "rabbit.glb",
+  "title": "Rabbit",
+  "author": "Dakota.Hinkle",
+  "source_url": "https://sketchfab.com/3d-models/rabbit-073eef14ae3c4d06808498c3ba895e67",
+  "licence": "CC-BY 4.0",
+  "changes": "Re-rigged and animated for this project"
+ }
+]

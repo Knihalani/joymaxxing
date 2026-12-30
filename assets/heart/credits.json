@@ -1,0 +1,11 @@
+[
+ {
+  "file": "heart.glb",
+  "title": "3D reference organ heart-male v1.3 and blood-vasculature-male v1.3 (Visible Human)",
+  "author": "Kristen Browne and Heidi Schlehlein; HuBMAP Human Reference Atlas",
+  "source_url": "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-male/v1.3/",
+  "source_url_2": "https://cdn.humanatlas.io/digital-objects/ref-organ/blood-vasculature-male/v1.3/",
+  "licence": "CC BY 4.0",
+  "changes": "Parts fused into one surface; aorta and venae cavae trimmed; decimated. Colour, fat and muscle-fibre relief are invented for this project, not scanned."
+ }
+]

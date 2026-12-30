@@ -1,0 +1,290 @@
+{
+ "note": "Loops carry 0.25 s of matching sound at each end so encoder padding never shows. In Web Audio set source.loop = true, source.loopStart and source.loopEnd to the values here, and start(0, loopStart).",
+ "files": [
+  {
+   "file": "reef_hydrophone.mp3",
+   "kind": "loop",
+   "seconds": 32.2,
+   "channels": 1,
+   "what": "Coral reef, American Samoa: snapping shrimp and damselfish, on a hydrophone",
+   "loopStart": 0.25,
+   "loopEnd": 31.95
+  },
+  {
+   "file": "underwater_deep.mp3",
+   "kind": "loop",
+   "seconds": 30.5,
+   "channels": 2,
+   "what": "Low underwater movement, layered hydrophone recordings (edited by its author)",
+   "loopStart": 0.25,
+   "loopEnd": 30.25
+  },
+  {
+   "file": "reef_beach_waves.mp3",
+   "kind": "loop",
+   "seconds": 37.0,
+   "channels": 2,
+   "what": "Waves washing over a beach of dead coral, Great Barrier Reef",
+   "loopStart": 0.25,
+   "loopEnd": 36.75
+  },
+  {
+   "file": "crickets_serengeti.mp3",
+   "kind": "loop",
+   "seconds": 15.5,
+   "channels": 2,
+   "what": "Serengeti at night, crickets",
+   "loopStart": 0.25,
+   "loopEnd": 15.25
+  },
+  {
+   "file": "night_village_uganda.mp3",
+   "kind": "loop",
+   "seconds": 40.5,
+   "channels": 2,
+   "what": "Crickets, a distant drum, far voices: village near Kampala at night",
+   "loopStart": 0.25,
+   "loopEnd": 40.25
+  },
+  {
+   "file": "beach_waves.mp3",
+   "kind": "loop",
+   "seconds": 45.5,
+   "channels": 2,
+   "what": "Gentle waves, Priory Bay, Isle of Wight",
+   "loopStart": 0.25,
+   "loopEnd": 45.25
+  },
+  {
+   "file": "wind_grass.mp3",
+   "kind": "loop",
+   "seconds": 40.5,
+   "channels": 2,
+   "what": "Wind in grass, plain in Tierra del Fuego",
+   "loopStart": 0.25,
+   "loopEnd": 40.25
+  },
+  {
+   "file": "dawn_birds.mp3",
+   "kind": "loop",
+   "seconds": 40.5,
+   "channels": 2,
+   "what": "Dawn chorus at a pond",
+   "loopStart": 0.25,
+   "loopEnd": 40.25
+  },
+  {
+   "file": "city_street.mp3",
+   "kind": "loop",
+   "seconds": 35.5,
+   "channels": 2,
+   "what": "Busy street, Colonia Roma, Mexico City (not San Francisco)",
+   "loopStart": 0.25,
+   "loopEnd": 35.25
+  },
+  {
+   "file": "fire_crackle.mp3",
+   "kind": "loop",
+   "seconds": 35.5,
+   "channels": 1,
+   "what": "Small fire crackling in a fireplace",
+   "loopStart": 0.25,
+   "loopEnd": 35.25
+  },
+  {
+   "file": "chisels_on_stone.mp3",
+   "kind": "loop",
+   "seconds": 18.3,
+   "channels": 1,
+   "what": "Many stonecutters tapping stone, Old Montreal",
+   "loopStart": 0.25,
+   "loopEnd": 18.05
+  },
+  {
+   "file": "old_dog_panting.mp3",
+   "kind": "loop",
+   "seconds": 9.8,
+   "channels": 1,
+   "what": "An old dog panting",
+   "loopStart": 0.25,
+   "loopEnd": 9.55
+  },
+  {
+   "file": "heartbeat_adult.mp3",
+   "kind": "loop",
+   "seconds": 9.92,
+   "channels": 1,
+   "what": "Adult heart through a stethoscope (recording a0012, labelled normal)",
+   "loopStart": 0.25,
+   "loopEnd": 9.67
+  },
+  {
+   "file": "humpback_song.mp3",
+   "kind": "one-shot",
+   "seconds": 54.58,
+   "channels": 1,
+   "what": "Humpback whale song"
+  },
+  {
+   "file": "humpback_reef.mp3",
+   "kind": "one-shot",
+   "seconds": 8.52,
+   "channels": 1,
+   "what": "Humpback calls over snapping shrimp, American Samoa"
+  },
+  {
+   "file": "beluga.mp3",
+   "kind": "one-shot",
+   "seconds": 30.62,
+   "channels": 1,
+   "what": "Beluga whistles and calls"
+  },
+  {
+   "file": "elephant_rumble_1.mp3",
+   "kind": "one-shot",
+   "seconds": 4.4,
+   "channels": 1,
+   "what": "Wild African elephants, \"bee rumble\" alarm call, Kenya"
+  },
+  {
+   "file": "elephant_rumble_2.mp3",
+   "kind": "one-shot",
+   "seconds": 4.45,
+   "channels": 1,
+   "what": "Wild African elephants, calm contact rumble from the same family, Kenya"
+  },
+  {
+   "file": "elephant_rumble_serengeti.mp3",
+   "kind": "one-shot",
+   "seconds": 8.5,
+   "channels": 2,
+   "what": "One elephant rumble heard across the Serengeti at night, with crickets"
+  },
+  {
+   "file": "elephant_trumpet_zoo.mp3",
+   "kind": "one-shot",
+   "seconds": 1.15,
+   "channels": 1,
+   "what": "Short elephant trumpet, zoo, species not stated"
+  },
+  {
+   "file": "elephant_growl_zoo.mp3",
+   "kind": "one-shot",
+   "seconds": 6.4,
+   "channels": 1,
+   "what": "Same zoo elephant: long growl, then a blow"
+  },
+  {
+   "file": "crow_caws.mp3",
+   "kind": "one-shot",
+   "seconds": 4.79,
+   "channels": 1,
+   "what": "Hooded crow, eight caws"
+  },
+  {
+   "file": "crow_park.mp3",
+   "kind": "one-shot",
+   "seconds": 26.0,
+   "channels": 1,
+   "what": "Crows calling across a park"
+  },
+  {
+   "file": "dog_bark.mp3",
+   "kind": "one-shot",
+   "seconds": 1.25,
+   "channels": 1,
+   "what": "Big dog, two barks close up"
+  },
+  {
+   "file": "dogs_barking.mp3",
+   "kind": "one-shot",
+   "seconds": 17.22,
+   "channels": 2,
+   "what": "Dogs barking by a road, Anatolia"
+  },
+  {
+   "file": "dog_run_past.mp3",
+   "kind": "one-shot",
+   "seconds": 4.72,
+   "channels": 2,
+   "what": "Dog running past on a grass trail"
+  },
+  {
+   "file": "ferry_building_noon.mp3",
+   "kind": "one-shot",
+   "seconds": 73.47,
+   "channels": 1,
+   "what": "Ferry Building clock, San Francisco, striking noon"
+  },
+  {
+   "file": "wind_chimes.mp3",
+   "kind": "one-shot",
+   "seconds": 30.0,
+   "channels": 2,
+   "what": "Wind chimes, close"
+  },
+  {
+   "file": "music_morning.mp3",
+   "kind": "music",
+   "seconds": 229.18,
+   "channels": 2,
+   "what": "Orchestra. Grieg, Morning from Peer Gynt. Starts with one flute, builds to full strings within 50 s"
+  },
+  {
+   "file": "music_choir.mp3",
+   "kind": "music",
+   "seconds": 172.0,
+   "channels": 2,
+   "what": "Unaccompanied choir. Palestrina, Sicut lilium inter spinas"
+  },
+  {
+   "file": "music_old_piano.mp3",
+   "kind": "music",
+   "seconds": 141.0,
+   "channels": 2,
+   "what": "A hundred-year-old piano, played at home. Tune not identified"
+  },
+  {
+   "file": "music_brass_band.mp3",
+   "kind": "music",
+   "seconds": 159.71,
+   "channels": 2,
+   "what": "Military band. J. F. Wagner, Under the Double Eagle"
+  },
+  {
+   "file": "music_irish_harp.mp3",
+   "kind": "music",
+   "seconds": 90.0,
+   "channels": 2,
+   "what": "Irish harp improvisation on three chords"
+  },
+  {
+   "file": "music_kora.mp3",
+   "kind": "music",
+   "seconds": 95.0,
+   "channels": 2,
+   "what": "Kora, player from the Gambia, field recording"
+  },
+  {
+   "file": "music_drum_icibitiko.mp3",
+   "kind": "music",
+   "seconds": 104.12,
+   "channels": 1,
+   "what": "Icibitiko, a Bemba wedding drum, Luapula, Zambia"
+  },
+  {
+   "file": "music_kalimba.mp3",
+   "kind": "music",
+   "seconds": 95.0,
+   "channels": 1,
+   "what": "Wooden kalimba improvisation"
+  },
+  {
+   "file": "music_guitar_bach.mp3",
+   "kind": "music",
+   "seconds": 146.09,
+   "channels": 1,
+   "what": "Classical guitar. Bach, Gavotte from French Suite no. 5, BWV 816"
+  }
+ ]
+}

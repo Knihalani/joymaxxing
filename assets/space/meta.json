@@ -16,7 +16,7 @@
   "albedo": "ceres_albedo_4096.webp",
   "decode": "metres above a 482.0 x 446.0 km ellipsoid = offset_m + (R*256+G)*step_m",
   "offset_m": -7292.0,
-  "step_m": 8,
+  "step_m": 10,
   "min_m": -7291.599069367745,
   "max_m": 9465.1501955993,
   "mean_radius_m": 470000,

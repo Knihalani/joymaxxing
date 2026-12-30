@@ -1,0 +1,88 @@
+[
+ {
+  "file": "pherc1667_papyrus_*.webp",
+  "title": "PHerc. 1667, unrolled sheet, CT papyrus surface",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Rendered for this project from the 2.4 µm CT along segment 20260612121456"
+ },
+ {
+  "file": "pherc1667_ink_*.webp",
+  "title": "PHerc. 1667, detected ink",
+  "author": "Vesuvius Challenge",
+  "source_url": "https://scrollprize.org/img/firstscroll/banner-full.webp",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Resized to the papyrus grid, cut into four, scale-bar and caption areas blanked"
+ },
+ {
+  "file": "paris4_columns_*.webp",
+  "title": "PHerc. Paris. 4, segment 20231005123336, surface and ink",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Resized"
+ },
+ {
+  "file": "paris4_purple_*.webp",
+  "title": "PHerc. Paris. 4, crop containing the word for purple",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Cropped"
+ },
+ {
+  "file": "purple_2023_farritor_*.webp",
+  "title": "First word read, 2023",
+  "author": "Luke Farritor / Vesuvius Challenge; EduceLab / University of Kentucky. Cite: Parsons, Parker, Chapman, Hayashida, Seales (2023), EduceLab-Scrolls, arXiv 2304.02084",
+  "source_url": "https://scrollprize.org/firstletters",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)"
+ },
+ {
+  "file": "purple_2023_nader.webp",
+  "title": "The same passage, 2023",
+  "author": "Youssef Nader / Vesuvius Challenge; EduceLab / University of Kentucky. Cite: Parsons, Parker, Chapman, Hayashida, Seales (2023), EduceLab-Scrolls, arXiv 2304.02084",
+  "source_url": "https://scrollprize.org/firstletters",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)"
+ },
+ {
+  "file": "purple_2023_composite.webp",
+  "title": "Ink over CT papyrus, 2023",
+  "author": "Vesuvius Challenge; EduceLab / University of Kentucky. Cite: Parsons, Parker, Chapman, Hayashida, Seales (2023), EduceLab-Scrolls, arXiv 2304.02084",
+  "source_url": "https://scrollprize.org/firstletters",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Cropped"
+ },
+ {
+  "file": "photo_*.webp",
+  "title": "Photographs of the carbonised rolls PHerc. 1667 and PHerc. Paris. 4",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Resized"
+ },
+ {
+  "file": "slice_*.webp",
+  "title": "CT cross-sections",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Extracted from the volumes"
+ },
+ {
+  "file": "scroll_*.glb",
+  "title": "Outer surfaces of the rolls",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Isosurface meshed from the CT, decimated; plain dark colour is not scanned"
+ },
+ {
+  "file": "sheet_pherc1667.glb",
+  "title": "PHerc. 1667 sheet, rolled and unrolled",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Built from the segment surface grid; about 25% of rows extrapolated where no papyrus survives"
+ }
+]

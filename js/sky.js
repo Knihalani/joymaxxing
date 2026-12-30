@@ -19,7 +19,7 @@ export class Air {
     float cl(vec3 p){vec3 q=p*.105+vec3(T*.006,0.,T*.003);float w=fbm(q*.55+4.);float f=fbm(q*vec3(1.,1.,1.)*1.6+w*1.4);return smoothstep(.50-.10*(w-.5)*2.,.80,f);}
     vec3 air(vec3 n){float e=asin(clamp(dot(n,up),-1.,1.));e=(e+dip)/(1.5707963+dip);e=clamp(e,-1.,1.);vec3 t=n-up*dot(n,up);float a=acos(clamp(dot(normalize(t+1e-5),sd),-1.,1.));float k=sign(e)*sqrt(abs(e));if(e<0.)k*=.35;vec3 c=texture2D(L,vec2(a/3.14159265,k*.5+.5)).rgb;float l=dot(c,vec3(.3,.5,.2));return c*vec3(.94,.98,1.10)+vec3(.02,.012,.03)*smoothstep(.0,.2,l)*0.;}
     void main(){vec3 n=normalize(d);vec3 c=air(n);float e=dot(n,up);
-     vec2 q=vec2(atan(n.z,n.x)/6.2831853+.5,asin(clamp(n.y,-1.,1.))/3.14159265+.5);vec3 s=texture2D(st,q).rgb;s=pow(s,vec3(1.5))*1.6;float up2=smoothstep(-dip-.02,-dip+.45,e);c+=s*night*up2;c+=vec3(.010,.016,.034)*night*(.5+.5*up2);
+     vec2 q=vec2(atan(n.z,n.x)/6.2831853+.5,asin(clamp(n.y,-1.,1.))/3.14159265+.5);vec3 s=texture2D(st,q).rgb;s=pow(s,vec3(1.5))*1.6;float up2=smoothstep(-dip-.02,-dip+.45,e);c+=s*night*up2;c+=mix(vec3(.026,.045,.085),vec3(.007,.013,.036),smoothstep(-.1,.6,e))*night;
      float m=dot(n,mv);float disc=smoothstep(.99885,.99900,m);vec3 mx=normalize(cross(mv,vec3(0.,1.,0.))),my=cross(mv,mx);vec2 mu=vec2(dot(n,mx),dot(n,my))*42.;float mt=.72+.45*n3(vec3(mu*1.7,3.))-.35*smoothstep(.45,.7,n3(vec3(mu*1.1+4.,8.)));float mn=max(night,.18);c=mix(c,vec3(1.0,.96,.86)*1.25*mt*mn+c*(1.-mn),disc);c+=vec3(.55,.65,.9)*night*(pow(max(m,0.),900.)*.35+pow(max(m,0.),40.)*.045);
      float sm=dot(n,sv);vec3 S=sc*9.;c+=S*(pow(max(sm,0.),1200.)*.55+pow(max(sm,0.),90.)*.030);
      // one thin layer of cloud, lit from wherever the sun really is

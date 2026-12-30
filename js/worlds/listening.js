@@ -8,7 +8,7 @@ export const load = async (L) => { const [big, calf, env] = await Promise.all([L
 // The loudness of a real contact rumble, recorded in Kenya. It sets how heavily each ring is drawn.
 const EV = '0000000000010d102e49556749584e80773e56686f6c5a626b94728f64967b7e6a6674a55862689c74674d6c9996538589679669867ee7ffaf85ec68ba746f946aa055836b6f649a77737d8c8d7d6b9a796660b8557fae945172847e5e77586f6e66615480885d4070444a5e3c62436455414174303a747f8565610902000100';
 export default (w, a) => {
-  const y = w.you, sc = w.scene, coarse = w.game.coarse, r = rng(19); y.me.g.visible = false; w.body = new THREE.Group(); w.hear = [['crickets_serengeti', .30], ['wind_grass', .10]]; const NW = 14, SP = 24;
+  const y = w.you, sc = w.scene, coarse = w.game.coarse, r = rng(19); y.me.g.visible = false; w.body = new THREE.Group(); w.doorLift = .30; w.hear = [['crickets_serengeti', .30], ['wind_grass', .10]]; const NW = 14, SP = 24;
   const nz = (x, z) => { const f = (i, j) => { const s = sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); }, i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, A = u * u * (3 - 2 * u), C = v * v * (3 - 2 * v); return lerp(lerp(f(i, j), f(i + 1, j), A), lerp(f(i, j + 1), f(i + 1, j + 1), A), C); };
   // small, smooth ground, the same sum in both languages
   const gh = (x, z) => sin(x * .045 + 1.3) * cos(z * .038) * .9 + sin(x * .11 - z * .07) * .28 + sin(z * .19 + x * .05) * .10; const GH = 'float gh(vec2 p){return sin(p.x*.045+1.3)*cos(p.y*.038)*.9+sin(p.x*.11-p.y*.07)*.28+sin(p.y*.19+p.x*.05)*.10;}'; w.H = gh;

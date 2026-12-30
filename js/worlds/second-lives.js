@@ -12,7 +12,7 @@ const SP = [
   { n: 'Thalidomide', at: [-4.3, 5.3], h: [11, 58], a: 'Thalidomide. It did terrible harm to unborn babies.', b: 'Now it’s used to treat a blood cancer.' },
   { n: 'Sirolimus', at: [3.2, 6.6], h: [1.2, 30], a: 'Sirolimus. It stops people rejecting a new kidney.', b: 'A medical student called David Fajgenbaum had nearly died five times, of something else. He tried this one.' }];
 export default (w, a) => {
-  const y = w.you, sc = w.scene, coarse = w.game.coarse, r = rng(77); y.me.g.visible = false; w.body = new THREE.Group(); w.H = () => 0; w.hear = [['wind_grass', .12, { low: 420 }]];
+  const y = w.you, sc = w.scene, coarse = w.game.coarse, r = rng(77); y.me.g.visible = false; w.body = new THREE.Group(); w.H = () => 0; w.doorLift = .06; w.hear = [['wind_grass', .12, { low: 420 }]];
   sc.background = new THREE.Color('#02030a'); sc.environment = a.env.env; sc.environmentIntensity = .07; w.hemi.color.set('#4a5f9a'); w.hemi.groundColor.set('#120c08'); w.hemi.intensity = .30; w.sun.color.set('#8fb0ff'); w.sun.intensity = 1.5; w.sunAt.set(-7, 14, -20); w.span(9, 60); w.sun.shadow.bias = -.001; w.sun.shadow.normalBias = .02; for (const t of [a.wc, a.wn, a.wr]) t.repeat.set(1, 1);
   const CX = .34, CY = .23, WX = 2.04, WB = 1.1, WS = 6.6, U = { T: w.T, lp: { value: V() }, all: { value: 0 }, sp: { value: SP.map((s) => new THREE.Vector4(0, 0, 0, 0)) } };
   const cells = []; for (const s of [-1, 1]) for (let c = 0; c < 27; c++) for (let q = 0; q < 52; q++) cells.push([s * (2.72 + (c + .5) * CX), .9 + (q + .5) * CY]); for (let c = 0; c < 12; c++) for (let q = 0; q < 16; q++) cells.push([(c - 5.5) * CX * 1.17, .9 + (36.5 + q) * CY]); const N = cells.length; // 3,000

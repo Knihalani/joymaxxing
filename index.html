@@ -4,136 +4,151 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>joymaxxing</title>
-<meta name="description" content="A tiny planet with fifteen little worlds on it, each built around something real that gives us hope.">
-<meta name="theme-color" content="#8fd8ff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='12' fill='%236fcf52'/%3E%3Ccircle cx='12' cy='15' r='2' fill='%2323263a'/%3E%3Ccircle cx='20' cy='15' r='2' fill='%2323263a'/%3E%3Cpath d='M12 20q4 4 8 0' stroke='%2323263a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="A small planet with fifteen doorways on it. Behind each one is something real that somebody is making.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23fff' stroke='%23c9c4b4' stroke-width='.6'%3E%3Cellipse id='p' cx='16' cy='6.5' rx='3.4' ry='6'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(45 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(90 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(135 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(180 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(225 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(270 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(315 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f0b818'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<canvas id="view" tabindex="-1" aria-label="A tiny round planet you can run around on. Everything on it is also in the list."></canvas>
+<canvas id="view" tabindex="-1" aria-label="A small planet you can run around on as a rabbit. Everything on it is also in the list."></canvas>
 <div id="hud">
   <p id="near"><b></b><span></span></p>
-  <div id="pips" hidden></div>
   <p id="say" role="status"></p>
   <p id="how"></p>
   <button id="jump" aria-label="Jump"></button>
-  <div id="menu"><button id="dot" aria-label="Menu" aria-expanded="false"><i></i></button><div id="pop" inert><p id="count"></p><button id="back">Back to the planet</button><button id="sound" aria-pressed="false">Sound off</button><button id="open-list">Read the list</button></div></div>
-  <section id="story" aria-label="The true story" inert><div id="story-in"></div><div class="row"><button id="home" class="go">Back to the planet</button><button id="stay">Stay here</button></div></section>
+  <nav id="menu"><button id="dot" aria-label="Menu" aria-expanded="false"><i></i></button><div id="pop" inert><p id="count"></p><button id="back" hidden>Back to the planet</button><button id="sound" aria-pressed="false">Turn sound on</button><button id="open-list">Read about all fifteen</button></div></nav>
+  <section id="end" aria-label="More about this one" inert><b></b><a id="end-link" target="_blank" rel="noopener"></a><span id="end-how"></span></section>
   <div id="stick"><b></b></div>
 </div>
-<canvas id="still" class="on" width="2" height="2"></canvas><i id="wait"></i>
+<canvas id="still" class="on" width="2" height="2"></canvas><i id="wait" class="on"></i>
 <main id="list"><div class="wrap">
-<div class="top"><div><h1>joymaxxing</h1><p>Fifteen real things that make the future look good. Each one is also a little world you can run around in.</p></div><button id="close-list">Close</button></div>
-<div class="cards">
-<article id="rosie" data-order="0" data-name="Gamgee" data-sign="Rosie" data-tease="Build a medicine for one very good dog." data-how="Run to collect. Space to jump." data-color="#ffb01f" data-color2="#ff5d4d" data-soil="#a5dc5a" style="--c:#ffb01f">
-<p class="who">Gamgee <span>In trials</span></p>
-<h3>A medicine made for one dog</h3>
-<p>Rosie had cancer. Her person, Paul Conyngham, isn’t a biologist, but he had her tumour’s DNA read, dug through it with AI, and got scientists at UNSW in Sydney to help make an mRNA vaccine just for her. Her main tumour shrank a lot. Six weeks later at the dog park, she spotted a rabbit and jumped the fence to chase it.</p>
-<p>She’d had other treatment too, so nobody can be sure what did it, and she may not be cured. Gamgee is now running a trial for more dogs.</p>
-<p class="source"><a href="https://www.gamgee.io">Meet Gamgee</a> <a href="https://www.fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna">Rosie’s story</a></p>
+<header><h1>joymaxxing</h1><button id="close-list">Back to the planet</button></header>
+<p class="lead">Fifteen things people are making that we’re glad about.</p>
+<article id="rosie" data-order="0" data-name="Gamgee" data-tease="A dog with cancer, six weeks after her vaccine.">
+<img src="assets/doors/rosie.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Gamgee</h2>
+<p>Rosie got cancer. Her owner, Paul Conyngham, isn’t a biologist, but he had the tumour’s DNA read, went through it with AI, and got scientists at UNSW in Sydney to help make an mRNA vaccine that was only for her.</p>
+<p>Her main tumour shrank a lot. Six weeks later she saw a rabbit and went over a fence after it. She’d had other treatment as well, so nobody can say for certain what did it, and she may not be cured. Gamgee is now running a trial for more dogs.</p>
+<p class="source"><a href="https://www.gamgee.io">Gamgee</a> <a href="https://www.fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna">Rosie’s story, in Fortune</a></p></div>
 </article>
-<article id="new-cells" data-order="1" data-name="Cellino" data-sign="Cellino" data-tease="Bounce your way up to a brand new heart." data-how="Land on a cell to bounce. Steer in the air." data-color="#ff5f7a" data-color2="#ffc928" data-soil="#ffc4cc" style="--c:#ff5f7a">
-<p class="who">Cellino <span>Early days</span></p>
-<h3>New cells, grown from your own blood</h3>
-<p>Your blood cells can be turned back into cells that could become almost anything: heart, eye, brain. They’re yours, so your body should recognise them.</p>
-<p>Today that’s done by hand, one person at a time. Cellino is automating it with lasers and AI, so a blood draw could one day become a treatment for millions of people.</p>
-<p class="source"><a href="https://cellinobio.com/">Meet Cellino</a></p>
+<article id="new-cells" data-order="1" data-name="Cellino" data-tease="What a drop of blood can be turned into.">
+<img src="assets/doors/new-cells.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Cellino</h2>
+<p>Add four genes to a blood cell and it goes back to being a stem cell. From there it can become nearly anything. It’s slow, fiddly work, usually done by hand, and Cellino is building machines to do it with cameras and lasers.</p>
+<p>Japan approved the first two treatments made from cells like these in March 2026. One is sheets of heart muscle. Cellino’s own list starts elsewhere, with Parkinson’s, sight loss and worn-out knees, and the idea is to use your own cells.</p>
+<p class="source"><a href="https://cellinobio.com/">Cellino</a> <a href="https://www.nippon.com/en/news/yjj2026030600388">The approvals in Japan</a></p></div>
 </article>
-<article id="burnt-library" data-order="2" data-name="Vesuvius Challenge" data-sign="Vesuvius" data-tease="Unroll a book nobody has read for 2,000 years." data-how="Push the scroll open. Chase the letters." data-color="#ff8a3d" data-color2="#6b3fa0" data-soil="#e3c9a8" style="--c:#ff8a3d">
-<p class="who">Vesuvius Challenge <span>Happening now</span></p>
-<h3>The library that survived a volcano</h3>
-<p>In 79 AD, Vesuvius turned a whole library of scrolls to charcoal. Unroll one and it crumbles. So people around the world competed to read them from scans, without ever opening them.</p>
-<p>The first word, found in 2023 by Luke Farritor, was ΠΟΡΦΥΡΑϹ: purple. In June 2026 came the first scroll read from end to end, still rolled up. The lines you ran across are really in it.</p>
-<p class="source"><a href="https://scrollprize.org">Join the challenge</a> <a href="https://scrollprize.org/firstscroll">The first full scroll</a></p>
+<article id="burnt-library" data-order="2" data-name="Vesuvius Challenge" data-tease="A book that’s been shut since 79 AD.">
+<img src="assets/doors/burnt-library.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Vesuvius Challenge</h2>
+<p>When Vesuvius went off it cooked a whole library of scrolls. Try to unroll one and it falls to bits. The Vesuvius Challenge put X-ray scans of them online and offered prizes to anyone who could find the ink.</p>
+<p>The first word came out in 2023, found by Luke Farritor. It was “purple”. In June 2026 a team finished reading one scroll from end to end, and it’s still rolled up. The text you walked along is that one.</p>
+<p class="source"><a href="https://scrollprize.org">Vesuvius Challenge</a> <a href="https://scrollprize.org/firstscroll">The first whole scroll</a></p></div>
 </article>
-<article id="one-letter" data-order="3" data-name="Aurora Therapeutics" data-sign="Aurora" data-tease="Climb a baby’s DNA. Fix one letter." data-how="Run up the steps. Don’t look down." data-color="#a46bff" data-color2="#ff86bd" data-soil="#e2ccff" style="--c:#a46bff">
-<p class="who">Aurora Therapeutics <span>Early days</span></p>
-<h3>Rewriting a single letter</h3>
-<p>Baby KJ was born unable to clear ammonia from his blood. In about six months, a team in Philadelphia designed a gene-editing treatment for him and nobody else. He had three doses, and he grew well enough to go home.</p>
-<p>Aurora wants to make that rescue repeatable. Its founders include Jennifer Doudna and Fyodor Urnov, and it’s starting with PKU, a rare inherited disease.</p>
-<p class="source"><a href="https://www.fiercebiotech.com/biotech/baby-kj-scientist-launches-personalized-crispr-therapy-startup">About Aurora</a> <a href="https://www.chop.edu/news/worlds-first-patient-treated-personalized-crispr-gene-editing-therapy-childrens-hospital">KJ’s story</a></p>
+<article id="one-letter" data-order="3" data-name="Aurora Therapeutics" data-tease="4,503 letters. One of them is wrong.">
+<img src="assets/doors/one-letter.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Aurora Therapeutics</h2>
+<p>KJ was born with one wrong letter in a gene called CPS1, so his body couldn’t clear ammonia. Doctors in Philadelphia designed an edit for that letter, made it, checked it and gave it to him, all in about six months. He went home.</p>
+<p>Aurora is a company set up to do that again for other people. Jennifer Doudna and Fyodor Urnov are among the founders. They’re starting with an inherited disease called PKU.</p>
+<p class="source"><a href="https://www.fiercebiotech.com/biotech/baby-kj-scientist-launches-personalized-crispr-therapy-startup">About Aurora</a> <a href="https://www.chop.edu/news/worlds-first-patient-treated-personalized-crispr-gene-editing-therapy-childrens-hospital">KJ’s story, from the hospital</a></p></div>
 </article>
-<article id="big-coral" data-order="4" data-name="Coral Vita" data-sign="Coral Vita" data-tease="Swim down and wake up a reef." data-how="Swim with the arrows. Hold Space to rise." data-color="#ff7a66" data-color2="#16b5a8" data-soil="#ffe2a3" style="--c:#ff7a66">
-<p class="who">Coral Vita <span>Real today</span></p>
-<h3>Farming a reef back to life</h3>
-<p>Coral grows slowly, but a small broken piece heals fast. Coral Vita breaks coral into tiny fragments, grows them quickly on farms, then plants them on damaged reefs.</p>
-<p>They say they’ve grown more than 100,000 corals from 52 species. Their motto is “Big Coral. Big Hope.”</p>
-<p class="source"><a href="https://www.coralvita.co">Meet Coral Vita</a></p>
+<article id="big-coral" data-order="4" data-name="Coral Vita" data-tease="A reef that needs planting.">
+<img src="assets/doors/big-coral.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Coral Vita</h2>
+<p>Coral is slow, but a small broken piece of it heals fast. So Coral Vita cut coral up, grow the bits in tanks on land in the Bahamas, and plant them back on reefs that have died. When two pieces of the same coral touch, they join up.</p>
+<p>They say they’ve planted more than 100,000 so far, of 52 species. The slogan really is “Big Coral. Big Hope.”</p>
+<p class="source"><a href="https://www.coralvita.co">Coral Vita</a></p></div>
 </article>
-<article id="in-time" data-order="5" data-name="Zipline" data-sign="Zipline" data-tease="Fly blood over the hills, just in time." data-how="Steer with the arrows. Space to drop." data-color="#ff4f45" data-color2="#4cc3ff" data-soil="#c6e88a" style="--c:#ff4f45">
-<p class="who">Zipline <span>Real today</span></p>
-<h3>Blood that arrives in time</h3>
-<p>When someone is bleeding, the right blood can be hours away by road. In Rwanda, small planes fly it over the hills and drop it by parachute.</p>
-<p>Wharton researchers found that hospitals served by the drones had 51% fewer in-hospital deaths from bleeding after childbirth.</p>
-<p class="source"><a href="https://www.zipline.com">Meet Zipline</a> <a href="https://knowledge.wharton.upenn.edu/article/how-rwanda-is-using-drones-to-improve-health-care/">The Wharton study</a></p>
+<article id="in-time" data-order="5" data-name="Zipline" data-tease="Blood, by air.">
+<img src="assets/doors/in-time.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Zipline</h2>
+<p>Rwanda is all hills, and blood doesn’t keep. Zipline’s planes carry it over the top and drop it by parachute, and the plane goes home to be loaded again.</p>
+<p>Researchers at Wharton looked at hospitals that got deliveries this way. Deaths from bleeding after childbirth were down by 51%.</p>
+<p class="source"><a href="https://www.zipline.com">Zipline</a> <a href="https://knowledge.wharton.upenn.edu/article/how-rwanda-is-using-drones-to-improve-health-care/">The Wharton study</a></p></div>
 </article>
-<article id="small-world" data-order="6" data-name="A new dwarf planet" data-sign="Dwarf planet" data-tease="Line up the sky until a world falls out." data-how="Run round the big dial." data-color="#5b8cff" data-color2="#e9f3ff" data-soil="#c8d6ff" style="--c:#5b8cff">
-<p class="who">Nolan Koblischke, with Claude <span>Found in 2026</span></p>
-<h3>A small world, hiding in old photographs</h3>
-<p>Nolan Koblischke, a PhD student in Toronto, asked Claude to look for Planet Nine in public telescope data. It slid faint pictures over each other, trying up to 25,000 paths for each patch of sky, until something that was moving added up. It took just under five hours.</p>
-<p>It wasn’t Planet Nine. It was a candidate dwarf planet, 700 to 900 kilometres across. A team at MIT had found the same speck on their own.</p>
-<p class="source"><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">How it was found</a></p>
+<article id="small-world" data-order="6" data-name="A new dwarf planet" data-tease="Fifteen photographs of the same bit of sky.">
+<img src="assets/doors/small-world.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>A new dwarf planet</h2>
+<p>Nolan Koblischke, a PhD student in Toronto, asked Claude to look for Planet Nine in old public telescope pictures. It slid the pictures over each other thousands of ways until something too faint to see in any one of them added up to a dot. That took just under five hours.</p>
+<p>It wasn’t Planet Nine. It’s probably a dwarf planet, 700 to 900 kilometres across, though it still needs confirming. A team at MIT had found the same dot on their own.</p>
+<p class="source"><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">How it was found</a></p></div>
 </article>
-<article id="changing-stars" data-order="7" data-name="Matteo Paz" data-sign="1.5 million stars" data-tease="Surf a galaxy and catch what flickers." data-how="Steer into the flickering ones. Space to jump." data-color="#6a5cff" data-color2="#ffd34d" data-soil="#bfb8ff" style="--c:#6a5cff">
-<p class="who">Matteo Paz <span>Real today</span></p>
-<h3>A high schooler and 1.5 million flickers</h3>
-<p>A retired NASA telescope left behind nearly 200 billion rows of data. Matteo Paz, at high school in Pasadena, built an AI to search it for anything that flickers, pulses or fades: quasars, exploding stars, pairs of stars crossing in front of each other.</p>
-<p>It flagged 1.5 million possible new objects, and won Matteo the $250,000 top prize in the Regeneron Science Talent Search.</p>
-<p class="source"><a href="https://www.smithsonianmag.com/smart-news/high-school-student-discovers-1-5-million-potential-new-astronomical-objects-by-developing-an-ai-algorithm-180986429/">About Matteo</a> <a href="https://neowise.ipac.caltech.edu/news/neowise20250411/">From the NEOWISE team</a></p>
+<article id="changing-stars" data-order="7" data-name="Matteo Paz" data-tease="The night sky, and a torch.">
+<img src="assets/doors/changing-stars.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Matteo Paz</h2>
+<p>A NASA telescope called NEOWISE left nearly 200 billion rows of data behind when it was switched off. Matteo Paz was at high school in Pasadena when he wrote something to go through all of it, looking for anything that changes.</p>
+<p>He came out with 1.5 million possible new objects, and the $250,000 top prize in the Regeneron Science Talent Search.</p>
+<p class="source"><a href="https://www.smithsonianmag.com/smart-news/high-school-student-discovers-1-5-million-potential-new-astronomical-objects-by-developing-an-ai-algorithm-180986429/">Matteo’s story, in Smithsonian</a> <a href="https://neowise.ipac.caltech.edu/news/neowise20250411/">From the telescope’s own team</a></p></div>
 </article>
-<article id="glowing-petunia" data-order="8" data-name="Light Bio" data-sign="Light Bio" data-tease="Stand still in the dark. Trust me." data-how="Find a good spot. Then stop moving." data-color="#43e08a" data-color2="#5a3fd6" data-soil="#cdb8f0" style="--c:#43e08a">
-<p class="who">Light Bio <span>Real today</span></p>
-<h3>A flower that makes its own light</h3>
-<p>Light Bio’s Firefly Petunia carries genes from a glowing mushroom. It shines in the dark all by itself, with no battery and no special lamp, and the youngest buds shine brightest.</p>
-<p>Your eyes need five to ten minutes in the dark to see it properly. You can buy one in the United States and grow it at home.</p>
-<p class="source"><a href="https://light.bio">Meet Light Bio</a></p>
+<article id="glowing-petunia" data-order="8" data-name="Light Bio" data-tease="A garden, after dark.">
+<img src="assets/doors/glowing-petunia.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Light Bio</h2>
+<p>Light Bio took the genes that make a mushroom glow and put them in a petunia. It works all night, every night, off nothing but the plant’s own chemistry. The newest buds are the brightest.</p>
+<p>You can buy one in the United States. Give your eyes a few minutes in the dark first.</p>
+<p class="source"><a href="https://light.bio">Light Bio</a></p></div>
 </article>
-<article id="first-light" data-order="9" data-name="Science Corporation" data-sign="First light" data-tease="See the world in 378 dots. Then read." data-how="Collect the lights. Watch closely." data-color="#ffc21f" data-color2="#23263a" data-soil="#ffe9a8" style="--c:#ffc21f">
-<p class="who">Science Corporation <span>Available in Europe</span></p>
-<h3>Reading again, after going blind</h3>
-<p>Macular degeneration takes the middle of your sight: faces, clocks, words. PRIMA is a chip two millimetres wide, with 378 light-powered pixels, placed under the retina. Special glasses beam the world onto it.</p>
-<p>In its main trial, people could read more letters a year later. It isn’t the sight they lost, and it takes surgery and practice. But people are reading again. (The full colour at the end was us getting carried away.)</p>
-<p class="source"><a href="https://science.xyz">Meet Science</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41124203/">The trial</a></p>
+<article id="first-light" data-order="9" data-name="Science Corporation" data-tease="A letter on a kitchen table.">
+<img src="assets/doors/first-light.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Science Corporation</h2>
+<p>Macular degeneration takes the middle out of what you see, which is where the words are. Science make a chip with 378 pixels that sits under the retina, and a pair of glasses that sends it a picture.</p>
+<p>In the trial, 84% of people could read letters, numbers and words at home a year later. It isn’t the sight they had before, and it takes surgery and a lot of practice. The part where the whole room comes back was us.</p>
+<p class="source"><a href="https://science.xyz">Science</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41124203/">The trial</a></p></div>
 </article>
-<article id="more-afternoons" data-order="10" data-name="Loyal" data-sign="Loyal" data-tease="Take an old friend for a walk." data-how="Walk with him. He’ll keep up." data-color="#ff9a5a" data-color2="#8d5cf6" data-soil="#ffd9ae" style="--c:#ff9a5a">
-<p class="who">Loyal <span>In trials</span></p>
-<h3>More afternoons with your dog</h3>
-<p>Loyal is developing the first drugs meant to help dogs live longer, healthier lives. One of them is a daily pill for senior dogs.</p>
-<p>Its STAY study has 1,317 dogs in it, and that’s how many just ran past you. Two of the three big pieces for conditional approval are done. Nothing is approved yet.</p>
-<p class="source"><a href="https://loyal.com">Meet Loyal</a></p>
+<article id="more-afternoons" data-order="10" data-name="Loyal" data-tease="An old dog on a beach.">
+<img src="assets/doors/more-afternoons.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Loyal</h2>
+<p>Loyal is a company in San Francisco trying to get the first drug approved for making dogs live longer. The one furthest along is a pill for older dogs.</p>
+<p>There are 1,317 dogs in the trial. That’s how many came over the dune. Two of the three big parts of the application are done, and nothing is approved yet.</p>
+<p class="source"><a href="https://loyal.com">Loyal</a></p></div>
 </article>
-<article id="stone-flowers" data-order="11" data-name="Monumental Labs" data-sign="Monumental" data-tease="Smash some marble. Give a giant her nose back." data-how="Run at the marble. Hard." data-color="#ff9f6b" data-color2="#7fb8d6" data-soil="#efe6da" style="--c:#ff9f6b">
-<p class="who">Monumental Labs <span>Real today</span></p>
-<h3>Robots bringing back stone flowers</h3>
-<p>Buildings used to be covered in carved leaves, faces and roses. It got too expensive, so we stopped. Monumental Labs has robots do the rough cutting, and people finish it by hand.</p>
-<p>For the Frick Collection in New York they made six rosettes, more than a hundred carved brackets and a new capital, and reattached a nose. It took two months.</p>
-<p class="source"><a href="https://www.monumentallabs.co">Meet Monumental Labs</a></p>
+<article id="stone-flowers" data-order="11" data-name="Monumental Labs" data-tease="A block of marble and a hammer.">
+<img src="assets/doors/stone-flowers.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Monumental Labs</h2>
+<p>Buildings used to have faces and leaves and roses on them. It stopped being affordable, so people stopped. At Monumental Labs in New York, robots take off most of the stone and sculptors do the last bit by hand.</p>
+<p>For the Frick Collection they made six rosettes, more than a hundred brackets and a new capital, and put a nose back on. It took two months.</p>
+<p class="source"><a href="https://www.monumentallabs.co">Monumental Labs</a></p></div>
 </article>
-<article id="listening" data-order="12" data-name="Earth Species Project" data-sign="Earth Species" data-tease="Learn to say hello to an elephant." data-how="Run through the notes to sing them back." data-color="#ff8a4c" data-color2="#3d6fe0" data-soil="#ffcf8a" style="--c:#ff8a4c">
-<p class="who">Earth Species Project <span>Happening now</span></p>
-<h3>Learning to listen to everyone else</h3>
-<p>More than eight million species share this planet, and we understand the language of one. Earth Species Project is a nonprofit using AI to change that, with crows, beluga whales, elephants and more.</p>
-<p>This year, with ElephantVoices, they showed that a computer can often tell what a herd is doing just from how its voices join together.</p>
-<p class="source"><a href="https://www.earthspecies.org">Meet Earth Species Project</a> <a href="https://www.discoverwildlife.com/animal-facts/mammals/african-elephant-choruses">The elephant study</a></p>
+<article id="listening" data-order="12" data-name="Earth Species Project" data-tease="An elephant calf who’s lost her mum.">
+<img src="assets/doors/listening.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Earth Species Project</h2>
+<p>Elephants talk in rumbles that are mostly too low for us, and that carry for about six miles. A study in 2024 found they seem to call each other by something like a name.</p>
+<p>Earth Species Project is a nonprofit building AI to work out what animals are saying. They’ve been working on elephants, crows and beluga whales.</p>
+<p class="source"><a href="https://www.earthspecies.org">Earth Species Project</a> <a href="https://www.discoverwildlife.com/animal-facts/mammals/african-elephant-choruses">Their elephant work</a> <a href="https://www.nature.com/articles/s41559-024-02420-w">The study about names</a></p></div>
 </article>
-<article id="second-lives" data-order="13" data-name="Every Cure" data-sign="Every Cure" data-tease="The cure is in the cupboard. Find who it’s for." data-how="Pick up a medicine. The thread glows when you’re close." data-color="#2f9bff" data-color2="#ffc928" data-soil="#bfe3ff" style="--c:#2f9bff">
-<p class="who">Every Cure <span>Happening now</span></p>
-<h3>The cure might already be in the cupboard</h3>
-<p>As a young doctor, David Fajgenbaum was dying of Castleman disease. The answer was sirolimus, a medicine already sitting on pharmacy shelves for transplant patients. That was more than eleven years of remission ago.</p>
-<p>He co-founded Every Cure, a nonprofit using AI to look for the matches everyone else missed. Around 18,000 diseases are known, and only about 4,000 have an approved treatment.</p>
-<p class="source"><a href="https://everycure.org">Meet Every Cure</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6763220">The sirolimus paper</a> <a href="https://en.wikipedia.org/wiki/Drug_repositioning">More second lives</a></p>
+<article id="second-lives" data-order="13" data-name="Every Cure" data-tease="A pharmacy with 3,000 drawers.">
+<img src="assets/doors/second-lives.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>Every Cure</h2>
+<p>David Fajgenbaum was a medical student when he nearly died, five times, of something called Castleman disease. What worked in the end was a transplant drug that was already on the shelf. He’s been in remission for more than eleven years.</p>
+<p>He helped start Every Cure to check the rest of the shelf: about 3,000 medicines against 22,000 diseases. They have 19 projects going.</p>
+<p class="source"><a href="https://everycure.org">Every Cure</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6763220">The paper about the drug</a></p></div>
 </article>
-<article id="lanterns" data-order="14" data-name="JoyCon" data-sign="JoyCon" data-tease="Wake up a whole city." data-how="High-five somebody." data-color="#ff4f93" data-color2="#ffc928" data-soil="#ffc7dd" style="--c:#ff4f93">
-<p class="who">JoyCon <span>16 and 17 January 2027</span></p>
-<h3>A theme park made of people</h3>
-<p>For two days in San Francisco, 200 people build “rides” for each other, then slip out into the city and give small wonders away to strangers.</p>
-<p>Nobody knows how many people it takes to wake a whole city up. In yours, it took one.</p>
-<p class="source"><a href="https://joyconsf.com">Go to JoyCon</a></p>
+<article id="lanterns" data-order="14" data-name="JoyCon" data-tease="San Francisco, with a red balloon.">
+<img src="assets/doors/lanterns.webp" alt="" loading="lazy" width="160" height="100">
+<div><h2>JoyCon</h2>
+<p>Two hundred people get together in San Francisco for two days and build rides for each other, then go out and do nice things to strangers. It’s on January 16th and 17th, 2027.</p>
+<p class="source"><a href="https://joyconsf.com">JoyCon</a></p></div>
 </article>
-</div>
-<footer><p>The worlds are make-believe. The stories are real and link to their sources, though some claims are the organisations’ own. Medical work is described here, not recommended.</p><button id="reset">Forget where I’ve been</button></footer>
+<footer><p>The people and the companies are real. The worlds are how we pictured them. Some of the numbers are the companies’ own, and none of this is medical advice.</p>
+<details><summary>Where everything came from</summary><dl>
+<dt>Animals</dt><dd>Labrador by LastDies. Elephants by Felix.Barthel. Rabbit by Dakota.Hinkle. Green turtle by DigitalLife3D. Humpback by Allie2k. The egret started as a gull by Julian Johnson-Mortimer. All CC BY, changed to fit.</dd>
+<dt>Plants</dt><dd>Petunias by Marianne Goudriaan, CC BY. The meadow is ours.</dd>
+<dt>People</dt><dd>Microsoft Rocketbox avatars, used under the <a href="assets/creatures/people/LICENSE.txt">MIT licence</a>.</dd>
+<dt>The heart</dt><dd>Kristen Browne and Heidi Schlehlein for HuBMAP and the NIH, CC BY. The colour, fat and fibres are ours.</dd>
+<dt>The reef</dt><dd>Coral scans from the Smithsonian. Fish and rock from various makers, listed in <a href="assets/coral/credits.json">this file</a>.</dd>
+<dt>The scroll</dt><dd>Images and text from the Vesuvius Challenge and EduceLab, for non-commercial use.</dd>
+<dt>Sculpture</dt><dd>Scans from Three D Scans.</dd>
+<dt>Rwanda</dt><dd>Contains modified Copernicus Sentinel data 2022 to 2026. Heights from Copernicus. Roads and buildings © OpenStreetMap contributors.</dd>
+<dt>San Francisco</dt><dd>Building shapes and heights from DataSF.</dd>
+<dt>Space</dt><dd>Star maps, Ceres, Pluto and the WISE sky from NASA, JPL-Caltech and their partners. The photographs in the dwarf planet world are five real frames from TESS, each used three times with noise added, and the moving dot is drawn on.</dd>
+<dt>Elephant voices</dt><dd>Rumbles from recordings published in PLOS ONE, CC BY.</dd>
+<dt>Sound</dt><dd>Most of it from freesound.org under CC0. Palestrina sung by the Tudor Consort, CC BY. Heartbeat from an open dataset, ODC BY. The full list is <a href="assets/audio/credits.json">here</a>.</dd>
+<dt>Surfaces and skies</dt><dd>Poly Haven, CC0.</dd>
+<dt>Type</dt><dd>Bagel Fat One, Gabarito and Libre Caslon, SIL Open Font Licence.</dd>
+<dt>Code</dt><dd>Built with three.js, MIT.</dd>
+</dl></details>
+<button id="reset">Start again from the beginning</button></footer>
 </div></main>
 <script type="module" src="js/main.js"></script>
 </body>

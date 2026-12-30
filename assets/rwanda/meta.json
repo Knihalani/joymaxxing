@@ -1,7 +1,7 @@
 {
- "size": 1536,
+ "size": 2048,
  "extent_m": 40000,
- "metres_per_pixel": 26.041666666666668,
+ "metres_per_pixel": 19.53125,
  "center": {
   "lat": -2.09,
   "lon": 29.76
@@ -16,9 +16,9 @@
   "file": "height.png",
   "decode": "metres = offset_m + (R*256 + G) * step_m  (R,G 0..255; B unused)",
   "offset_m": 1364,
-  "step_m": 0.2,
-  "min_m": 1364.5,
-  "max_m": 2253.2,
+  "step_m": 0.1,
+  "min_m": 1364.4,
+  "max_m": 2253.1,
   "row0": "north",
   "col0": "west",
   "note": "Load without colour management: colorSpace NoColorSpace, premultiplyAlpha none, NearestFilter (decode to a float texture before filtering)."
@@ -26,8 +26,7 @@
  "color": {
   "file": "color.webp",
   "colorspace": "sRGB",
-  "size": 2048,
-  "note": "Same extent as height, 2048 px"
+  "note": "Same grid as height"
  },
  "places": [
   {
@@ -38,7 +37,7 @@
    "north_m": 1188,
    "u": 0.55663,
    "v": 0.4703,
-   "elev_m": 1894.7,
+   "elev_m": 1894.5,
    "note": "OpenStreetMap node 7184498485 \"Zipline Muhanga\""
   },
   {
@@ -49,7 +48,7 @@
    "north_m": -1502,
    "u": 0.47434,
    "v": 0.53754,
-   "elev_m": 1858.2,
+   "elev_m": 1858.3,
    "note": "OSM point is Kabgayi Eye Hospital, on the Kabgayi hospital campus"
   },
   {
@@ -60,7 +59,7 @@
    "north_m": 17143,
    "u": 0.1248,
    "v": 0.07142,
-   "elev_m": 1684.9,
+   "elev_m": 1685.5,
    "note": "OSM"
   },
   {
@@ -71,7 +70,7 @@
    "north_m": 16786,
    "u": 0.91523,
    "v": 0.08034,
-   "elev_m": 1831.0,
+   "elev_m": 1831.1,
    "note": "OSM"
   },
   {
@@ -82,7 +81,7 @@
    "north_m": -17417,
    "u": 0.30333,
    "v": 0.93543,
-   "elev_m": 1690.7,
+   "elev_m": 1692.0,
    "note": "OSM"
   },
   {
@@ -93,9 +92,9 @@
    "north_m": -11622,
    "u": 0.90646,
    "v": 0.79056,
-   "elev_m": 1494.7,
+   "elev_m": 1495.2,
    "note": "OSM"
   }
  ],
- "places_note": "Kabgayi is reported as the first and most frequent delivery point from the Muhanga hub (Gavi 2016, NPR 2026). The other hospitals are real district hospitals within the hub range, but no source was found naming them as customers: do not state it on screen without checking."
+ "places_note": "Kabgayi is reported as the first delivery point from the Muhanga hub (Gavi 2016) and still a main one (NPR 2026). The other hospitals are real and within the hub range, but no source was found naming them as customers: do not state it on screen without checking."
 }

@@ -1,126 +1,45 @@
-// The conductor: walking, waking flowers, telling stories, bringing the morning.
-import { World } from './world.js';
-import { Stage } from './toys/stage.js';
+// The conductor: moves you between the planet and its worlds, and keeps score.
+import { THREE, V, PAL, noodle, group, mat, damp, lerp, sin, box, at } from './kit.js';
+import { Input } from './input.js';
 import { sound } from './audio.js';
+import { World } from './world.js';
+import { Hub } from './hub.js';
+import { Look } from './look.js';
 
-const $ = (id) => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const wait = (ms) => new Promise((r) => setTimeout(r, still ? Math.min(ms, 60) : ms)), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-const KEY = 'joymaxxing', memory = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })(); memory.awake ||= [];
-const setHash = (u) => { try { history.replaceState(null, '', u); } catch {} };
+const $ = (id) => document.getElementById(id), arts = [...document.querySelectorAll('article')], KEY = 'joymaxxing2', Q = new URLSearchParams(location.search);
+let memory = { done: [] }; try { memory = { ...memory, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch {} };
+const stories = arts.map((a) => ({ id: a.id, el: a, order: +a.dataset.order, ...a.dataset, done: memory.done.includes(a.id) })).sort((a, b) => a.order - b.order), by = Object.fromEntries(stories.map((s) => [s.id, s]));
+const listing = (on) => { document.body.classList.toggle('listing', on); if (on) $('list').scrollTop = 0; (on ? $('close-list') : $('open-list')).focus({ preventScroll: true }); };
+arts.forEach((a) => { const b = document.createElement('button'); b.className = 'visit'; b.textContent = 'Go there'; b.onclick = () => { listing(false); game.enter(a.id); }; a.append(b); });
 
-// The HTML is the source of truth. Each <article> is a plant.
-const entries = [...document.querySelectorAll('article[data-plant]')].map((el) => ({ el, id: el.id, title: el.querySelector('h4').textContent, ...el.dataset })).sort((a, b) => a.order - b.order);
-const N = entries.length, words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen'];
-memory.awake = memory.awake.filter((id) => entries.some((e) => e.id === id));
-const isAwake = (e) => memory.awake.includes(e.id);
-
-let world = null, mode = 'intro', cur = -1, run = 0, paused = false, told = false, started = false;
-const fast = /[?&]q=1/.test(location.search);
-try { world = new World($('garden'), entries, { still, quality: fast, onlost: () => { world = null; showList(); } }); } catch (e) { console.info('Garden unavailable, showing the list instead.', e.message); }
-
-/* ---------- labels, progress, catalogue ---------- */
-const labels = entries.map((e, i) => { const b = document.createElement('button'); b.style.setProperty('--c', e.color); e.el.style.setProperty('--c', e.color); const t = document.createElement('b'), s = document.createElement('span'); t.textContent = e.name; s.textContent = e.title; b.append(t, s); b.onclick = () => open(i); b.onfocus = () => { if (mode === 'walk' && b.matches(':focus-visible')) world.sT = world.stopFor(i); }; $('labels').append(b);
-  const p = document.createElement('button'); p.textContent = 'Play with this one'; p.onclick = () => { hideList(); open(i); }; e.el.append(p); const d = document.createElement('i'); d.style.setProperty('--c', e.color); $('petals').append(d); return b; });
-const patch = document.createElement('button'); { const t = document.createElement('b'), s = document.createElement('span'); patch.append(t, s); patch.onclick = () => morning(true); $('labels').append(patch); }
-const dress = () => { const n = memory.awake.length; entries.forEach((e, i) => { const a = isAwake(e); labels[i].classList.toggle('awake', a); e.el.classList.toggle('awake', a); $('petals').children[i].classList.toggle('on', a); }); $('count').textContent = `${n} of ${N} awake`; patch.children[0].textContent = memory.seed ? 'Yours' : 'An empty patch'; patch.children[1].textContent = memory.seed || 'Plant something hopeful';
-  sound.voices = entries.flatMap((e, i) => isAwake(e) ? [[0, 2, 4, 5, 7, 9, 1, 6, 3, 8, 10, -1, 12, -2, 11][i % 15]] : []); if (world) { world.dawnT = n >= N ? 1 : n / N * .62; sound.dawn = world.dawnT; } };
-let hintT; const hint = (t, ms = 7000) => { clearTimeout(hintT); const h = $('hint'); h.textContent = t; h.classList.remove('off'); if (ms) hintT = setTimeout(() => h.classList.add('off'), ms); };
-
-let listFrom; function showList() { listFrom = document.activeElement; $('catalogue').classList.add('on'); $('catalogue').inert = false; $('close-list').hidden = !world; if (world) $('close-list').focus({ preventScroll: true }); for (const k of ['hud', 'labels']) $(k).inert = true; }
-function hideList() { $('catalogue').classList.remove('on'); $('catalogue').inert = true; for (const k of ['hud', 'labels']) $(k).inert = false; listFrom?.focus?.({ preventScroll: true }); }
-$('open-list').onclick = showList; $('close-list').onclick = hideList; $('catalogue').inert = true;
-$('reset').onclick = () => { memory.awake = []; delete memory.wish; delete memory.seed; save(); location.hash = ''; location.reload(); };
-
-/* ---------- arriving ---------- */
-function setSound(on) { on ? sound.start() : sound.stop(); $('sound').textContent = on ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', on); }
-$('sound').onclick = () => setSound(!sound.on);
-function enter(withSound) { if (started) return; started = true; if (withSound) { setSound(true); sound.chord([0, 4, 7], .05, .3); } $('intro').classList.add('gone'); $('intro').inert = true; $('hud').hidden = false; mode = 'walk'; if (world) { world.liftT = 0; world.exposureT = 1; if (world.exposure < .6) world.exposure = .6; } setTimeout(() => $('intro').hidden = true, 1000);
-  const i = entries.findIndex((e) => '#' + e.id === location.hash); if (i >= 0) return open(i);
-  hint(memory.awake.length ? 'Welcome back. Your flowers kept growing.' : matchMedia('(pointer:coarse)').matches ? 'Drag up to walk. Touch a glowing bud to wake it.' : 'Scroll to walk. Click a glowing bud to wake it.', 12000); }
-$('enter-sound').onclick = () => enter(true); $('enter-quiet').onclick = () => enter(false);
-$('home').onclick = () => { if (world) { world.sT = 0; world.yawT = 0; } };
-$('hope').onclick = () => { const a = entries.map((e, i) => i).filter((i) => !isAwake(entries[i]) && i !== cur), pool = a.length ? a : entries.map((e, i) => i); open(pool[Math.random() * pool.length | 0]); };
-
-/* ---------- a visit: glide in, play, read, bloom ---------- */
-const field = $('field');
-const stage = new Stage($('stage'), {
-  say(t) { const p = $('prompt'); p.textContent = t; p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); },
-  done(delay) { const me = run; wait(delay * 1000).then(() => me === run && mode === 'toy' && tell()); },
-  field({ label, button, max }, go) { field.hidden = false; field.children[0].textContent = label; const i = field.children[1], b = field.children[2]; i.value = ''; i.maxLength = max; i.placeholder = label; b.textContent = button; field.onsubmit = (e) => { e.preventDefault(); field.hidden = true; go(i.value.trim()); $('stage').focus({ preventScroll: true }); }; if (matchMedia('(pointer:fine)').matches) setTimeout(() => i.focus({ preventScroll: true }), 700); return { remove() { field.hidden = true; } }; },
-  wish(w) { memory.wish = w; save(); },
-}); stage.still = still;
-
-async function open(i) {
-  if (!started) { started = true; $('intro').hidden = true; $('hud').hidden = false; }
-  if (mode === 'glide' || mode === 'toy') return; const me = ++run, e = entries[i]; cur = i; mode = 'glide'; told = false; $('hud').classList.add('off'); $('labels').classList.add('off'); setHash('#' + e.id);
-  const load = import(`./toys/${e.toy}.js`); let far = 0;
-  if (world) { far = Math.abs(world.s - world.stopFor(i)); if (far > 30) world.s = world.stopFor(i) + Math.sign(world.s - world.stopFor(i)) * 30; world.sT = world.stopFor(i); world.yawT = 0; world.liftT = 0; world.focusI = i; world.focusT = 1; world.exposureT = 1; sound.note(4, .05, 2.5); }
-  const [mod] = await Promise.all([load.catch(() => null), wait(world ? 1700 : 0)]); if (me !== run) return;
-  mode = 'toy'; const T = $('theatre'); T.hidden = false; T.classList.remove('told'); $('story').hidden = true; void T.offsetWidth; T.classList.add('on'); sound.quiet = true;
-  if (mod) { stage.open(mod.default); $('stage').focus({ preventScroll: true }); } else tell();
-  await wait(800); if (me === run && mode === 'toy') paused = true;
-}
-function tell() {
-  if (told) return; told = true; const e = entries[cur], body = $('story-body'); body.replaceChildren(...[...e.el.children].filter((c) => c.tagName !== 'BUTTON').map((c) => c.cloneNode(true))); body.querySelectorAll('a').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
-  field.hidden = true; $('story').style.setProperty('--c', e.color); $('story').hidden = false; $('story').scrollTop = 0; $('theatre').classList.add('told'); stage.panelT = 1; $('bloom').textContent = isAwake(e) ? 'Back to the garden' : 'Let it bloom'; $('story').focus({ preventScroll: true });
-}
-async function leave() {
-  if (mode !== 'toy') return; const me = ++run, i = cur, e = entries[i], fresh = told && !isAwake(e); mode = 'return'; paused = false; sound.quiet = false; $('theatre').classList.remove('on'); setHash(location.pathname + location.search);
-  if (!world) { stage.close(); $('theatre').hidden = true; mode = 'walk'; if (fresh) { memory.awake.push(e.id); save(); dress(); } return showList(); }
-  await wait(650); if (me !== run) return; $('theatre').hidden = true; stage.close();
-  if (fresh) { memory.awake.push(e.id); save(); const p = world.plants[i], n = memory.awake.length; p.bloomT = 1; setTimeout(() => world?.burst(p), still ? 0 : 500); sound.chord([0, 2, 4, 7, 9].map((k) => k + n % 5), .08, .14); await wait(350); dress(); gifts(true); $('hud').classList.remove('off');
-    hint(n === N ? 'That’s all of them. Look at the sky.' : n === 1 ? 'Awake. It will stay that way when you come back.' : [`${words[n] || n} awake. The sky is a little lighter.`, `${words[n] || n} awake. Can you see further now?`, `${words[n] || n} awake. ${words[N - n] || N - n} to go.`][n % 3]); await wait(n === N ? 4200 : 3600); }
-  if (me !== run) return; world.focusT = 0; mode = 'walk'; $('hud').classList.remove('off'); $('labels').classList.remove('off'); labels[i].focus({ preventScroll: true, focusVisible: false });
-  if (fresh && memory.awake.length === N) { world.sT = world.length; await wait(7000); if (mode === 'walk') morning(); }
-}
-$('skip').onclick = () => { tell(); const me = run; let n = 0; const iv = setInterval(() => { if (me !== run || stage.isDone || n++ > 40) return clearInterval(iv); stage.toy?.assist?.(); }, 140); }; $('leave').onclick = leave; $('bloom').onclick = leave;
-$('again').onclick = () => { const i = cur; told = false; const T = $('theatre'); T.classList.remove('told'); $('story').hidden = true; import(`./toys/${entries[i].toy}.js`).then((m) => { stage.close(); stage.open(m.default); $('stage').focus({ preventScroll: true }); }); };
-
-// Some things you wake come along with you.
-async function gifts(now) {
-  if (!world) return; const has = (id) => memory.awake.includes(id); world.guests.planet = has('small-world'); world.guests.plane = has('in-time');
-  if (has('lanterns') && !world.lanterns.length) { world.lanternField(); if (memory.wish) { const z = -150; world.lanterns.push({ mine: true, p: [-15, now ? 3 : 15, z], rise: now ? 13 : 0, born: world.t, s: 2.7, v: .09, o: 1, c: [1.1, .52, .18] }); } }
-  if (has('rosie') && !world.dogTex) { const { dogSheet } = await import('./toys/dog.js'); world?.setDog(dogSheet()); }
+class Game {
+  constructor() {
+    const c = $('view'), r = this.r = new THREE.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' }); this.coarse = matchMedia('(pointer:coarse)').matches; this.calm = matchMedia('(prefers-reduced-motion:reduce)').matches; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.05; this.look = new Look(r, this.coarse); this.cam = new THREE.PerspectiveCamera(52, 1, .15, 2000); this.scale = 1; this.q = !Q.has('q');
+    const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 d;void main(){float y=normalize(d).y;vec3 c=mix(vec3(.62,.58,.42),vec3(.62,.84,1.),smoothstep(-.3,.35,y));gl_FragColor=vec4(c*.9,1.);}' }))); for (const [x, y, z, s, k] of [[6, 13, 5, 3.4, 9], [-9, 9, -4, 2.4, 5], [2, 9, -12, 4, 2.5]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(s, .4, s), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); m.rotateX(Math.PI / 2); es.add(m); } const pm = new THREE.PMREMGenerator(r); this.env = pm.fromScene(es, .03).texture; pm.dispose();
+    this.input = new Input(c); this.arrow = group(noodle([[-.26, 0, -.2], [0, 0, .16], [.26, 0, -.2]], .075, '#ffffff', { glow: .9, tension: .05 }), noodle([[-.26, 0, -.52], [0, 0, -.16], [.26, 0, -.52]], .055, PAL.sun, { glow: .9, tension: .05 })); this.arrow.traverse((o) => o.castShadow = o.receiveShadow = false); this.resize(); addEventListener('resize', () => this.resize()); this.hub = new Hub(this, stories); this.now = this.hub; this.hub.spawn(); this.count(); }
+  resize() { const w = innerWidth, h = innerHeight, cap = this.coarse ? 1.6e6 : 3.4e6; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2, Math.sqrt(cap / (w * h))) * this.scale); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 62 : 52; this.cam.updateProjectionMatrix(); this.fov0 = this.cam.fov; }
+  colors(id) { return [by[id].color, by[id].color2]; }
+  say(s) { const p = $('say'); if (p.dataset.s === (s || '')) return; p.dataset.s = s || ''; p.classList.toggle('on', !!s); if (s) p.textContent = s; }
+  pips(n, of) { const p = $('pips'); p.hidden = !of; if (of > 15) p.innerHTML = `<b>${n.toLocaleString('en')}</b> of ${of.toLocaleString('en')}`; else p.innerHTML = Array.from({ length: of || 0 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join(''); }
+  title(s) { const t = $('sign'); t.classList.toggle('on', !!s); if (s) { t.querySelector('b').textContent = s.name; t.querySelector('span').textContent = s.done ? 'Go back in any time' : s.tease; t.style.setProperty('--c', s.color); } if (this.moved) this.say(null); }
+  count() { const n = memory.done.length; $('count').textContent = n ? `${n} of 15 worlds` : '15 worlds to find'; sound.level = n; }
+  iris(mid) { if (this.busy) return; this.busy = true; const i = $('iris'); i.classList.add('shut'); sound.whoosh(500, .5); setTimeout(async () => { try { await mid(); } catch (e) { console.error(e); } requestAnimationFrame(() => requestAnimationFrame(() => { i.classList.remove('shut'); sound.whoosh(1400, .5); setTimeout(() => this.busy = false, 350); })); }, 430); }
+  enter(id) { if (this.now.id === id) return; this.iris(async () => { const m = await import(`./worlds/${id}.js`); const old = this.now; this.close(); this.title(null); this.say(null); this.pips(0, 0); this.now = new World(this, id, m.default); if (old !== this.hub) old.dispose(); document.body.classList.add('away'); $('where').textContent = by[id].name; this.now.go(.016, { x: 0, y: 0, turn: 0, tilt: 0 }); sound.night = 1; this.hint(by[id].how); history.replaceState?.(null, '', location.pathname + location.search); }); }
+  hint(s) { $('how').textContent = s || ''; $('how').classList.toggle('on', !!s); clearTimeout(this.ht); this.ht = setTimeout(() => $('how').classList.remove('on'), 9000); }
+  leave() { if (this.now === this.hub) return; const id = this.now.id; this.iris(() => { this.now.dispose(); this.now = this.hub; this.cam.fov = this.fov0; this.cam.updateProjectionMatrix(); this.close(); this.say(null); this.pips(0, 0); this.hint(''); document.body.classList.remove('away'); this.hub.spawn(id); this.hub.go(.016, { x: 0, y: 0, turn: 0, tilt: 0 }); const p = this.hub.places.find((q) => q.story?.id === id); if (by[id].done && !p.done) setTimeout(() => { this.hub.wake(p); sound.chord([0, 2, 4, 5, 7, 9], .1); if (memory.done.length === 15) this.say('That’s all fifteen. The planet feels lighter. Try jumping.'); }, 900); }); }
+  won(id, wait) { setTimeout(() => this.pips(0, 0), 1800); sound.chord([0, 2, 4, 5, 7, 9, 10], .1, .09); if (!memory.done.includes(id)) memory.done.push(id); by[id].done = true; save(); this.count(); const w = this.now; setTimeout(() => { if (this.now === w) this.open(id); }, wait * 1000); }
+  open(id) { const a = by[id].el, s = $('story'); $('story-in').innerHTML = [...a.children].filter((c) => !c.matches('button')).map((c) => c.outerHTML).join(''); s.style.setProperty('--c', by[id].color); s.classList.add('on'); s.inert = false; document.body.classList.add('told'); this.say(null); }
+  close() { $('story').classList.remove('on'); $('story').inert = true; document.body.classList.remove('told'); }
+  guide(dt) { const w = this.now, a = this.arrow; let g = w.won ? null : w.aim?.(); const y = w.you; if (!g || y.frozen || w.noArrow) { a.visible = false; return; } if (a.parent !== w.scene) w.scene.add(a); const d = g.distanceTo(y.p); a.visible = d > (w === this.hub ? 7 : 4.5); const up = y.up, to = V().subVectors(g, y.p); if (!w.fly3) to.addScaledVector(up, -to.dot(up)); if (to.lengthSq() < .01) return; to.normalize(); this.ad = (this.ad || to.clone()).lerp(to, damp(9, dt)).normalize(); a.position.copy(y.p).addScaledVector(this.ad, 1.7 + sin(this.T * 5) * .12).addScaledVector(up, w.fly3 ? .5 : .25); a.up.copy(up); a.lookAt(a.position.clone().add(this.ad)); }
+  frame(dt) { this.T = (this.T || 0) + dt; if (document.body.classList.contains('listing')) return; const i = this.input.read(); if (!this.moved && (i.x || i.y)) { this.moved = true; setTimeout(() => { if (this.now === this.hub) this.say(null); }, 1200); } const w = this.now; w.go(dt, i); this.guide(dt); if (this.now !== w) return; w.render ? w.render(this.r, w.scene, this.cam) : this.look.draw(w.scene, this.cam, w.look, this.T); }
+  tune(ms) { if (!this.q || document.hidden) return; this.ms = lerp(this.ms || 14, ms, .05); this.tn = (this.tn || 0) + 1; if (this.tn < 90) return; if (this.ms > 23 && this.scale > .55) { this.scale *= .85; this.tn = 0; this.resize(); } else if (this.ms < 13 && this.scale < 1 && !this.up) { this.scale = Math.min(1, this.scale * 1.12); this.up = true; this.tn = 0; this.resize(); } }
 }
 
-/* ---------- morning ---------- */
-function morning(early) { const all = memory.awake.length === N; $('morning-title').textContent = all ? 'Good morning.' : 'One patch of soil left'; $('morning-text').textContent = all ? 'All fifteen are awake, so the sun came up. There’s one patch of soil left, by the water. What gives you hope?' : 'What gives you hope? Plant it here, by the water.'; $('seed').value = memory.seed || ''; $('morning').hidden = false; $('labels').classList.add('off'); $('hud').classList.add('off'); mode = 'morning'; $('morning-title').focus({ preventScroll: true }); if (world) world.sT = world.length; if (all && !early) sound.chord([0, 2, 4, 5, 7, 9, 12, 14], .08, .22); }
-const closeMorning = () => { $('morning').hidden = true; $('labels').classList.remove('off'); $('hud').classList.remove('off'); mode = 'walk'; };
-$('stay').onclick = closeMorning;
-$('plant-form').onsubmit = async (e) => { e.preventDefault(); const v = $('seed').value.trim(); if (!v) return $('seed').focus(); memory.seed = v; save(); closeMorning(); dress(); if (!world) return; const p = world.addVisitor(false); p.bloom = 0; world.focusI = world.plants.indexOf(p); world.focusT = 1; mode = 'return'; await wait(1500); p.bloomT = 1; world.burst(p); sound.chord([0, 2, 4, 7, 9, 12], .09, .15); hint(`“${v}” is growing by the water.`, 9000); await wait(4200); world.focusT = 0; mode = 'walk'; };
-
-/* ---------- walking ---------- */
-const G = $('garden'); let drag = null, vel = 0, over = -1;
-const step = (d) => { if (world && mode === 'walk') { world.sT = clamp(world.sT + d, 0, world.length); if (Math.abs(d) > .2) world.yawT *= .9; } };
-addEventListener('wheel', (e) => { if (mode !== 'walk' || $('catalogue').classList.contains('on')) return; step(clamp(e.deltaY * (e.deltaMode ? 18 : 1), -160, 160) * .022); }, { passive: true });
-const pick = (x, y) => { if (!world) return -1; let b = -1, d = 1e9; world.plants.forEach((p, i) => { const q = world.project(world.headOf(p)); if (!q || q[2] > 34) return; const r = Math.max(34, 640 / q[2]), e = Math.hypot(q[0] - x, (q[1] - y) * .8); if (e < r && q[2] < d) { d = q[2]; b = i; } }); return b; };
-const activate = (i) => i < N ? open(i) : morning(true);
-G.addEventListener('pointerdown', (e) => { if (mode !== 'walk') return; drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, yaw: world.yawT, t: e.pointerType }; vel = 0; G.setPointerCapture(e.pointerId); G.classList.add('drag'); });
-addEventListener('pointermove', (e) => { if (!world) return; world.pointer = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; if (drag) { const dy = e.clientY - drag.y; step(-dy * .035); vel = vel * .6 - dy * .035 * .4; world.yawT = clamp(drag.yaw - (e.clientX - drag.sx) * .0032, -1.25, 1.25); drag.x = e.clientX; drag.y = e.clientY; } });
-const drop = (e) => { if (!drag) return; const m = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy); drag = null; G.classList.remove('drag'); if (e.type === 'pointerup' && m < 9 && mode === 'walk') { const i = pick(e.clientX, e.clientY); if (i >= 0) activate(i); } };
-G.addEventListener('pointerup', drop); G.addEventListener('pointercancel', drop);
-addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { if ($('catalogue').classList.contains('on') && world) hideList(); else if (mode === 'toy') leave(); else if (mode === 'morning') closeMorning(); return; }
-  if (mode !== 'walk' || !world || $('catalogue').classList.contains('on') || /INPUT/.test(e.target.tagName)) return; const near = Math.round((world.sT - world.stopFor(0)) / 8.2);
-  if (e.key === 'ArrowRight') { step(world.stopFor(Math.min(near + 1, N)) - world.sT); world.yawT = 0; } else if (e.key === 'ArrowLeft') { step(world.stopFor(Math.max(near - 1, 0)) - world.sT); world.yawT = 0; } else if (e.key === 'ArrowUp') step(2.2); else if (e.key === 'ArrowDown') step(-2.2); else return; e.preventDefault(); });
-addEventListener('resize', () => { world?.resize(); }); document.addEventListener('visibilitychange', () => sound.hush(document.hidden));
-addEventListener('hashchange', () => { const i = entries.findIndex((e) => '#' + e.id === location.hash); if (i >= 0 && i !== cur && mode === 'walk') open(i); });
-
-function place() {
-  const show = mode === 'walk' && started; const spots = [...world.plants.slice(0, N).map((p, i) => [labels[i], p, world.headOf(p)]), [patch, null, world.visitor ? world.headOf(world.visitor) : world.patchAt]];
-  let best = null, bd = 1e9; const info = spots.map(([el, p, h]) => { const q = show && world.project([h[0], h[1] - (p ? .95 : world.visitor ? .8 : 0), h[2]]); const ok = q && q[2] > 2.4 && q[2] < 21 && q[0] > 20 && q[0] < innerWidth - 20; if (ok) { const d = q[2] + Math.abs(q[0] / innerWidth - .5) * 6; if (d < bd) { bd = d; best = el; } } return [el, q, ok]; });
-  const small = innerWidth < 760; for (const [el, q, ok] of info) { const on = ok && (!small || el === best); if (on) { const a = clamp((21 - q[2]) / 6, 0, 1), w = el.w ||= el.offsetWidth, x = clamp(q[0], w / 2 + 10, innerWidth - w / 2 - 10), y = clamp(q[1], 70, innerHeight - 170); el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translateX(-50%)`; el.style.opacity = a.toFixed(2); } if (el.on !== on) { el.on = on; el.classList.toggle('on', on); if (!on) el.style.opacity = 0; } }
-}
-
-/* ---------- go ---------- */
-dress(); addEventListener('load', () => labels.forEach((l) => l.w = 0)); document.fonts?.ready.then(() => labels.concat(patch).forEach((l) => l.w = 0));
-if (world) {
-  const { height, pathX } = await import('./terrain.js'); world.patchAt = [pathX(-137) + 1.7, height(pathX(-137) + 1.7, -137) + .7, -137];
-  entries.forEach((e, i) => { if (isAwake(e)) world.plants[i].bloom = world.plants[i].bloomT = 1; }); if (memory.seed) world.addVisitor(true); world.dawn = world.dawnT; world.exposureT = 1; gifts();
-  let last = performance.now(), hov = 0;
-  const frame = (now) => { requestAnimationFrame(frame); if (!world) return; const raw = now - last; last = now; if (paused || document.hidden) return; const dt = Math.min(raw / 1000, .05); if (Math.abs(vel) > .002 && !drag) { step(vel); vel *= .93; }
-    const growing = world.growSome(still ? 40 : 6); world.update(dt); world.render(); place(); if (!growing && raw < 200) world.tune(raw); if (!drag && mode === 'walk' && ++hov % 6 === 0) { const i = pick((world.pointer[0] + 1) / 2 * innerWidth, (1 - world.pointer[1]) / 2 * innerHeight); if (i !== over) { over = i; G.classList.toggle('near', i >= 0); } } };
-  requestAnimationFrame(frame);
-} else { $('intro').hidden = true; G.hidden = true; started = true; mode = 'walk'; showList(); }
-if (fast) window.__garden = { pause(v) { paused = v; }, get world() { return world; }, stage, open, leave, tell, memory, get mode() { return mode; } };
+let game; const start = () => { try { game = new Game(); } catch (e) { console.error(e); document.body.classList.add('flat', 'listing'); return; }
+  const { input } = game; const label = () => { const b = $('sound'), on = sound.on; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Sound on' : 'Sound off'; }; input.onfirst = () => { if (sound.want) sound.start(); label(); }; $('sound').onclick = () => { input.used = true; sound.want = !sound.on; sound.on ? sound.stop() : sound.start(); label(); }; label(); document.addEventListener('visibilitychange', () => sound.hush(document.hidden));
+  $('back').onclick = $('home').onclick = () => game.leave(); $('stay').onclick = $('shut').onclick = () => game.close(); $('open-list').onclick = () => listing(true); $('close-list').onclick = () => listing(false); $('reset').onclick = () => { memory = { done: [] }; save(); location.reload(); };
+  addEventListener('keydown', (e) => { if (e.code !== 'Escape') return; if (document.body.classList.contains('listing')) { if (!document.body.classList.contains('flat')) listing(false); } else game.leave(); });
+  game.say(game.coarse ? 'Drag anywhere to run. Tap to jump.' : 'Arrow keys or WASD to run. Space to jump.'); document.body.classList.add('ready'); const id = location.hash.slice(1); if (by[id]) game.enter(id);
+  let last = performance.now(); const loop = (n) => { requestAnimationFrame(loop); if (game.hold) { last = n; return; } const ms = n - last; last = n; game.tune(Math.min(ms, 60)); game.frame(Math.min(ms / 1000, .045)); }; requestAnimationFrame(loop); if (Q.has('q')) window.__joy = game; };
+Promise.race([document.fonts.load('60px "Bagel Fat One"', 'joy'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}).then(start);

@@ -8,7 +8,7 @@ const once = (k, f) => { if (!mem.has(k)) mem.set(k, f().catch((e) => { mem.dele
 export const lib = {
   r: null, clone: Skel.clone,
   glb: (p) => once(p, () => gl.loadAsync(at(p)).then((g) => { g.scene.traverse((o) => { if (o.geometry) o.geometry.keep = 1; if (o.isMesh) { o.castShadow = o.receiveShadow = true; const m = o.material; if (m.map) m.map.anisotropy = 8; } }); return g; })),
-  tex: (p, o = {}) => once(p + JSON.stringify(o), () => tl.loadAsync(at(p)).then((t) => { t.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 8; if (o.repeat) t.repeat.set(o.repeat, o.repeat); return t; })),
+  tex: (p, o = {}) => once(p + JSON.stringify(o), () => tl.loadAsync(at(p)).then((t) => { t.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 8; if (o.one) { t.format = THREE.RedFormat; } if (o.repeat) t.repeat.set(o.repeat, o.repeat); return t; })),
   json: (p) => once(p, () => fetch(at(p)).then((r) => r.json())),
   text: (p) => once(p, () => fetch(at(p)).then((r) => r.text())),
   bin: (p) => once(p, () => fetch(at(p)).then((r) => r.arrayBuffer())),

@@ -1,0 +1,41 @@
+{
+ "vertices": 1945,
+ "rows": 64,
+ "position": {
+  "type": "Float16 RGBA",
+  "byteOffset": 0,
+  "byteLength": 995840
+ },
+ "normal": {
+  "type": "Int8 RGBA (snorm)",
+  "byteOffset": 995840,
+  "byteLength": 497920
+ },
+ "clips": {
+  "gallop": {
+   "firstRow": 0,
+   "rows": 16,
+   "duration": 0.44,
+   "groundSpeed": 4.45
+  },
+  "trot": {
+   "firstRow": 16,
+   "rows": 16,
+   "duration": 0.5,
+   "groundSpeed": 1.95
+  },
+  "walk": {
+   "firstRow": 32,
+   "rows": 16,
+   "duration": 0.86,
+   "groundSpeed": 0.72
+  },
+  "idle": {
+   "firstRow": 48,
+   "rows": 16,
+   "duration": 2.0,
+   "groundSpeed": 0
+  }
+ },
+ "use": "DataTexture width=vertices height=rows, NearestFilter, no mipmaps, flipY false. In the vertex shader fetch column gl_VertexID (or the _VID attribute), rows floor(f) and floor(f)+1 (wrap inside the clip) and mix by fract(f), f = phase*rows. Positions are absolute metres, +Y up, +Z forward, feet at 0."
+}

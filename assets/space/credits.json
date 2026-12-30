@@ -1,0 +1,51 @@
+[
+ {
+  "file": "stars_4096.webp, stars_2048.exr",
+  "title": "Deep Star Maps 2020 (starmap_2020_4k)",
+  "author": "NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC",
+  "source_url": "https://svs.gsfc.nasa.gov/4851",
+  "licence": "NASA media, no copyright claimed; credit requested"
+ },
+ {
+  "file": "wise_sky_4096.webp",
+  "title": "PIA15482, Mapping the Infrared Universe: The Entire WISE Sky, Rectangular Format",
+  "author": "NASA/JPL-Caltech/UCLA",
+  "source_url": "https://images.nasa.gov/details/PIA15482",
+  "licence": "JPL image use policy: free to use with credit"
+ },
+ {
+  "file": "ceres_height_4096.png",
+  "title": "Ceres Dawn FC HAMO DTM DLR Global 60ppd Oct2016",
+  "author": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA; hosted by USGS Astrogeology",
+  "source_url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif",
+  "licence": "NASA mission data, public; credit requested"
+ },
+ {
+  "file": "ceres_albedo_4096.webp",
+  "title": "Ceres Dawn FC DLR global 20ppd Oct2015",
+  "author": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA; hosted by USGS Astrogeology",
+  "source_url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
+  "licence": "NASA mission data, public; credit requested"
+ },
+ {
+  "file": "pluto_height_2048.png",
+  "title": "Pluto New Horizons Global DEM 300m Jul2017",
+  "author": "NASA/JHUAPL/SwRI/LPI; hosted by USGS Astrogeology",
+  "source_url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif",
+  "licence": "NASA mission data, public; credit requested"
+ },
+ {
+  "file": "pluto_color_4096.webp",
+  "title": "PIA11707, Pluto Color Map",
+  "author": "NASA/JHUAPL/SwRI",
+  "source_url": "https://images.nasa.gov/details/PIA11707",
+  "licence": "JPL image use policy: free to use with credit"
+ },
+ {
+  "file": "tess_1..5.webp, tess.json",
+  "title": "TESS full-frame images, sector 44, camera 1, CCD 1, 17-18 October 2021",
+  "author": "NASA/MIT/TESS, via MAST; asteroid names from IMCCE SkyBoT",
+  "source_url": "https://registry.opendata.aws/tess/",
+  "licence": "NASA mission data, public domain; credit requested"
+ }
+]

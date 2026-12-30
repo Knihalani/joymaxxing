@@ -1,0 +1,134 @@
+{
+ "what": "Five TESS full-frame images, sector 44, camera 1, CCD 1, about 6 h apart, 1024 px crop (about 6 degrees), background subtracted, asinh stretch. Stars hold still; the listed dots are real asteroids.",
+ "pixel_scale_arcsec": 21,
+ "frames": [
+  {
+   "file": "tess_1.webp",
+   "utc": "2021-10-17T00:15:35.559",
+   "ffi": "tess2021290000858-s0044-1-1-0215-s_ffic.fits"
+  },
+  {
+   "file": "tess_2.webp",
+   "utc": "2021-10-17T06:15:36.792",
+   "ffi": "tess2021290060858-s0044-1-1-0215-s_ffic.fits"
+  },
+  {
+   "file": "tess_3.webp",
+   "utc": "2021-10-17T12:15:38.013",
+   "ffi": "tess2021290120858-s0044-1-1-0215-s_ffic.fits"
+  },
+  {
+   "file": "tess_4.webp",
+   "utc": "2021-10-17T18:15:39.222",
+   "ffi": "tess2021290180858-s0044-1-1-0215-s_ffic.fits"
+  },
+  {
+   "file": "tess_5.webp",
+   "utc": "2021-10-18T00:15:40.420",
+   "ffi": "tess2021291000858-s0044-1-1-0215-s_ffic.fits"
+  }
+ ],
+ "movers": [
+  {
+   "xy_per_frame": [
+    [
+     398.0,
+     124.0
+    ],
+    [
+     391.5,
+     116.0
+    ],
+    [
+     385.0,
+     108.0
+    ],
+    [
+     378.5,
+     100.0
+    ],
+    [
+     372.0,
+     92.0
+    ]
+   ],
+   "identification": "(219) Thusnelda"
+  },
+  {
+   "xy_per_frame": [
+    [
+     461.0,
+     447.0
+    ],
+    [
+     459.2,
+     440.8
+    ],
+    [
+     457.4,
+     434.6
+    ],
+    [
+     455.6,
+     428.4
+    ],
+    [
+     453.8,
+     422.2
+    ]
+   ],
+   "identification": "(114) Kassandra"
+  },
+  {
+   "xy_per_frame": [
+    [
+     490.0,
+     976.0
+    ],
+    [
+     490.5,
+     970.2
+    ],
+    [
+     491.0,
+     964.4
+    ],
+    [
+     491.5,
+     958.6
+    ],
+    [
+     492.0,
+     952.8
+    ]
+   ],
+   "identification": "(535) Montague"
+  },
+  {
+   "xy_per_frame": [
+    [
+     493.0,
+     250.0
+    ],
+    [
+     493.2,
+     243.8
+    ],
+    [
+     493.4,
+     237.6
+    ],
+    [
+     493.6,
+     231.4
+    ],
+    [
+     493.8,
+     225.2
+    ]
+   ],
+   "identification": "(974) Lioba"
+  }
+ ],
+ "identification_note": "Matched by position and motion against IMCCE SkyBoT computed for the TESS spacecraft (within 1 to 7 px)."
+}

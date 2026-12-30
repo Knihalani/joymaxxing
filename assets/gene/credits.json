@@ -1,0 +1,16 @@
+[
+ {
+  "file": "cps1_cds.txt",
+  "title": "Homo sapiens carbamoyl-phosphate synthase 1 (CPS1), transcript variant, NM_001875.5",
+  "author": "NCBI RefSeq",
+  "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_001875.5",
+  "licence": "NCBI places no restriction on use or distribution of GenBank/RefSeq data (public)"
+ },
+ {
+  "file": "meta.json (variant facts)",
+  "title": "Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease",
+  "author": "Musunuru, Ahrens-Nicklas et al., NEJM 2025",
+  "source_url": "https://doi.org/10.1056/NEJMoa2504747",
+  "licence": "facts cited only, no text copied"
+ }
+]

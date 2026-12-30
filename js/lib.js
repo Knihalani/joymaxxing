@@ -4,12 +4,14 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 import * as Skel from '../vendor/SkeletonUtils.js';
 const gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tl = new THREE.TextureLoader(), at = (p) => new URL('../assets/' + p, import.meta.url).href, mem = new Map();
+// some hosts don't let a page fetch the pictures packed inside a model, but will show them as images
+const probe = (async () => { const u = URL.createObjectURL(new Blob(['.'])); try { await fetch(u); } catch { gl.register((p) => { p.textureLoader = new THREE.TextureLoader(p.options.manager); return { name: 'images' }; }); } URL.revokeObjectURL(u); })();
 const once = (k, f) => { if (!mem.has(k)) mem.set(k, f().catch((e) => { mem.delete(k); throw e; })); return mem.get(k); };
 export const lib = {
   r: null, clone: Skel.clone,
   // phones can't hold fifteen worlds at once, so they keep the planet's things and let the rest go
   keep: null, pin() { this.keep = new Set(mem.keys()); }, forget() { if (this.keep) for (const k of [...mem.keys()]) if (!this.keep.has(k)) mem.delete(k); },
-  glb: (p) => once(p, () => gl.loadAsync(at(p)).then((g) => { g.scene.traverse((o) => { if (o.geometry) o.geometry.keep = 1; if (o.isMesh) { o.castShadow = o.receiveShadow = true; const m = o.material; if (m.map) m.map.anisotropy = 8; } }); return g; })),
+  glb: (p) => once(p, () => probe.then(() => gl.loadAsync(at(p))).then((g) => { g.scene.traverse((o) => { if (o.geometry) o.geometry.keep = 1; if (o.isMesh) { o.castShadow = o.receiveShadow = true; const m = o.material; if (m.map) m.map.anisotropy = 8; } }); return g; })),
   tex: (p, o = {}) => once(p + JSON.stringify(o), () => tl.loadAsync(at(p)).then((t) => { t.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 8; if (o.one) { t.format = THREE.RedFormat; } if (o.repeat) t.repeat.set(o.repeat, o.repeat); return t; })),
   json: (p) => once(p, () => fetch(at(p)).then((r) => r.json())),
   text: (p) => once(p, () => fetch(at(p)).then((r) => r.text())),

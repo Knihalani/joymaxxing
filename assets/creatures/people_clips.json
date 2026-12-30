@@ -1,0 +1,96 @@
+{
+ "use": "Every person shares these node names. Load a person, load people_clips.glb, then mixer.clipAction(clip, person.scene). Units metres, +Y up, facing +Z, feet at 0. groundSpeed is m/s for an adult; multiply by the scale of the node called rig.",
+ "clips": {
+  "idle_m": {
+   "duration": 11.667,
+   "loop": true
+  },
+  "idle_f": {
+   "duration": 11.2,
+   "loop": true
+  },
+  "look_around": {
+   "duration": 4.667,
+   "loop": true
+  },
+  "walk_m": {
+   "duration": 1.067,
+   "loop": true,
+   "groundSpeed": 1.41
+  },
+  "walk_f": {
+   "duration": 1.233,
+   "loop": true,
+   "groundSpeed": 1.268
+  },
+  "stroll": {
+   "duration": 1.5,
+   "loop": true,
+   "groundSpeed": 0.869
+  },
+  "run_m": {
+   "duration": 0.767,
+   "loop": true,
+   "groundSpeed": 3.092
+  },
+  "run_f": {
+   "duration": 0.833,
+   "loop": true,
+   "groundSpeed": 3.092
+  },
+  "wave_m": {
+   "duration": 2.8,
+   "loop": false
+  },
+  "wave_f": {
+   "duration": 5.533,
+   "loop": false
+  },
+  "cheer_both_arms": {
+   "duration": 6.75,
+   "loop": false
+  },
+  "cheer_fist_m": {
+   "duration": 4.2,
+   "loop": false
+  },
+  "cheer_fist_f": {
+   "duration": 3.15,
+   "loop": false
+  },
+  "clap": {
+   "duration": 7.0,
+   "loop": false
+  },
+  "talk": {
+   "duration": 9.267,
+   "loop": true
+  },
+  "dance": {
+   "duration": 7.4,
+   "loop": true
+  },
+  "dance_m": {
+   "duration": 7.4,
+   "loop": true
+  },
+  "look_up": {
+   "duration": 4.267,
+   "loop": true
+  },
+  "wave_up": {
+   "duration": 1.2,
+   "loop": true,
+   "note": "arm already raised, head tilted up; cross-fade in and out"
+  },
+  "kneel_arms_out": {
+   "duration": 3.0,
+   "loop": true
+  },
+  "kneel_down": {
+   "duration": 3.35,
+   "loop": false,
+   "note": "chains into kneel_arms_out"
+  }
+ }
+}

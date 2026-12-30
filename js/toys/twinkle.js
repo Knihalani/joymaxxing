@@ -1,0 +1,19 @@
+// Matteo Paz: in a sky of steady stars, find the ones that change.
+import { TAU, lerp, clamp } from './stage.js';
+export default (s) => {
+  s.say('Most of these stars are steady. A few are not. Touch the ones that change.');
+  const r = s.rng(31), stars = Array.from({ length: 420 }, () => ({ x: r() * 2 - 1, y: r() * 2 - 1, m: .7 + Math.pow(r(), 5) * 2.4, h: r() })), NV = 6; const vs = [[-.62, -.42], [.18, -.60], [.58, -.18], [-.28, .12], [.40, .44], [-.60, .52]].map(([x, y], i) => ({ x, y, f: 1.5 + i * .37, k: i, got: 0, b: 0 }));
+  let n = 0, idle = 0, boom = 0, miss = [], big = null; const pos = (p) => [p.x * Math.min(310, s.R - 20), p.y * 250], all = (p) => [p.x > 0 ? p.x * s.R : -p.x * s.L, p.y > 0 ? p.y * s.B : -p.y * s.T];
+  const make = () => { const v = s.layer(1400, 1000), c = v.getContext('2d'); for (let i = 0; i < 16000; i++) { const x = r() * 1400, b = r() < .5, y = b ? 500 + (x - 700) * .28 + (r() + r() + r() - 1.5) * 210 : r() * 1000, q = r(); c.fillStyle = `rgba(${200 + q * 55},${205 + r() * 40},${255 - q * 70},${.25 + r() * .75})`; const z = .5 + Math.pow(r(), 7) * 2.8; c.beginPath(); c.arc(x, y, z, 0, TAU); c.fill(); } return v; };
+  const hit = (x, y) => { if (s.isDone) return; let b, d = 34; for (const q of vs) { if (q.got) continue; const [X, Y] = pos(q), e = Math.hypot(X - x, Y - y); if (e < d) { d = e; b = q; } } if (!b) { miss.push([x, y, 0]); s.sound.note(-4, .03, .3); return; } b.got = 1; n++; idle = 0; s.sound.note(n + 2, .1, 2); s.say(['', 'One. Five more.', 'Two. You’re quicker than most telescopes.', 'Three. Halfway.', 'Four.', 'Five. One left.', 'He was in high school. He kept going.'][n]); if (n === NV) { big = make(); boom = .001; s.sound.chord([0, 2, 4, 5, 7, 9, 12], .08, .13); s.done(4.6); } };
+  return {
+    down: hit, assist() { const q = vs.find((v) => !v.got); if (q) hit(...pos(q)); },
+    frame(dt, c) {
+      idle += dt; s.fill([[0, '#050a24'], [.55, '#101a45'], [1, '#30285f']]);
+      if (boom) { boom = Math.min(1, boom + dt * .28); const e = 1 - Math.pow(1 - boom, 3), W = Math.max(s.R - s.L, 700) * 1.15, R = e * W; c.save(); c.beginPath(); c.arc(0, 0, R, 0, TAU); c.clip(); s.glow(0, 0, 620, '#7f7bff', .5 * e); c.rotate(s.t * .004); const k = W * (1.12 - e * .1); c.drawImage(big, -k * .7, -k * .5, k * 1.4, k); c.restore(); c.strokeStyle = `rgba(255,236,190,${1 - boom})`; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.stroke(); }
+      for (const p of stars) { const [x, y] = all(p); s.disc(x, y, p.m, p.h > .8 ? 'rgba(255,220,180,.85)' : 'rgba(214,226,255,.8)'); }
+      for (const q of vs) { const [x, y] = pos(q), a = Math.sin(s.t * q.f + q.k * 2), amp = clamp(.65 + idle * .035, .65, 1.7), z = Math.max(.25, 2.4 + a * 1.9 * amp); q.b = lerp(q.b, q.got, dt * 6); s.glow(x, y, z * 8, q.got ? '#ffd58a' : '#dfe6ff', .35 + .35 * a + q.b * .3); s.disc(x, y, z, '#fffaf0'); if (boom > .1) { q.b = Math.max(0, q.b - dt * 7); } if (q.b > .02) { c.strokeStyle = `rgba(255,213,138,${q.b})`; c.lineWidth = 2; c.beginPath(); c.arc(x, y, lerp(44, 19, q.b), 0, TAU); c.stroke(); const w = 44; c.beginPath(); for (let i = 0; i <= w; i += 2) { const Y = y + 34 - Math.sin((s.t - (w - i) * .06) * q.f + q.k * 2) * 6; i ? c.lineTo(x - w / 2 + i, Y) : c.moveTo(x - w / 2, Y); } c.stroke(); } }
+      miss = miss.filter((m) => { m[2] += dt * 2; c.strokeStyle = `rgba(214,226,255,${.5 * (1 - m[2])})`; c.lineWidth = 1.5; c.beginPath(); c.arc(m[0], m[1], 10 + m[2] * 12, 0, TAU); c.stroke(); return m[2] < 1; });
+      if (boom) { const e = 1 - Math.pow(1 - clamp(boom * 1.25), 3); c.globalAlpha = clamp(boom * 5); s.glow(0, 0, 260, '#0a1030', .9); s.text(Math.round(1500000 * e).toLocaleString('en-US'), 0, -10, 74, '#fff6df'); s.text('possible new objects', 0, 46, 26, '#dfe6ff', { italic: 1 }); c.globalAlpha = 1; }
+    } };
+};

@@ -14,14 +14,13 @@
 <body>
 <canvas id="view" tabindex="-1" aria-label="A tiny round planet you can run around on. Everything on it is also in the list."></canvas>
 <div id="hud">
-  <div class="bar l"><button id="back">Back to the planet <kbd>Esc</kbd></button><span id="where"></span><span id="count" role="status"></span></div>
-  <div class="bar r"><button id="sound" aria-pressed="false">Sound off</button><button id="open-list">List</button></div>
-  <p id="how"></p>
+  <div id="card"><b></b><span></span></div>
   <div id="pips" hidden></div>
-  <div id="sign"><b></b><span></span></div>
   <p id="say" role="status"></p>
-  <button id="jump">Jump</button>
-  <section id="story" aria-label="The true story" inert><button id="shut">Close</button><div id="story-in"></div><div class="row"><button id="home" class="go">Back to the planet</button><button id="stay">Stay a while</button></div></section>
+  <p id="how"></p>
+  <button id="jump" aria-label="Jump"></button>
+  <div id="menu"><button id="dot" aria-label="Menu" aria-expanded="false"><i></i></button><div id="pop" inert><p id="count"></p><button id="back">Back to the planet</button><button id="sound" aria-pressed="false">Sound off</button><button id="open-list">Read the list</button></div></div>
+  <section id="story" aria-label="The true story" inert><div id="story-in"></div><div class="row"><button id="home" class="go">Back to the planet</button><button id="stay">Stay here</button></div></section>
   <div id="stick"><b></b></div>
 </div>
 <div id="iris"></div>

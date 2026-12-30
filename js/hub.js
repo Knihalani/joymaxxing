@@ -80,7 +80,7 @@ export class Hub {
     // doorways
     let near = null, nd = 99, gl = null; for (const p of this.places) { const c = p.dir.dot(cp) / cp.length(); p.g.visible = c > .25; if (!p.story) continue; const a = p.dir.angleTo(up) * R; if (a < nd) { nd = a; gl = p; } if (a < 7.5) near = p; if (a < 4 && this.t - this.t0 > (this.out === p.story.id ? 1.6 : .2)) { const q = p.g.worldToLocal(y.p.clone()), b = p.pz ?? q.z; p.pz = q.z; if (abs(q.x) < 1.6 && q.y < 3.2 && abs(q.z) < 1.2 && (b > 0) !== (q.z > 0)) { this.t0 = this.t + 9; p.pz = undefined; this.game.enter(p.story.id); } } else p.pz = undefined; }
     if (gl?.tint) { this.glow.color.copy(gl.tint); this.glow.position.copy(gl.g.localToWorld(V(0, RC, (gl.g.worldToLocal(y.p.clone()).z > 0 ? 1.4 : -1.4)))); this.glow.intensity = lerp(16, 2.2, day) * smooth(12, 4, nd); }
-    if (near !== this.near) { this.near = near; this.game.title(near?.story); } this.hum(near, nd, day);
+    if (near !== this.by) { this.by = near; this.game.title(near?.story); } this.hum(near, nd, day);
     const q = this.lastFill ||= V(); if (q.distanceTo(cp) > .8 || Object.values(this.F).some((f) => f.dirty)) { const mv = q.distanceTo(cp) > .8; if (mv) q.copy(cp); const lim = cos(min(1.45, Math.acos(R / max(R + 1, cp.length())) + .17)); const hi = cp.length() > R + 14; for (const k in this.F) if (mv || this.F[k].dirty) this.F[k].fill(cp, up, hi ? 0 : k === 'grass' ? (this.game.coarse ? 5 : 8.5) : 9, lim); }
     this.flutter(dt); this.party.eye = cp; this.party.step(dt); }
   // you can hear each place from its doorstep, and the birds go quiet round the back

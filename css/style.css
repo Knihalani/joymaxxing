@@ -24,7 +24,7 @@ a,main button{color:inherit;text-decoration:underline;text-decoration-thickness:
 #how{top:max(22px,env(safe-area-inset-top));font-size:17px;transition:opacity .6s}
 #end{flex-direction:column;align-items:flex-start;gap:8px;visibility:hidden;transition:opacity 1.2s,visibility 1.2s;font-size:clamp(17px,1.45vw,21px);line-height:1.35}#end a{padding:4px 0}
 #near.on,#say.on,#how.on,#end.on{opacity:1}#end.on{visibility:visible}
-.dark #hud{color:#2b2622;text-shadow:0 0 3px #fff,0 0 14px #fffc,0 0 34px #fffa}
+.dark #hud{color:#2b2622;text-shadow:0 0 2px #f7f4ec,0 0 3px #f7f4ec,0 0 4px #f7f4ec,0 0 4px #f7f4ec,0 0 6px #f7f4ec,0 0 6px #f7f4ec,0 0 9px #f7f4ec,0 0 14px #f7f4ec,0 0 26px #f7f4ecaa}
 #menu{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-end}
 #dot{width:46px;height:46px;padding:0;display:grid;place-items:center;opacity:.6;transition:opacity .4s}#dot i{width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 8px #0009;transition:transform .25s}.dark #dot i{box-shadow:0 0 6px #fff}#dot:hover,#dot[aria-expanded=true]{opacity:1}#dot:hover i,#dot[aria-expanded=true] i{transform:scale(1.6)}
 #pop{display:grid;justify-items:end;opacity:0;visibility:hidden;transition:.22s;padding-right:18px}#pop.on{opacity:1;visibility:visible}#pop button{padding:7px 0}#pop button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#count{margin:4px 0 8px}#count:empty{display:none}

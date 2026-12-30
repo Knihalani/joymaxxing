@@ -39,11 +39,16 @@ Plain, specific, dry, short. Facts do the work. Most of the time nothing is on s
 One text face and one display face everywhere. Captions sit low and left like film subtitles, no box.
 No bars, no buttons on screen. One faint dot opens the menu. The way out is a doorway in the world, or Esc.
 
+## The planet
+A meadow small enough to run round, one long-eared rabbit, and fifteen stone moon gates. The picture in each gate is
+what's really behind it. The sun stays put, so half the planet is always night, with a moon and fireflies.
+Flowers come up as you run, and more come up round each gate you've been through.
+
 ## The worlds
 | | Made of | You | Verb | The turn | Register |
 |---|---|---|---|---|---|
 | **Coral Vita** | Museum scans of real coral, HDR sky through moving water. Hyper-real | a diver, first person | break a coral, set the pieces | the pieces close up and fuse, and years pass in a minute: a whole reef, fish and all | hush, then abundance |
-| **Rosie** | A real field at the last hour of sun, painted in thick oil like a Sorolla | Rosie | run | the fence. She clears it | plain physical happiness |
+| **Rosie** | A real field at the last hour of sun, in flower: scanned grass, daisies, poppies, cornflowers | Rosie | run | the fence. She clears it | plain physical happiness |
 | **Cellino** | Macro photograph of living tissue lit from behind. Rose, amber, pearl; wet, soft, no glow | a pair of hands' worth of light | touch blood cells, steer what they become | the sheet of cells you made starts beating, in time, on its own | tender |
 | **Vesuvius** | The project's own scroll and ink images | a lamp | unroll | the word they really found, in the scan they really found it in | goosebumps |
 | **Aurora** | A letterpress shop: the real gene set in metal type, raking light, ink and brass | a hand with tweezers | read along the rows, find the wrong letter, swap it | it prints clean; pull back; how much type there is | relief |

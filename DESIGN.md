@@ -57,7 +57,7 @@ the nearest gate you haven't been through. After the last one the whole planet f
 | **Dwarf planet** | NASA star map; surfaces built from real maps of icy worlds | someone with a stack of photographs | slide them until a dot stops moving | the dot becomes ground under your feet, very quiet | awe |
 | **Matteo Paz** | The telescope's own infrared picture of the whole sky | a searchlight | sweep the sky; it catches what changes | all 1.5 million at once | vertigo |
 | **Light Bio** | Real petunias, real night, an eye adapting | a person in a dark garden | wait | the dark turns out to be full | calm |
-| **Science Corp** | A kitchen table and a letter, seen through 378 dots | someone reading again | look | the letters turn into a word, then the room comes back, then the girl at the window, one tooth short | a lump in the throat |
+| **Science Corp** | A kitchen table and a letter, seen through 378 dots | someone reading again | look | the letters turn into a word, then the room comes back, then a girl at the window holding up a drawing of herself, one tooth short | a lump in the throat |
 | **Loyal** | Ink and watercolour on paper: a big empty beach, a few brushstrokes of dog | someone with an old dog | walk slowly | 1,317 dogs over the dune, each a brushstroke | laughing while crying |
 | **Monumental Labs** | A Piranesi etching, with real marble (scanned sculpture) under the ink | a chisel | carve | a face comes out of the block. Then the nose goes back on | funny, then grand |
 | **Earth Species** | Real recordings where licences allow, drawn as sound | something in the grass at night | call and listen | she answers, the sound turns to daylight, and the calf tucks in under her mum | being heard |

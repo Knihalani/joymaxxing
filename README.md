@@ -29,7 +29,6 @@ Then open http://localhost:8000. Any static host will do.
 | `js/worlds/<id>.js` | One file per place, loaded when you go in |
 | `js/real.js` | Shader patches, grass fields, scattering |
 | `js/actor.js` | Animals and people: blends their clips by how fast they're really moving |
-| `js/lib.js` | Loading and keeping models and textures |
 | `js/audio.js` | Sound |
 | `assets/doors/` | The picture you see through each arch |
 | `DESIGN.md` | What each place is made of, and the rules it was made by |

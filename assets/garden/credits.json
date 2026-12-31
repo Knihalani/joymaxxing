@@ -1,51 +1,5 @@
 [
  {
-  "file": "petunia_a.glb",
-  "title": "Flowers Petunia White",
-  "author": "Marianne Goudriaan",
-  "source_url": "https://sketchfab.com/3d-models/74c653b4413f40ba8ec753004b2deea0",
-  "licence": "CC BY 4.0",
-  "changes": "Rebuilt from individual flowers, leaves and stems of the original, simplified and rearranged."
- },
- {
-  "file": "petunia_b.glb",
-  "title": "Flowers Petunia White",
-  "author": "Marianne Goudriaan",
-  "source_url": "https://sketchfab.com/3d-models/74c653b4413f40ba8ec753004b2deea0",
-  "licence": "CC BY 4.0",
-  "changes": "Rebuilt from individual flowers, leaves and stems of the original, simplified and rearranged."
- },
- {
-  "file": "petunia_c.glb",
-  "title": "Flowers Petunia White",
-  "author": "Marianne Goudriaan",
-  "source_url": "https://sketchfab.com/3d-models/74c653b4413f40ba8ec753004b2deea0",
-  "licence": "CC BY 4.0",
-  "changes": "Rebuilt from individual flowers, leaves and stems of the original, simplified and rearranged."
- },
- {
-  "file": "petunia_bloom.glb",
-  "title": "Flowers Petunia White",
-  "author": "Marianne Goudriaan",
-  "source_url": "https://sketchfab.com/3d-models/74c653b4413f40ba8ec753004b2deea0",
-  "licence": "CC BY 4.0",
-  "changes": "Rebuilt from individual flowers, leaves and stems of the original, simplified and rearranged."
- },
- {
-  "file": "fern.glb",
-  "title": "Fern 02",
-  "author": "Rob Tuytel, Rico Cilliers",
-  "source_url": "https://polyhaven.com/a/fern_02",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "groundcover.glb",
-  "title": "Celandine 01",
-  "author": "Rob Tuytel, Rico Cilliers",
-  "source_url": "https://polyhaven.com/a/celandine_01",
-  "licence": "CC0 1.0"
- },
- {
   "file": "grass.glb",
   "title": "Grass Medium 01",
   "author": "Rob Tuytel, Rico Cilliers",
@@ -53,73 +7,10 @@
   "licence": "CC0 1.0"
  },
  {
-  "file": "leafy.glb",
-  "title": "Weed Plant 02",
-  "author": "Rob Tuytel, Rico Cilliers",
-  "source_url": "https://polyhaven.com/a/weed_plant_02",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "nettle.glb",
-  "title": "Nettle Plant",
-  "author": "Rob Tuytel, Rico Cilliers",
-  "source_url": "https://polyhaven.com/a/nettle_plant",
-  "licence": "CC0 1.0"
- },
- {
   "file": "soil_diff.webp",
   "title": "Farm Soil",
   "author": "Amal Kumar",
   "source_url": "https://polyhaven.com/a/farm_soil",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "soil_nor.webp",
-  "title": "Farm Soil",
-  "author": "Amal Kumar",
-  "source_url": "https://polyhaven.com/a/farm_soil",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "soil_arm.webp",
-  "title": "Farm Soil",
-  "author": "Amal Kumar",
-  "source_url": "https://polyhaven.com/a/farm_soil",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "leaf_litter_diff.webp",
-  "title": "Forest Leaves 03",
-  "author": "Rob Tuytel, Dimitrios Savva",
-  "source_url": "https://polyhaven.com/a/forest_leaves_03",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "leaf_litter_nor.webp",
-  "title": "Forest Leaves 03",
-  "author": "Rob Tuytel, Dimitrios Savva",
-  "source_url": "https://polyhaven.com/a/forest_leaves_03",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "leaf_litter_arm.webp",
-  "title": "Forest Leaves 03",
-  "author": "Rob Tuytel, Dimitrios Savva",
-  "source_url": "https://polyhaven.com/a/forest_leaves_03",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "night_1k.hdr",
-  "title": "Dikhololo Night",
-  "author": "Greg Zaal",
-  "source_url": "https://polyhaven.com/a/dikhololo_night",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "night_sky_4k.webp",
-  "title": "Dikhololo Night",
-  "author": "Greg Zaal",
-  "source_url": "https://polyhaven.com/a/dikhololo_night",
   "licence": "CC0 1.0"
  }
 ]

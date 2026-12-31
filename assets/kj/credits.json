@@ -1,0 +1,52 @@
+{
+  "what": "Every molecule in this world is drawn as round atoms. atoms.bin holds sphere centres and radii, quantised to int16, with an index in atoms.json. Close-up molecules keep every heavy atom from the deposited coordinates; molecules seen by the thousand are coarse-grained, each sphere standing for the atoms of one small piece of the chain.",
+  "made_with": [
+    "gemmi",
+    "numpy"
+  ],
+  "sources": [
+    {
+      "name": "Protein Data Bank (RCSB)",
+      "url": "https://files.rcsb.org",
+      "licence": "CC0 1.0 / public domain (PDB structure data)",
+      "entries": {
+        "1AO6": "serum albumin (alb)",
+        "1HZH": "IgG antibody (igg)",
+        "3GHG": "fibrinogen (fib)",
+        "4UG0": "human 80S ribosome (ribo, riboL)",
+        "5GJR": "26S proteasome (pro26)",
+        "4PJ1": "chaperonin (chap)",
+        "1U8F": "GAPDH (gapdh)",
+        "1I10": "lactate dehydrogenase (ldh)",
+        "5E84": "BiP (bip)",
+        "1L1F": "glutamate dehydrogenase (glud)",
+        "1QGK": "importin beta (imp)",
+        "1KX5": "nucleosome (nuc)",
+        "7R5K": "nuclear pore complex, all eight spokes, coarse-grained (pore, poreL)",
+        "6VPC": "ABE8e base editor bound to Cas9, its guide RNA and DNA (abe): every heavy atom",
+        "1OTH": "ornithine transcarbamylase (otcL in the crowd; otc3: every heavy atom of the trimer)",
+        "2NZ2": "argininosuccinate synthase, ASS1 (ass1): every heavy atom",
+        "1K62": "argininosuccinate lyase, ASL (asl): every heavy atom",
+        "2AEB": "arginase 1 (arg1): every heavy atom",
+        "4K30": "NAGS, its acetyltransferase domain only (nags): every heavy atom",
+        "1OKC": "mitochondrial ADP/ATP carrier (slc): a STAND-IN for SLC25A15, which is in the same family and has no measured structure",
+        "7E1Z": "sodium-potassium pump (natk)",
+        "5LGD": "CD36, outer part (cd36)",
+        "7WSI": "NTCP (ntcp)",
+        "1N7D": "LDL receptor, outer part (ldlr)"
+      }
+    },
+    {
+      "name": "AlphaFold DB P31327 (human CPS1 prediction)",
+      "url": "https://alphafold.ebi.ac.uk",
+      "licence": "CC BY 4.0",
+      "note": "the whole enzyme (cps1, every heavy atom) and the same model cut at residue 334 for the short one KJ's own gene made (cps1cut). A prediction, not a measured structure."
+    },
+    {
+      "name": "CPS1 coding sequence",
+      "file": "assets/gene/cps1.txt",
+      "note": "already in this site; the real letters drawn on the DNA"
+    }
+  ],
+  "drawn_by_hand": "The B-form DNA, the lipid nanoparticle, the vessel lining, the cell membrane, the endosome, the nuclear envelope and the inner mitochondrial membrane are built from measured dimensions (0.34 nm rise, 10.5 base pairs a turn, a 70 nm particle, windows about 100 nm across, bilayers about 4 nm thick, heads about 0.9 nm apart), not from deposited coordinates. The small painted clusters on membranes seen from afar stand for proteins in general, not for particular ones."
+}

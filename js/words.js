@@ -5,9 +5,9 @@ const rows = (s, cap) => { const o = ['']; for (const t of s.split(' ')) { const
 let fig = 0;
 const SET = {
   // an eye chart: every row smaller than the one above
-  'first-light': (p, s) => { const small = innerWidth < 640, r = rows(s, (i) => (small ? 13 : 20) * 1.28 ** i); p.textContent = ''; r.forEach((t, i) => { const e = span(t, 'row', i); e.style.fontSize = (1 / 1.28 ** i).toFixed(3) + 'em'; p.append(e, ' '); }); },
+  'first-light': (p, s) => { const small = innerWidth < 640, r = rows(s, (i) => (small ? 13 : 20) * 1.28 ** i); p.textContent = ''; r.forEach((t, i) => { const e = span(t, 'row', i); e.style.fontSize = (1 / 1.28 ** i).toFixed(3) + 'em'; p.append(...(i ? [' ', e] : [e])); }); },
   // a page of sequence, with the count of letters down the side
-  'one-letter': (p, s) => { let n = 1; p.textContent = ''; rows(s, () => innerWidth < 640 ? 24 : 32).forEach((t, i) => { const e = span(t, 'row', i); e.dataset.n = n; n += t.length + 1; p.append(e, ' '); }); },
+  'one-letter': (p, s) => { let n = 1; p.textContent = ''; rows(s, () => innerWidth < 640 ? 24 : 32).forEach((t, i) => { const e = span(t, 'row', i); e.dataset.n = n; n += t.length + 1; p.append(...(i ? [' ', e] : [e])); }); },
   // a figure in a paper
   'changing-stars': (p, s) => { flow(p, s); const b = document.createElement('b'); b.textContent = `Figure ${++fig}. `; p.prepend(b); },
 };

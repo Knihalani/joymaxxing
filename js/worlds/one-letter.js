@@ -1,54 +1,508 @@
-// Aurora. A gene is text, so here it is as text: 4,503 pieces of metal type, one of them wrong.
-import { THREE, V, TAU, PI, hypot, sin, cos, abs, min, max, lerp, damp, clamp, rng, smooth, exp } from '../kit.js';
-import { patch, setSky } from '../real.js';
+// Baby KJ. The inside of a living cell, painted at one true scale: a nanometre is one unit, everywhere.
+// Every molecule is made of round atoms from measured coordinates. You arrive in the blood of his liver
+// with his drug, find the one letter out of three billion, and change it.
+import { THREE, V, TAU, PI, sin, cos, abs, min, max, lerp, damp, clamp, rng, smooth, hypot, exp } from '../kit.js';
+import { pass } from '../look.js';
 import { sound } from '../audio.js';
-const COLS = 57, PZ = 1.56, BAD = 1002, X = (i) => { const c = i % COLS; return (c - 28) * 1.0 + (Math.floor(c / 3) - 9) * .3; }, Z = (i) => Math.floor(i / COLS) * PZ, H0 = 1.5;
-export const load = async (L) => { const [type, gene, sky, wood] = await Promise.all([L.json('gene/type.json'), L.text('gene/cps1.txt'), L.sky('env/artist_workshop.webp'), L.tex('field/planks.webp', { repeat: 8 })]); return { type, gene: gene.trim(), sky, wood }; };
-// one sort: the letter stands proud on its body, back to front, the way type really is
-const sort = (g) => { const k = .56, sh = [], hole = [], area = (c) => c.reduce((s, p, i) => { const q = c[(i + 1) % c.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), cs = [...g.c].sort((a, b) => abs(area(b)) - abs(area(a))); const S = new THREE.Shape(cs[0].map(([x, y]) => new THREE.Vector2(-(x - g.w / 2) * k, (y - .72) * k))); for (const c of cs.slice(1)) S.holes.push(new THREE.Path(c.map(([x, y]) => new THREE.Vector2(-(x - g.w / 2) * k, (y - .72) * k)))); const e = new THREE.ExtrudeGeometry(S, { depth: .13, bevelEnabled: true, bevelThickness: .035, bevelSize: .028, bevelOffset: -.024, bevelSegments: 1, curveSegments: 1 }); e.rotateX(-PI / 2); e.translate(0, H0 - .13, 0);
-  const b = new THREE.BoxGeometry(.93, H0 - .12, 1.38).toNonIndexed(); b.translate(0, (H0 - .12) / 2, 0); const m = new THREE.BufferGeometry(); for (const [n, s] of [['position', 3], ['normal', 3]]) { const a = e.attributes[n].array, c = b.attributes[n].array, o = new Float32Array(a.length + c.length); o.set(a); o.set(c, a.length); m.setAttribute(n, new THREE.BufferAttribute(o, s)); } return m; };
-// A floor to the horizon, made of rings: small triangles underfoot, big ones far off. One huge quad loses depth precision and draws over whatever is standing on it.
-const rings = () => { const P = [0, 0, 0], N = [0, 1, 0], I = [], S = 96, R = 34; for (let j = 0; j < R; j++) { const d = 6 * (800000 / 6) ** (j / (R - 1)); for (let i = 0; i < S; i++) { const t = i / S * TAU; P.push(cos(t) * d, 0, sin(t) * d); N.push(0, 1, 0); const k = (i + 1) % S, a = 1 + j * S + i, b = 1 + j * S + k; if (!j) I.push(0, b, a); else I.push(a - S, b, a, a - S, b - S, b); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.setIndex(I); return g; };
+import { spheres, Balls, ballMat, PAPER, HUE, RISE, TWIST, RAD, GROOVE, NUC } from './one-letter-atoms.js';
+import { membrane, wall, vesicle, beyond } from './one-letter-membrane.js';
+import { Pack, rbc, glyphs, lettering } from './one-letter-kit.js';
+
+export const load = async (L) => {
+  const [ix, bin, gene] = await Promise.all([L.json('kj/atoms.json'), L.bin('kj/atoms.bin'), L.text('gene/cps1.txt'),
+    Promise.race([Promise.all([document.fonts.load('500 60px Garamond', 'KJ'), document.fonts.load('600 60px Garamond', 'ACGT')]), new Promise((r) => setTimeout(r, 2500))]).catch(() => 0)]);
+  return { ix, bin, gene: gene.trim() };
+};
+
+const BP = 101, TGT = 50, PH2 = GROOVE;        // the lettered stretch, letter 1,003 in the middle
+// the seven genes in the trial, each with the enzyme it makes. SLC25A15 has no measured shape of its own, so its close relative stands in
+const GENES = [['CPS1', 'cps1', '#2f7d5c'], ['OTC', 'otc3', '#7a8f35'], ['ASS1', 'ass1', '#3b78a3'], ['ASL', 'asl', '#87589b'],
+  ['ARG1', 'arg1', '#cf8f2a'], ['NAGS', 'nags', '#b8506a'], ['SLC25A15', 'slc', '#3f9a93']];
+const comp = { A: 'T', C: 'G', G: 'C', T: 'A' };
+const WALL = 240, SKIN = 430, RIBO = 606, MITO = 700, ENV = 860, DNAZ = 1040;
+
+// words set in the place itself: the painter's Garamond, on the same slip of paper as the captions
+const slip = (s, size = 64) => {
+  const c = document.createElement('canvas'), f = `500 ${size}px Garamond, Cardo, serif`; let x = c.getContext('2d');
+  x.font = f; c.width = Math.ceil(x.measureText(s).width + size * 1.1); c.height = Math.ceil(size * 1.45);
+  x = c.getContext('2d'); x.fillStyle = '#f6f0df'; x.fillRect(0, 0, c.width, c.height);
+  x.font = f; x.fillStyle = '#241e19'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, c.width / 2, c.height * .53);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { w: c.width / c.height }; return t;
+};
+
 export default (w, a) => {
-  const y = w.you, r = rng(3), G = [...a.gene], N = G.length, U = { T: w.T, at: { value: V() }, F: { value: BAD }, wave: { value: -99 }, lift: { value: -1 }, ho: { value: new THREE.Vector2(0, 0) }, gd: { value: 0 }, dw: { value: 0 } }; G[BAD] = 'T'; w.H = () => 0; w.doorS = .62; w.doorK = .15; y.me.g.visible = false; w.body = new THREE.Group();
-  const sunV = V(-.80, .52, -.42).normalize(); setSky(w, a.sky, { sunV, sunC: '#ffd8a6', power: 7.5, fill: .6, bg: 0 }); w.scene.background = new THREE.Color('#0b0806'); w.scene.fog = new THREE.FogExp2('#1c130c', .0085); w.span(27, 120); w.sun.shadow.normalBias = .02; w.sun.shadow.mapSize.set(w.game.coarse ? 1536 : 3072, w.game.coarse ? 1536 : 3072);
-  const DECL = 'uniform float T,F,wave,lift,gd;uniform vec2 ho;uniform vec3 at;varying float vL,vK,vR;varying vec3 vW;', lead = (o = {}) => patch(new THREE.MeshStandardMaterial({ color: '#b9bcc4', metalness: 1, roughness: .38, envMapIntensity: 1.5, ...o }), { u: U, decl: DECL, vdecl: 'attribute float id;', v: `{vec3 ip=instanceMatrix[3].xyz;vec2 d=ip.xz-at.xz;float h=.34*exp(-dot(d,d)*.16);float s=sin(id*91.7)*43758.5;vR=fract(s);h+=(vR-.5)*.045;float w=abs(id-wave);h+=.55*exp(-w*w*.0016)*step(0.,wave);if(id>${BAD}.5&&id>F)h-=.16;h+=.16*exp(-(id-ho.x)*(id-ho.x)*9.)*ho.y;h+=.20*gd*step(abs(id-1002.),10.5)*step(id,wave<0.?1e6:1e6);if(abs(id-lift)<.5)h-=40.;transformed.y+=h;vL=position.y;vK=id;vW=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;}`, f: `float face=smoothstep(${(H0 + .015).toFixed(3)},${(H0 + .03).toFixed(3)},vL);float live=(vK<${BAD}.5||vK<F)?1.:0.;float gr=_n(vW.xz*9.)*.5+_n(vW.xz*37.+vW.y*21.)*.5;diffuseColor.rgb*=mix(vec3(.50,.47,.44),vec3(1.),live)*(.72+.45*gr)*(.84+.3*vR);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.93,.9)*(.6+.4*gr),face*.9);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.56,.17)*(.75+.4*gr),gd*step(abs(vK-1002.),10.5)*(.55+.45*face));`, r: `roughnessFactor=mix(roughnessFactor+.32*(1.-live)+.24*(gr-.5),.24+.3*gr,face);` });
-  const LM = lead(), gs = Object.fromEntries('ACGT'.split('').map((c) => [c, sort(a.type[c])])), O = new THREE.Object3D(); for (let band = 0; band < N; band += COLS * 9) for (const c of 'ACGT') { const L = []; for (let i = band; i < min(N, band + COLS * 9); i++) if (G[i] === c) L.push(i); if (!L.length) continue; const g = gs[c].clone(); g.setAttribute('id', new THREE.InstancedBufferAttribute(new Float32Array(L), 1)); const m = new THREE.InstancedMesh(g, LM, L.length); L.forEach((i, j) => { O.position.set(X(i) + (r() - .5) * .02, 0, Z(i) + (r() - .5) * .02); O.rotation.y = (r() - .5) * .022; O.updateMatrix(); m.setMatrixAt(j, O.matrix); }); m.castShadow = m.receiveShadow = true; m.computeBoundingSphere(); m.boundingSphere.radius += 2; w.scene.add(m); }
-  const rows = Math.ceil(N / COLS), mid = (rows - 1) * PZ / 2, wx = X(COLS - 1) + .9, wood = new THREE.MeshStandardMaterial({ map: a.wood, roughness: .62, color: '#8c6a4c' }), steel = new THREE.MeshStandardMaterial({ color: '#777a80', metalness: 1, roughness: .34 }), brass = new THREE.MeshStandardMaterial({ color: '#d8a955', metalness: 1, roughness: .3 }); const bx = (x, y, z, sx, sy, sz, m) => { const q = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; w.scene.add(q); return q; };
-  for (const s of [-1, 1]) { bx(s * (wx + .9), .55, mid, 1.7, 1.1, rows * PZ + 3.6, wood); bx(s * (wx + 3.0), .8, mid, 2.2, 1.6, rows * PZ + 9, steel); bx(0, .55, mid + s * (rows * PZ / 2 + .9), wx * 2 + 3.4, 1.1, 1.7, wood); bx(0, .8, mid + s * (rows * PZ / 2 + 3.0), wx * 2 + 8, 1.6, 2.2, steel); } const table = bx(0, -.5, mid, 240, 1, 320, wood); for (let i = 1; i < rows; i++) bx(0, .5, i * PZ - PZ / 2, wx * 2, 1.0, .07, brass);
-  // brass line numbers in the margin
-  const num = (s) => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.font = '600 74px Gabarito'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 128, 52); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }; for (let i = 0; i < rows; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .64).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ alphaMap: num((i * COLS + 1).toLocaleString('en')), color: '#f0c069', metalness: .7, roughness: .35, transparent: true })); m.material.alphaMap.colorSpace = ''; m.position.set(-wx - .9, 1.112, i * PZ); m.receiveShadow = true; w.scene.add(m); }
-  // a tall shop window, off to one side, throws its bars across everything
-  const bar = new THREE.MeshBasicMaterial({ color: '#000' }), wg = new THREE.Group(); for (let i = -7; i <= 7; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(i % 3 ? .5 : 1.6, 90, .5), bar); b.position.x = i * 7.4; wg.add(b); } for (let i = -4; i <= 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(130, i % 2 ? .5 : 1.4, .5), bar); b.position.y = i * 9; wg.add(b); } wg.traverse((o) => { o.castShadow = true; o.layers?.enable(0); if (o.isMesh) o.material = Object.assign(bar, { colorWrite: false, depthWrite: false }); }); w.scene.add(wg);
-  // tweezers
-  const tw = new THREE.Group(), tm = new THREE.MeshStandardMaterial({ color: '#cfd3da', metalness: 1, roughness: .2 }), arm = (s) => { const p = []; for (let i = 0; i <= 12; i++) { const k = i / 12; p.push(V(s * (.50 + sin(k * PI) * .75 * (1 - k * .5)) * (1 - k * .75), k * 11, -k * k * 1.2)); } const c = new THREE.CatmullRomCurve3(p), g = new THREE.TubeGeometry(c, 40, 1, 6), P = g.attributes.position, q = V(); for (let i = 0; i < P.count; i++) { const k = Math.floor(i / 7) / 40, o = c.getPoint(k); q.fromBufferAttribute(P, i).sub(o); P.setXYZ(i, o.x + q.x * .055, o.y + q.y * .055, o.z + q.z * (.10 + min(.32, k * .9))); } g.computeVertexNormals(); const m = new THREE.Mesh(g, tm); m.castShadow = true; return m; }, L = arm(-1), R = arm(1); tw.add(L, R); w.scene.add(tw);
-  const held = {}; const single = (c) => { if (!held[c]) { const m = new THREE.Mesh(gs[c], patch(new THREE.MeshStandardMaterial({ color: '#d5d8de', metalness: 1, roughness: .3, envMapIntensity: 1.6 }), { decl: 'varying float vL;varying vec3 vW;', v: 'vL=position.y;vW=position;', f: `float face=smoothstep(${(H0 + .015).toFixed(3)},${(H0 + .03).toFixed(3)},vL);vec2 q=vW.xz+vW.y*vec2(.71,.37);mat2 R=mat2(.8,.6,-.6,.8);float g1=_n(q*2.3+4.),g2=_n(R*q*6.1),g3=_n(R*R*q*17.3),g4=_n(R*R*R*q*53.);float gr=g1*.40+g2*.28+g3*.20+g4*.12;float pit=smoothstep(.74,.86,g3*.6+g4*.4);float scr=smoothstep(.90,1.,_n(R*q*vec2(1.6,90.)))*smoothstep(.45,.75,_n(q*3.+9.));diffuseColor.rgb=mix(vec3(.36,.355,.36)*(.55+.9*gr)*(1.-.45*pit)+scr*.12,vec3(.97,.955,.92)*(.80+.28*gr)-scr*.10,face);`, r: 'roughnessFactor=mix(.42+.30*gr+.2*pit,.20+.22*gr,face);' })); m.castShadow = m.receiveShadow = true; w.scene.add(m); held[c] = m; } return held[c]; };
-  // the rest of the genome: more trays than you can see the end of
-  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; { const x = cv.getContext('2d'); x.fillStyle = '#241d17'; x.fillRect(0, 0, 1024, 1024); x.font = '600 15px Georgia'; x.textAlign = 'center'; for (let i = 0; i < N; i++) { const v = 150 + r() * 90; x.fillStyle = `rgb(${v},${v * .94},${v * .84})`; x.save(); x.translate(20 + X(i) / (wx * 2) * 960 + 492, 18 + Math.floor(i / COLS) * 12.6); x.scale(-1, 1); x.fillText(G[i], 0, 0); x.restore(); } } const ct = new THREE.CanvasTexture(cv); ct.colorSpace = THREE.SRGBColorSpace; ct.anisotropy = 8; const TW = wx * 2 + 9, TD = rows * PZ + 9; const LOW = 'vec3 S_=normalize(vec3(.16,.15,-1.));vec3 V_=normalize(cameraPosition-vW);float sd=length(vW.xz-vec2(0.,40.));float lit=smoothstep(sweep,sweep-260.,sd);'; const SW = { u: U, vdecl: 'attribute vec2 ink;', decl: 'uniform float sweep,hi,roll;varying vec3 vW;varying float vI;varying vec2 vN;', v: 'vN=ink;vW=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;vI=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5);', out: LOW + 'vec3 n_=normalize(normalize(cross(dFdx(vW),dFdy(vW)))+vec3((vI-.5)*.13,0.,(fract(vI*7.31)-.5)*.17));float gl=pow(max(dot(reflect(-V_,n_),S_),0.),46.);float tq=dot(diffuseColor.rgb,vec3(.33));outgoingLight=mix(outgoingLight*.7,diffuseColor.rgb*(vec3(.13,.11,.12)+vec3(.40,.24,.14)*max(n_.z*-.6+.32,0.))+vec3(3.4,2.05,1.05)*gl*(.03+3.4*tq*tq),max(lit,smoothstep(200.,900.,sd)));{float on=smoothstep(vN.y-.05,vN.y+.02,roll);vec3 pc=mix(vec3(.66,.55,.40)*(.90+.20*vI),vec3(.016,.017,.030)*(.7+.6*vI),vN.x*on);pc*=.55+.75*tq;pc+=vec3(.30,.22,.13)*exp(-pow((roll-vN.y)*26.,2.))*step(.001,roll)*step(roll,1.06);outgoingLight=mix(outgoingLight,pc,hi);}' }; U.sweep = { value: -400 }; U.hi = { value: 0 }; U.roll = { value: -.2 }; U.hf = { value: 1 }; { const f = new THREE.Mesh(rings(), patch(new THREE.MeshStandardMaterial({ color: '#3a2c20', roughness: .7 }), { u: U, decl: SW.decl + 'uniform float hf;', v: 'vW=(modelMatrix*vec4(transformed,1.)).xyz;vI=.5;vN=vec2(0.);', out: LOW + 'float fr=pow(1.-max(V_.y,0.),5.);float gl=pow(max(dot(reflect(-V_,normalize(vec3((_n(vW.xz*vec2(.9,.02))-.5)*.03,1.,(_n(vW.xz*vec2(.9,.05))-.5)*.03))),S_),0.),30.);outgoingLight=mix(outgoingLight*.25,diffuseColor.rgb*.05+vec3(1.2,.62,.30)*(gl*gl*.42+gl*.07+fr*.06)*(.34+.66*hf),lit);outgoingLight=mix(outgoingLight,vec3(.060,.040,.027)*(.9+.2*_n(vW.xz*vec2(.006,.0004)))*(1.45-smoothstep(5000.,24000.,length(vW.xz-vec2(3100.,-3500.)))),hi*hf);{float yy=max(V_.y,0.),ss=max(dot(normalize(vec3(-V_.x,0.,-V_.z)),normalize(vec3(.16,0.,-1.))),0.);vec3 hz=vec3(.546,.225,.083)+vec3(1.15,.56,.24)*pow(ss,14.)*.42+vec3(2.4,1.35,.66)*pow(ss,120.)*.30;float dn=(1.-hf)*lit;outgoingLight=mix(outgoingLight,hz,exp(-yy*34.)*dn)+hz*(exp(-yy*7.)*.16+.055)*dn;vec3 hp=vec3(.86,.50,.30)+vec3(1.2,.66,.28)*pow(ss,30.)*.7+vec3(2.2,1.5,.9)*pow(ss,260.)*exp(-yy*26.);float gq=_n(vW.xz*.0011)*.5+_n(vW.xz*.0042)*.3+_n(vW.xz*.00021)*.2;vec3 pa=vec3(.62,.545,.44)*vec3(.92,.96,1.08)*(.74+.40*gq)*(.27+.34*pow(ss,4.));pa+=vec3(1.3,.72,.32)*pow(ss,34.)*(.10+fr*1.5)*(.8+.5*gq);pa=mix(pa,hp,exp(-yy*34.));outgoingLight=mix(outgoingLight,pa,(1.-hf)*lit);}' })); f.position.y = -1.1; f.frustumCulled = false; w.fl = f; w.scene.add(f); }
-  const dusk = new THREE.Mesh(new THREE.SphereGeometry(2900, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { dw: U.dw }, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 d;uniform float dw;void main(){vec3 v=normalize(d);float s=max(dot(v,normalize(vec3(.16,.06,-1.))),0.);float h=max(v.y,0.);vec3 c=mix(vec3(.30,.13,.055),vec3(.020,.018,.028),smoothstep(0.,.30,h));c=c*.42+vec3(1.15,.56,.24)*pow(s,14.)*.42*exp(-h*11.)+vec3(2.4,1.35,.66)*pow(s,120.)*.36+vec3(4.,2.9,1.8)*pow(s,900.);c+=vec3(.42,.17,.06)*exp(-h*26.);vec3 m=mix(vec3(.86,.50,.30),vec3(.42,.42,.50),smoothstep(0.,.20,h));m=mix(m,vec3(.13,.22,.40),smoothstep(.12,.6,h));m+=vec3(1.2,.66,.28)*pow(s,30.)*.7+vec3(2.6,1.9,1.2)*pow(s,420.);c=mix(c,m,dw);gl_FragColor=vec4(c,1.);}' })); dusk.visible = false; dusk.renderOrder = -5; w.scene.add(dusk); const trays = new THREE.Group(); trays.visible = false; w.scene.add(trays); // Set out 200 by 100, and inked so that from high enough up they're a baby's footprints, the kind hospitals take, one a step ahead of the other.
-  const FH = 100, FL = 10800, ell = (u, v, x, z, a_, b_) => 1 - hypot((u - x) / a_, (v - z) / b_), nz = (x, z) => { const h = (i, j) => { const s = sin(i * 127.1 + j * 311.7) * 43758.5; return s - Math.floor(s); }, i = Math.floor(x), j = Math.floor(z), f = x - i, g = z - j; return lerp(lerp(h(i, j), h(i + 1, j), f), lerp(h(i, j + 1), h(i + 1, j + 1), f), g); };
-  const foot = (u, v, rk = .62, rf = 205) => { let s = -1; const sole = [[.012, -.335, .150, .150], [.026, -.22, .145, .20], [.050, -.06, .150, .24], [.030, .08, .182, .20], [-.012, .175, .212, .150], [.070, .15, .172, .135]]; for (const q of sole) s = max(s, ell(u, v, ...q)); let k = smooth(0, .22, s + (nz(u * 34, v * 34) - .5) * .16); for (const q of [[-.152, .402, .080, .084], [-.030, .432, .050, .056], [.058, .412, .045, .050], [.132, .370, .041, .045], [.196, .312, .038, .042]]) k = max(k, smooth(0, .3, ell(u, v, ...q) + (nz(u * 40 + 9, v * 40) - .5) * .12)); const w1 = u * 1.0 + .10 * sin(v * 9) + .05 * nz(u * 7, v * 7), rid = .5 + .5 * sin((v * 1.0 + w1 * w1 * 1.6) * rf), cr = min(smooth(.004, .016, abs(v - .055 - u * .35 + .4 * u * u)), smooth(.004, .014, abs(v + .02 + u * .25 - .5 * u * u))); return k * lerp(1, .38 + .62 * rid, rk) * lerp(.35, 1, cr) * (.78 + .22 * smooth(.2, .6, nz(u * 13 + 3, v * 13))) * (1 - .22 * smooth(.10, .02, abs(u + .06)) * smooth(.16, .02, abs(v + .10))); };
-  { const n = 20000, ik = new Float32Array(n * 2), m = new THREE.InstancedMesh(new THREE.PlaneGeometry(wx * 2, rows * PZ).rotateX(-PI / 2), patch(new THREE.MeshStandardMaterial({ map: ct, metalness: .25, roughness: .5 }), SW), n), e = new THREE.InstancedMesh(new THREE.BoxGeometry(TW, 1.6, TD), patch(new THREE.MeshStandardMaterial({ color: '#33302d', metalness: .7, roughness: .45 }), SW), n); let k = 0; for (let i = -64; i < 136 && k < n; i++) for (let j = -26; j < FH - 26 && k < n; j++) { const px = (i - 36) * (TW + 12) / FL, pv = (j - 24) * (TD + 14) / FL; ik[k * 2] = max(foot(-(px + .30) / 1.2, pv + .085, .16, 90), foot((px - .30) / 1.2, pv - .085, .16, 90)); ik[k * 2 + 1] = (px < 0 ? 0 : .55) + (pv + .6) * .45 + (r() - .5) * .012; if (!i && !j) { w.own = ik[k * 2]; continue; } O.position.set(i * (TW + 12) + (r() - .5) * 2, 2.1, mid - j * (TD + 14)); O.rotation.set(0, r() < .5 ? 0 : PI, 0); O.updateMatrix(); m.setMatrixAt(k, O.matrix); O.position.y = .8; O.updateMatrix(); e.setMatrixAt(k++, O.matrix); } m.count = e.count = k; const ia = new THREE.InstancedBufferAttribute(ik, 2); m.geometry.setAttribute('ink', ia); e.geometry.setAttribute('ink', ia); m.frustumCulled = e.frustumCulled = false; trays.add(m, e); }
-  // and then the prints go off the end of the page, still wet, towards the light
-  const steps = []; const WK = { value: 0 }; { const cw = 208, ch = 288, c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'), im = x.createImageData(cw, ch); for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const k = foot((i / cw - .5) * .72, (.5 - j / ch) * 1.04), o = (j * cw + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255 * clamp(k); im.data[o + 3] = 255; } x.putImageData(im, 0, 0); const tx = new THREE.CanvasTexture(c); tx.anisotropy = 8; const cx = 36 * (TW + 12), ztop = mid - 73.5 * (TD + 14), z0 = mid - 24 * (TD + 14); let px = cx, pz = ztop - FL * .62, hdg = .02; w.wk = { cx, z0, ztop };
-    for (let i = 0; i < 22; i++) { const s_ = i % 2 ? 1 : -1, m = new THREE.Mesh(new THREE.PlaneGeometry(FL * .72 * 1.2, FL * 1.04).rotateX(-PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { m: { value: tx }, b: { value: 0 } }, vertexShader: 'varying vec2 u;varying vec3 P;void main(){u=uv;vec4 q=modelMatrix*vec4(position,1.);P=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}', fragmentShader: 'varying vec2 u;varying vec3 P;uniform sampler2D m;uniform float b;void main(){float k=texture2D(m,u).r;vec3 V=normalize(cameraPosition-P);float g=pow(max(dot(reflect(-V,vec3(0.,1.,0.)),normalize(vec3(.16,.10,-1.))),0.),5.);float rd=smoothstep(.25,.95,k);vec3 c=vec3(.016,.017,.027)*(1.4-.6*rd)+vec3(1.1,.62,.30)*pow(g,5.)*(.02+.20*rd)*(1.+1.2*b);float hz=exp(-V.y*34.);gl_FragColor=vec4(mix(c,vec3(.86,.50,.30),hz*.8),smoothstep(.10,.40,k)*.95);}' })); hdg += .012; m.position.set(px + cos(hdg) * s_ * FL * .27, 2, pz); m.rotation.y = -hdg; if (s_ < 0) m.scale.x = -1; m.material.side = THREE.DoubleSide; m.visible = false; m.renderOrder = 2; m.frustumCulled = false; w.scene.add(m); steps.push(m); px += sin(hdg) * FL * .74; pz -= cos(hdg) * FL * .74; } }
-  const at = V(X(0) + 3, 0, 1.5), vel = V(), cp = V(), cl = V(), q1 = V(); let st = 'read', t0 = 0, idx = 0, said = 0, wrongN = 0, click = -1; y.put(at.clone()); w.hear = []; w.mode = 'point'; w.tool = () => at; w.toolN = V(0, 1, 0); w.look = { bloom: .16, th: 1.5, ex: 1.35, sat: .92, con: 1.08, vig: .55, dof: 6, range: 1.7, focus: 14, ao: .6, aoR: .7 };
-  w.later(.8, () => w.say('This is one gene, set out in metal type. One wrong letter in it can make a baby very ill.')); w.later(7.4, () => st === 'read' && w.say('It helps your liver clear out ammonia, a poison left over from food. It’s 4,503 letters long.')); w.later(14, () => st === 'read' && w.say('This is the copy a baby called KJ got from his dad. Letter 1,003 was wrong, and his other copy had a mistake too.')); w.later(22, () => st === 'read' && w.say(null));
-  const near = () => { let b = -1, bd = 1e9; const row = clamp(Math.round(at.z / PZ), 0, rows - 1); for (let i = row * COLS; i < min(N, (row + 1) * COLS); i++) { const d = abs(X(i) - at.x); if (d < bd) { bd = d; b = i; } } return b; };
-  return { noArrow: true, st: () => st, aim: () => null, bot: () => { if (st === 'set') return { x: 0, y: 0, jump: w.t - t0 > 9 }; if (st !== 'read') return { x: 0, y: 0 }; const dx = X(BAD) - at.x, dz = Z(BAD) - at.z; return { x: clamp(dx, -1, 1), y: clamp(-dz, -1, 1), jump: abs(dx) < .3 && abs(dz) < .3 }; },
-    drive(dt, i) { y.t += dt; const f = st === 'read' ? 1 : st === 'wrong' ? .55 : 0; vel.lerp(q1.set(i.x * 15 * f, 0, -i.y * 15 * f), damp(5, dt)); at.addScaledVector(vel, dt); at.x = clamp(at.x, X(0), X(COLS - 1)); at.z = clamp(at.z, 0, (rows - 1) * PZ); y.p.copy(at); idx = near(); if (idx !== click) { if (click >= 0 && vel.length() > 1) sound.tick?.(idx); click = idx; } if (i.hit && st === 'wrong' && w.t - t0 > .35) { w.nxt = w.t; if (w.t - t0 < 1.3) t0 = w.t - 1.3; } if (i.hit && st === 'set' && w.t - t0 > 1.5 && !w.put_) { w.put_ = w.t; sound.tick?.(3); if (w.asked_) w.say(null); } if ((i.hit || w.nxt && w.t - w.nxt < 1.2) && st === 'read') { w.nxt = 0; st = idx === BAD ? 'found' : 'wrong'; t0 = w.t; U.lift.value = idx; w.pick = idx; w.ch = G[idx]; sound.tick?.(3); if (st === 'wrong') { wrongN++; w.say(wrongN > 1 ? `Letter ${(idx + 1).toLocaleString('en')}. Nothing wrong with it.` : `That’s letter ${(idx + 1).toLocaleString('en')}. It’s fine.`); } else w.say('Here it is. It’s a T. It should be a C.'); } },
-    step(dt, t) { U.gd.value = lerp(U.gd.value, st === 'set' && t - t0 > 4.2 || st === 'run' && t - t0 < .5 ? 1 : 0, damp(4, dt)); U.at.value.lerp(q1.copy(at), damp(12, dt)); const e = t - t0, i = w.pick, hx = i !== undefined ? X(i) : at.x, hz = i !== undefined ? Z(i) : at.z; wg.position.copy(y.p).addScaledVector(sunV, 58); wg.lookAt(y.p); let gap = 1, tx = at.x, ty = 3.4 + sin(t * 1.4) * .08, tz = at.z, m = null, spin = 0; const up = 3.6;
-      if (st === 'wrong') { m = single(w.ch); const k = e < 1.3 ? smooth(.15, .8, e) : 1 - smooth(1.3, 1.9, e); ty = 1.3 + k * up - smooth(0, .09, e) * (1 - smooth(.09, .24, e)) * .22; gap = e < 1.98 ? 0 : 1; spin = k; tx = hx; tz = hz; if (e > 1.95 && !w.dn) { w.dn = 1; sound.thud(); w.drp = t; } if (e > 2.05) { w.dn = 0; st = 'read'; m.visible = false; U.lift.value = -1; w.later(2.5, () => st === 'read' && w.say(null)); m = null; } }
-      if (st === 'found') { m = single('T'); const k = smooth(.2, 1.4, e), out = smooth(3.4, 4.6, e); ty = 1.3 + k * up - smooth(0, .09, e) * (1 - smooth(.09, .24, e)) * .22; gap = 0; spin = k; tx = hx + out * out * 26; ty += out * 3; tz = hz + out * 4; if (e > 4.8) { m.visible = false; m = null; st = 'set'; t0 = t; w.say('With that T there, KJ’s liver stopped reading halfway along this row. Ammonia built up in his blood.'); } }
-      else if (st === 'set') { m = single('C'); const k = smooth(0, 1.4, e); if (!w.put_ && e > 14) w.put_ = t; if (!w.asked_ && !w.put_ && e > 4.6) { w.asked_ = 1; w.say(w.game.coarse ? 'The drug finds the place by matching the letters around it. Then it changes this one.' : 'The drug finds the place by matching the letters around it. Then it changes this one.'); } const q = w.put_ ? t - w.put_ : 0, up_ = sin(smooth(0, .3, q) * PI) * .35, dn = smooth(.22, .95, q) ** 1.6; tx = hx + (1 - k) * (1 - k) * 26; ty = 1.3 + up + (1 - k) * 3 + up_ - dn * up + (w.put_ ? 0 : sin(t * 1.9) * .09 * k); tz = hz; gap = 0; spin = 1 - smooth(.10, .70, q); if (q > .97) { st = 'run'; t0 = t; sound.thud(); sound.note(7, .12, .05); w.say('Doctors in Philadelphia built that drug for him in six months. He needs less medicine now, and can eat more protein. It isn’t a cure.'); w.look.kick = 1; } }
-      else if (st === 'run' || st === 'out') { m = single('C'); tx = hx; ty = 1.3; tz = hz; gap = 1; const k = max(0, e - .15); U.F.value = BAD + k * k * 120 + k * 120; U.wave.value = U.F.value; if (e < 7 && Math.floor(e * 14) !== w.tk) { w.tk = Math.floor(e * 14); sound.note((w.tk * 3) % 15, .045); } if (e > 5 && st === 'run') { st = 'out'; trays.visible = dusk.visible = true; w.later(2.2, () => w.say('That was one gene. You have about 20,000, and thousands of illnesses come from a mistake in just one.')); sound.chord([0, 2, 4, 7, 9], .12, .3); w.later(10.5, () => w.say(null)); w.later(11.2, () => sound.chord([0, 4, 7, 11, 14], .16, .35)); w.later(16.5, () => { w.say('KJ is walking and talking now.'); }); w.later(22.5, () => w.say('His doctors are now running a trial for five more children with illnesses like his. Each one gets a drug designed for them.')); w.win(29); } if (st === 'out') { const n = clamp(Math.floor((e - 22.6) / .52) + 1, 0, steps.length); for (let i = 0; i < n; i++) { const m = steps[i], a_ = e - 22.6 - i * .52; if (!m.visible) { m.visible = true; if (i < 14) { sound.note([0, 2, 4, 7, 9, 11, 14][(i * 2 + (i % 2)) % 7] + 7, .05); } } m.material.uniforms.b.value = max(.001, exp(-a_ * 2.2)); } } }
-      if (m) { m.visible = true; const tilt = spin; m.position.set(tx, ty - 1.3, tz); m.rotation.set(tilt * 1.18, 0, 0); m.scale.setScalar(1 + spin * .35); if (st === 'run' || st === 'out') m.position.y = .34 * exp(-max(0, e) * 2) ; }
-      const g = lerp(L.userData.g ?? 1, gap, damp(14, dt)); L.userData.g = g; { const h_ = U.ho.value, on_ = st === 'read' ? 1 : 0; w.hv = (w.hv || 0) + ((on_ - h_.y) * 170 - (w.hv || 0) * 15) * min(dt, .03); h_.y += w.hv * min(dt, .03); if (h_.x !== idx) { if (abs(h_.x - idx) > 1.5) { h_.x = idx; h_.y *= .3; } else h_.x = lerp(h_.x, idx, damp(22, dt)); } } L.rotation.z = -g * .03; R.rotation.z = g * .03; L.position.x = -g * .16; R.position.x = g * .16; const fly = st === 'out' || st === 'run' ? smooth(.12, 1.7, e) ** 1.5 * 46 : 0; tw.visible = !fly || e < 1.7; tw.position.lerp(q1.set(tx, ty + (m ? .1 : 0) + fly, tz + (m ? spin * .4 : 0)), w.t < .1 ? 1 : damp(st === 'read' ? 14 : 22, dt)); tw.rotation.set(-.42 + vel.z * .012, .5, -vel.x * .014 - .25); },
-    camera(dt, c) { w.fl.position.x = c.position.x; w.fl.position.z = c.position.z; const e = w.t - t0, f = c.aspect < .8 ? 1.4 : 1, hold = st === 'found' || st === 'set' ? smooth(0, 1.4, w.t - t0 + (st === 'set' ? 2 : 0)) : 0; c.far = st === 'out' ? 1000000 : 3200; const fx = lerp(at.x, X(BAD), hold), fz = lerp(at.z, Z(BAD), hold); cp.set(fx * .96 + 1.5, (12.5 - hold * 5) * f, fz + (12 - hold * 1.5) * f); cl.set(fx, 1.2 + hold * 2.4, fz - 1.2 + hold); let fov = c.aspect < .8 ? 44 : 33, foc = cp.distanceTo(cl);
-      if (st === 'run') { const k = smooth(.2, 5, e); cp.set(lerp(fx, 18, k), lerp(9, 30, k), lerp(fz + 10, fz + 50, k)); cl.set(lerp(fx, 0, k), 1, lerp(fz, fz + 12, k)); foc = cp.distanceTo(cl); } if (st === 'out') { const k = smooth(0, 9, e - 5), k2 = k * k; cp.set(lerp(18, 34, k), lerp(30, 205, k2), lerp(fz + 50, mid + 330, k2)); cl.set(lerp(0, 40, k), lerp(0, 0, k), lerp(fz + 12, mid - 560, k)); dusk.position.copy(c.position).setY(0); foc = cp.distanceTo(cl); w.look.ex = 1.35 + smooth(.2, 1, k) * .25; w.look.sat = lerp(.92, .80, smooth(.1, .5, k)); w.look.con = lerp(1.08, .98, smooth(.1, .5, k)); U.sweep.value = -120 + smooth(.0, .72, k) * 3700; table.visible = k < .16; c.near = lerp(.5, 20, smooth(.05, .3, k)); wg.visible = false; w.sun.castShadow = k < .1; w.scene.fog.color.set('#1c130c').lerp(w.fc ||= new THREE.Color('#8f6a4c'), smooth(.3, 1, k)); w.scene.fog.density = lerp(.0085, .00052, smooth(0, .5, k)); w.look.dof = 6 * (1 - smooth(0, .2, k));
-        const u = smooth(5.5, 16, e - 5), uu = u * u, hz_ = mid - 24 * (TD + 14), D = 27500 * (c.aspect < .8 ? 1.62 : 1), sx = 36 * (TW + 12) - (c.aspect < 1.2 ? 0 : 2500); // and up
-        if (u > 0) { const s_ = smooth(0, .8, u); cp.set(lerp(cp.x, sx, s_), lerp(cp.y, D, uu * (1 - .0 * u)), lerp(cp.z, hz_ + D * .20, uu)); cl.set(lerp(cl.x, sx, s_), 0, lerp(cl.z, hz_, smooth(0, .75, u))); c.near = lerp(20, 900, uu); w.scene.fog.density *= (1 - smooth(0, .25, u)); U.hi.value = smooth(.18, .62, u); U.sweep.value += u * 60000; w.look.ex = lerp(1.6, 1.25, u); w.look.sat = lerp(.8, .95, u); w.look.con = lerp(.98, 1.06, u); w.look.vig = lerp(.55, .3, u); dusk.scale.setScalar(1 + uu * 150); dusk.visible = u < .8; }
-        { const q = smooth(21.2, 28.8, e), n_ = c.aspect < .8 ? 1.5 : 1; if (q > 0) { const k_ = w.wk; cp.lerp(q1.set(k_.cx - 2600, 9800 * n_, k_.z0 + 21500 * n_), q); cl.lerp(q1.set(k_.cx + 2600, 0, k_.ztop - (c.aspect < .8 ? 15000 : 21000)), q); dusk.visible = true; U.hf.value = 1 - q; U.dw.value = q; w.look.ex = lerp(1.25, 1.0, q); w.look.sat = lerp(.95, 1.02, q); w.fl.position.y = lerp(-1.1, -160, min(1, q * 5)); c.near = lerp(900, 4000 * n_, q); U.sweep.value += q * 4000000; } }
-        U.roll.value = -.2 + smooth(16.2, 20.2, e) * 1.3; }
-      const s = w.t < .06 ? 1 : damp(st === 'out' ? 9 : 4.5, dt); (w.cp ||= cp.clone()).lerp(cp, s); (w.cl ||= cl.clone()).lerp(cl, s); c.position.copy(w.cp); c.up.set(0, 1, 0); c.fov = fov; c.updateProjectionMatrix(); c.lookAt(w.cl); w.look.focus = w.cp.distanceTo(w.cl) - (st === 'found' || st === 'set' ? 1 : 0); } };
+  const y = w.you, M = spheres(a.bin, a.ix), r = rng(11), coarse = w.game.coarse, sc = w.scene;
+  y.me.g.visible = false; w.body = new THREE.Group(); w.H = () => 0; w.doorS = 1.6; w.doorK = .5; w.dark = true;
+  sc.background = PAPER.clone(); sc.environment = null; w.hemi.intensity = 0; w.sun.intensity = 0; w.sun.castShadow = false;
+  const q1 = V(), q2 = V(), q3 = V(), QA = new THREE.Quaternion(), XA = V(1, 0, 0);
+  const C = Object.fromEntries(Object.entries(HUE).map(([k, v]) => [k, new THREE.Color(v)]));
+
+  // ---- the paints: one air for all of them, changed as you move from place to place ----
+  const UNI = [];
+  const BM = (o) => { const m = ballMat(w, o); UNI.push(m.userData.u); return m; };
+  const air = (f, n0) => { for (const u of UNI) { u.fog.value = f; u.n0.value = n0; } };
+  const crowdM = BM({ shade: .30, ink: 1 }), heroM = BM({ shade: .34, ink: 1 });
+  crowdM.userData.u.jig.value = 1; heroM.userData.u.jig.value = .25;
+  const liveM = BM({ shade: .30, ink: 1 }), liveM2 = BM({ shade: .30, ink: 1 }); liveM2.userData.u.jig.value = 0;
+  C.amine = new THREE.Color('#3f73b0'); C.oxo = new THREE.Color('#c8452f');
+  const labels = [];                                      // slips always face you, and are solid, so they never smear
+  const label = (s, h) => {
+    const t = slip(s), m = new THREE.Mesh(new THREE.PlaneGeometry(h * t.userData.w, h), new THREE.MeshBasicMaterial({ map: t, fog: false, toneMapped: false }));
+    labels.push(m); return m;
+  };
+
+  // ---- the way through, so that nothing big ever drifts across the lens ----
+  const KF = [
+    [0, -330, 30, -860, -470, 40, -560],
+    [9, -230, 24, -590, -330, 8, -330],
+    [15, -20, 44, -390, -150, 8, -60],
+    [20.5, 205, 74, -110, 12, 2, 205],
+    [26, 225, 50, 96, 22, 0, 268],
+    [29.5, 196, 26, 262, 12, -6, 392],
+    [32.5, 152, 22, 366, 2, -8, 456],
+    [35.8, 104, 32, 470, -48, 8, 562],
+    [38.6, 58, 10, 520, 24, -5, 600],
+    [41.2, 46, 6, 546, 28, -5, 606],
+    [43.4, 122, 26, 700, 14, 0, 852],
+    [45.8, 10, 4, 772, 0, 0, 870],
+    [47.6, 0, 1, 884, 0, 0, 980],
+    [49, 0, 2, 962, 0, 0, 1030],
+  ];
+  const cp = V(), cl = V(), spl = (k, i, u) => {           // one unbroken line through every key, with no stops on the way
+    const at = (j) => KF[clamp(j, 0, KF.length - 1)], A = at(i), B = at(i + 1), d = B[0] - A[0];
+    const sl = (j) => { const P = at(j - 1), N = at(j + 1); return j <= 0 || j >= KF.length - 1 ? 0 : (N[k] - P[k]) / (N[0] - P[0]); };
+    const u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * A[k] + (u3 - 2 * u2 + u) * d * sl(i) + (3 * u2 - 2 * u3) * B[k] + (u3 - u2) * d * sl(i + 1);
+  };
+  const curve = (t) => { let i = 0; while (i < KF.length - 2 && t > KF[i + 1][0]) i++;
+    const u = clamp((t - KF[i][0]) / (KF[i + 1][0] - KF[i][0]), 0, 1);
+    cp.set(spl(1, i, u), spl(2, i, u), spl(3, i, u)); cl.set(spl(4, i, u), spl(5, i, u), spl(6, i, u)); };
+  const way = []; for (let t = 0; t <= 49; t += .5) { curve(t); way.push([cp.x, cp.y, cp.z]); }
+  const off = (p) => { let b = 1e9; for (let i = 0; i < way.length; i++) { const q = way[i], x = p.x - q[0], yy = p.y - q[1], z = p.z - q[2], d = x * x + yy * yy + z * z; if (d < b) b = d; } return Math.sqrt(b); };
+
+  const rest = beyond(w); sc.add(rest);
+
+  // ---- the crowds: real molecules, packed as tightly as they really are ----
+  const SPEC = {
+    alb: ['alb', [C.alb]], alb2: ['alb', [C.alb2]], igg: ['igg', [C.igg]], fib: ['fib', [C.fib]],
+    gapdh: ['gapdh', [C.cyto1]], ldh: ['ldh', [C.cyto2]], bip: ['bip', [C.cyto4]], chap: ['chap', [C.chap]],
+    pro26: ['pro26', [C.pro26]], glud: ['glud', [C.cyto3]], imp: ['imp', [C.imp]],
+    ribo: ['riboL', [C.riboR, C.riboP]], natk: ['natk', [C.natk, new THREE.Color('#86a3bd'), C.imp]], cd36: ['cd36', [C.wallP]], igg0: ['cd36', [C.wallP2]], ntcp: ['ntcp', [C.skinP]], ldlr: ['ldlr', [C.ldlr]],
+    nuc: ['nuc', [C.hist, C.ndna]], otc: ['otcL', [C.mitoP]],
+  };
+  const slabs = [], pk = new Pack(30), K = coarse ? .24 : 1;
+  const region = (names, box, darts, keep, nSlab = 1, gap = 1.02, mat = crowdM) => {
+    const [x0, x1, y0, y1, z0, z1] = box;
+    for (let s = 0; s < nSlab; s++) {
+      const za = lerp(z0, z1, s / nSlab), zb = lerp(z0, z1, (s + 1) / nSlab), got = [];
+      let n = 0;
+      for (let i = 0; i < darts * K / nSlab; i++) {
+        q1.set(lerp(x0, x1, r()), lerp(y0, y1, r()), lerp(za, zb, r()));
+        const nm = names[(r() * names.length) | 0], mol = M[SPEC[nm][0]], R = mol.rad * gap;
+        if (keep && !keep(q1, mol.rad)) continue;
+        if (!pk.free(q1, R)) continue;
+        pk.add(q1, R);
+        QA.set(r() - .5, r() - .5, r() - .5, r() - .5).normalize();
+        got.push([mol, q1.clone(), QA.clone(), SPEC[nm][1]]); n += mol.n;
+      }
+      if (!n) continue;
+      const b = new Balls(mat, n);
+      for (const [mol, p, q, cols] of got) b.put(mol, p, q, cols, r());
+      const mesh = b.done(); sc.add(mesh);
+      slabs.push({ box: b.box.clone(), ms: [mesh] });
+    }
+  };
+  // full near the way through and thinner further off; `clear` keeps the lens free
+  const along = (core, fade, clear) => (p, R) => { if (hypot(p.x, p.y) > fade + 440) return false; const d = off(p); return d > clear + R && d < fade && (d < core || r() < (core / d) ** 3); };
+
+  // ---- proteins standing in a membrane, each the way up it really is ----
+  const stud = (W, side, names, tries, [x0, x1, y0, y1], keep, lift = 0, gap = 1.02) => {
+    const q = rng(names.length * 97 + tries), got = [], pack = new Pack(30), u = W.userData, Z = V(0, 0, 1); let n = 0;
+    for (let i = 0; i < tries * (coarse ? .6 : 1); i++) {
+      const x = lerp(x0, x1, q()), yy = lerp(y0, y1, q()), nm = names[(q() * names.length) | 0], mol = M[SPEC[nm][0]];
+      if (x > u.cut || (keep && !keep(x, yy)) || u.dist(x, yy) < u.T * .5 + 2) continue;
+      const N = u.normal(x, yy, side); q1.set(x, yy, u.z + u.f(x, yy) + side * u.h(x, yy));
+      if (!pack.free(q1, mol.rad * gap * .8)) continue; pack.add(q1, mol.rad * gap * .8);
+      q1.addScaledVector(N, lift - (u.T ? 2 : 0) + (u.T ? 0 : 0));
+      QA.setFromUnitVectors(Z, N).multiply(new THREE.Quaternion().setFromAxisAngle(Z, q() * TAU));
+      got.push([mol, q1.clone(), QA.clone(), SPEC[nm][1]]); n += mol.n;
+    }
+    if (!n) return; const b = new Balls(crowdM, n); for (const [m, p, k, cols] of got) b.put(m, p, k, cols, q());
+    const mesh = b.done(); sc.add(mesh); slabs.push({ box: b.box.clone(), ms: [mesh] });
+  };
+
+  // ---- the vessel: red cells, and the lining of the liver's smallest vessels, one thin cell with windows clean through it ----
+  const rbcM = membrane(w, HUE.rbc, '#8f2f31', '#cf6f5a'); UNI.push(rbcM.userData.u);
+  const rbcG = rbc(3750, coarse ? 48 : 96), cells = [], cellM = [];
+  for (const [x, yy, z, rx, rz] of [[-560, 2300, -3500, .5, .02], [760, -1400, -3640, -.2, -.04]]) {
+    const m = new THREE.Mesh(rbcG, rbcM); m.position.set(x, yy, z); m.rotation.set(rx, 0, rz); sc.add(m);
+    cells.push(Object.assign(m.position.clone(), { tilt: rx })); cellM.push(m);
+  }
+  const inCell = (p) => cells.some((c) => { const S = sin(c.tilt), K2 = cos(c.tilt), dy = p.y - c.y, dz = p.z - c.z, ly = dy * K2 + dz * S, d = hypot(p.x - c.x, dz * K2 - dy * S); if (d > 3750) return false;
+    const u = d / 3750, t = (.55 + 1.4 * u ** .9 - .72 * u ** 4) * 500 * (1 - u ** 14); return abs(ly) < t + 9; });
+
+  const CUT_W = 104, CUT_S = 14, TW = 24, holes = [[0, 0, 55]];
+  { const q = rng(41), add = (x, yy, R) => { if (holes.every((o) => hypot(o[0] - x, o[1] - yy) > o[2] + R + TW * 1.7)) holes.push([x, yy, R]); };
+    for (let j = -4; j <= 4; j++) for (let i = -5; i <= 4; i++) add((i + (j & 1) * .5) * 162 + (q() - .5) * 26, j * 144 + (q() - .5) * 26, 45 + q() * 11);
+    for (let k = 0; k < 160; k++) add((q() - .5) * 2300, (q() - .5) * 1700, 44 + q() * 12); }
+  const lining = wall(w, { W: 2800, H: 2100, T: TW, z: WALL, holes, cut: CUT_W, seg: [70, 54], fine: coarse ? .5 : 1, UNI,
+    f: (x, yy) => -(x * x + yy * yy) / 42000 + sin(x * .011 + yy * .006) * 6 + sin(yy * .017 - x * .005 + 1.7) * 4, paint: [HUE.wall, HUE.wallP, HUE.wallP2, HUE.wallIn] });
+  sc.add(lining);
+  const lu = lining.userData;
+  stud(lining, -1, ['cd36', 'cd36', 'natk', 'igg0'], 2600, [-280, CUT_W, -230, 230]);
+  { // the inside of the lining, where the cut opens it
+    const b = new Balls(crowdM, 9000), q = rng(77), pack = new Pack(12), kinds = ['gapdh', 'ldh', 'bip', 'alb'].map((k) => M[k]), cols = [[C.wallP], [new THREE.Color('#d8a78c')], [C.wallP2], [new THREE.Color('#a8605a')]];
+    for (let i = 0; i < 9000; i++) { const x = CUT_W - 1 - q() * 7, yy = (q() - .5) * 760, k = (q() * 4) | 0, m = kinds[k], h = lu.h(x, yy) - 5; if (h < 3) continue;
+      const z = (q() * 2 - 1) * h, R = m.rad * .62; if (abs(z) + R > h) continue; q1.set(x - R * .5, yy, WALL + lu.f(x, yy) + z); if (!pack.free(q1, R)) continue; pack.add(q1, R);
+      QA.set(q() - .5, q() - .5, q() - .5, q() - .5).normalize(); b.put(m, q1, QA, cols[k], q(), .8); }
+    const m = b.done(); sc.add(m); slabs.push({ box: b.box.clone(), ms: [m] }); }
+
+  // the liver cell's own skin, folded into soft fingers, with a pit where a bubble is being taken in
+  const PIT = V(0, -10, 0);
+  const skin = wall(w, { W: 2800, H: 2100, T: 0, z: SKIN, cut: CUT_S, seg: coarse ? [96, 80] : [150, 120], focus: [PIT.x, PIT.y, 170], UNI,
+    f: (x, yy) => { const d = hypot(x - PIT.x, yy - PIT.y), far = smooth(70, 170, d); return 64 * exp(-((d / 47) ** 6)) - far * (30 * max(0, sin(x * .047 + sin(yy * .02) * 1.2) * sin(yy * .041 + 1)) ** 1.5 + 8 * sin(x * .013 + yy * .009)); },
+    paint: [HUE.skin, HUE.skinP, HUE.skinP2, HUE.skin] });
+  sc.add(skin);
+  stud(skin, -1, ['ldlr', 'natk', 'ntcp', 'ntcp'], 2600, [-300, CUT_S, -240, 240], (x, yy) => hypot(x - PIT.x, yy - PIT.y) > 50);
+  stud(skin, -1, ['ldlr'], 260, [-46, CUT_S, -56, 36], (x, yy) => { const d = hypot(x - PIT.x, yy - PIT.y); return d > 37 && d < 60; }, 0, .8);
+
+  { const d = along(230, 440, 62); region(['alb', 'alb', 'alb', 'alb2', 'alb2', 'igg', 'igg', 'fib'], [-820, 420, -330, 330, -980, WALL - 8], 98000,
+    (p, R) => p.z < WALL + lu.f(p.x, p.y) - lu.h(p.x, p.y) - R - 6 && r() > smooth(-430, -90, p.z) * .80 && (p.x > -440 || p.z < -150) && d(p, R) && !inCell(p), 9, 2.1); }
+  // the narrow space behind the windows is as full as the blood is
+  region(['alb', 'alb', 'alb2', 'igg', 'fib', 'alb'], [-330, 300, -280, 280, WALL - 30, SKIN + 10], 13000, (p, R) => { const u = lu.h(p.x, p.y), z0 = WALL + lu.f(p.x, p.y), d = off(p);
+    return (u ? p.z > z0 + u + R + 2 : p.z > z0 + 6) && p.z < SKIN + skin.userData.f(p.x, p.y) - R * .8 - 5 && d > 46 + R && hypot(p.x, p.y + (p.z - WALL) * .05) > 46 + R; }, 3, 1.28);
+
+  // ---- the drug: a bubble of lipids seventy nanometres across ----
+  const LNP = [HUE.lnp, '#b98a45', '#f1dcae'], bubs = [];
+  for (let i = 0; i < (coarse ? 5 : 8); i++) {
+    const m = vesicle(w, 35, { paint: LNP, UNI, seg: coarse ? 24 : 36 }); let x = 0, yy = 0, q = 0;
+    do { const aa = 1.7 + r() * 3.4, rr = 100 + r() * 220; x = cos(aa) * rr - 40; yy = sin(aa) * rr * .6; q = 1e9; for (const k of way) if (k[2] < 60) q = min(q, hypot(k[0] - x, k[1] - yy)); } while (q < 78);
+    m.position.set(x, yy, -700 + (i + r()) / 8 * 780); m.rotation.set(r() * 6, r() * 6, r()); sc.add(m);
+    bubs.push({ m, v: V(0, 0, 1.4 + r()).multiplyScalar(11) });
+  }
+  // cut open, so the message coiled up inside it shows. +x is the open side
+  const opened = (tailOut) => {
+    const g = new THREE.Group(); g.add(vesicle(w, 35, { paint: LNP, cap: 9, UNI, seg: coarse ? 36 : 60 }));
+    const b = new Balls(heroM, 2600), q = rng(5), p = V(-8, 0, 0), d = V(1, 0, 0);
+    for (let i = 0; i < 1500; i++) { d.x += (q() - .5) * .7; d.y += (q() - .5) * .7; d.z += (q() - .5) * .7; d.normalize(); p.addScaledVector(d, .8);
+      if (p.length() > 27.5) { p.multiplyScalar(27.5 / p.length()); d.addScaledVector(p, -.02); } if (p.x > 5) { p.x = 5; d.x = -abs(d.x); } b.one(p.x, p.y, p.z, .62, i % 9 < 5 ? C.mrna : C.rna, 0); }
+    if (tailOut) { d.set(.8, -.5, -.1).normalize(); for (let i = 0; i < 260; i++) { d.x += (q() - .5) * .22; d.y += (q() - .5) * .22 - .002; d.z += (q() - .5) * .22 + (i > 70 ? .012 : 0); d.normalize(); p.addScaledVector(d, .8); b.one(p.x, p.y, p.z, .62, i % 9 < 5 ? C.mrna : C.rna, 0); } }
+    const m = b.done(); m.frustumCulled = false; g.add(m); return g;
+  };
+  const goIn = new THREE.Group(); goIn.add(vesicle(w, 35, { paint: LNP, UNI, seg: coarse ? 36 : 60 })); sc.add(goIn);
+
+  // one taken in a little earlier: still inside the pocket of skin that swallowed it, and coming undone
+  const ENDO = V(-64, 14, 566), endo = new THREE.Group(); endo.position.copy(ENDO);
+  endo.quaternion.setFromUnitVectors(XA, V(168, 18, -96).normalize());
+  endo.add(vesicle(w, 58, { paint: [HUE.skin, HUE.skinP, HUE.skinP2], cap: 16, UNI, seg: coarse ? 40 : 72 })); { const g = opened(1); g.position.set(2, -14, 6); endo.add(g); }
+  sc.add(endo); pk.add(ENDO, 30);
+
+  // ---- inside the liver cell ----
+  const inSkin = (p, R) => !(p.x > CUT_S && hypot(p.y - PIT.y, p.z - SKIN - 24) < 62 + R) && !(p.x > ENDO.x && hypot(p.y - ENDO.y, p.z - ENDO.z) < 30 + R) && p.z > SKIN + skin.userData.f(p.x, p.y) + (p.x > CUT_S + 4 ? -4 : 6) + R && q3.set(p.x - ENDO.x, p.y - ENDO.y, p.z - ENDO.z).length() > 64 + R;
+  { const d = along(95, 270, 30);
+    region(['gapdh', 'gapdh', 'ldh', 'bip', 'bip', 'chap', 'pro26', 'glud'], [-340, 340, -330, 330, SKIN, ENV - 40], 85000, (p, R) => inSkin(p, R) && d(p, R), 5, 1.5);
+    const e = along(130, 260, 52); region(['ribo'], [-260, 260, -250, 250, SKIN + 40, ENV - 70], 3000, (p, R) => inSkin(p, R) && e(p, R), 4); }
+
+  // the message being read: one ribosome, atom by atom, with the tape of mRNA running through it
+  const bigRibo = new Balls(heroM, M.ribo.n).put(M.ribo, V(34, -7, RIBO), QA.identity(), [C.riboR, C.riboP], 0).done();
+  sc.add(bigRibo);
+  const tape = new Balls(heroM, 900), tp = V(34, -30, RIBO - 6);
+  { const q = rng(9); let d = V(.2, 1, .1).normalize();
+    for (let i = 0; i < 900; i++) { d.x += (q() - .5) * .34; d.z += (q() - .5) * .34; d.y += (q() - .5) * .12; d.normalize();
+      tp.addScaledVector(d, .62); tape.one(tp.x, tp.y, tp.z, .62, C.mrna, 0); if (tp.y > 6) d.y -= .3; } }
+  sc.add(tape.done());
+
+  // ---- the nucleus: its double wall, its pores, and the DNA inside ----
+  const pores = [[0, 0, 46]];
+  { const q = rng(7); for (let i = 0; i < 60 && pores.length < 9; i++) { const a2 = q() * TAU, d = 175 + q() * 420, x = cos(a2) * d, yy = sin(a2) * d * .8;
+      if (pores.some((o) => hypot(o[0] - x, o[1] - yy) < 165)) continue; pores.push([x, yy, 46]); } }
+  const env = wall(w, { W: 2600, H: 1900, T: 16, z: ENV, f: (x, yy) => (x * x + yy * yy) / 84000 + sin(x * .013 + 1) * 3 + cos(yy * .017) * 3, holes: pores, seg: [64, 48],
+    paint: [HUE.env, HUE.envP, HUE.skinP2, '#c9b3b4'], UNI, fine: coarse ? .5 : 1 });
+  sc.add(env);
+  { const cols = [C.pore1, C.pore2, C.pore3]; let b = new Balls(heroM, M.pore.n).put(M.pore, V(0, 0, ENV), QA.identity(), cols, 0); sc.add(b.done());
+    b = new Balls(heroM, M.poreL.n * pores.length);
+    pores.forEach((o, i) => { if (i) b.put(M.poreL, q1.set(o[0], o[1], ENV + env.userData.f(o[0], o[1])), QA.identity(), cols, 0); }); sc.add(b.done()); }
+  stud(env, -1, ['ribo'], 240, [-330, 260, -230, 230], (x, yy) => pores.every((o) => hypot(o[0] - x, o[1] - yy) > 92), 14);
+  region(['nuc'], [-190, 190, -190, 190, ENV + 60, DNAZ + 260], 5000, (p) => (abs(p.z - DNAZ) > 26 || abs(p.y) > 24) && hypot(p.x, p.y) < 200 && hypot(p.x, p.y) > 16, 4);
+  { const d = along(130, 260, 34); region(['imp'], [-250, 250, -250, 250, ENV - 110, ENV + 140], 3000, (p, R) => abs(p.z - ENV) > 24 + R && (hypot(p.x, p.y) > 74 + R || abs(p.z - ENV) > 40 + R) && d(p, R), 2); }
+
+  // ---- the DNA, built atom by atom and able to open ----
+  const seq = []; for (let i = 0; i < BP; i++) { const g = a.gene[1002 - TGT + i]; seq.push(i === TGT ? 'T' : g); }
+  const dna = new Balls(liveM, BP * 2 * 4 + 8);
+  const openK = { v: 0, c: 0, flip: 0 };
+  const frame = (x, yy, z) => [yy, x, z + DNAZ];
+  const OUT = -.36, REACH = 3.7, PULL = [1, .80, .54, .30, .12], near = (d) => { while (d > PI) d -= TAU; while (d < -PI) d += TAU; return d; };
+  const putDNA = () => {
+    dna.k = 0;
+    for (let i = 0; i < BP; i++) {
+      const along = (i - TGT) * RISE, g = openK.v * exp(-(((along - openK.c) / 2.6) ** 2));
+      for (let s = 0; s < 2; s++) {
+        let aa = i * TWIST + (s ? PH2 : 0) + (s ? g * .5 : -g * .5);
+        const lift = s ? openK.flip * PULL[abs(i - TGT)] || 0 : 0;       // the opened strand loops out towards you, carrying its letter
+        if (lift) aa += near(OUT - aa) * min(1, lift * 1.15);
+        for (let q = 0; q < 4; q++) {
+          const [rr, dy, into, rad] = NUC[q], isBase = into > .5;
+          if (isBase && s && i === TGT) continue;                         // this one is drawn whole, atom by atom, below
+          const R2 = (RAD * rr + (isBase ? 0 : g * 1.5)) * (1 - into * .70) + lift * REACH;
+          dna.one(along + dy * RISE * (s ? -1 : 1), cos(aa) * R2, DNAZ + sin(aa) * R2, rad, isBase ? C.base : C.dna, (i * 2 + s) * .021);
+        }
+      }
+    }
+    if (dna.mesh) { const g = dna.mesh.geometry;
+      g.attributes.iPos.needsUpdate = true; g.attributes.iCol.needsUpdate = true; g.attributes.iRad.needsUpdate = true; }
+  };
+  putDNA(); const dnaMesh = dna.done(); dnaMesh.frustumCulled = false; sc.add(dnaMesh);
+  dna.mesh = dnaMesh;
+
+  // the letters themselves, in ink, big enough to read, only where the editor is working
+  const gl = glyphs(['A', 'C', 'G', 'T']);
+  const letters = lettering(gl.tex, gl.n, BP * 2); sc.add(letters);
+  letters.material.uniforms.fog.value = .004; letters.material.uniforms.n0.value = 6;
+  const lcol = letters.geometry.attributes.which.array, lfade = letters.geometry.attributes.fade.array;
+  for (let i = 0; i < BP; i++) for (let s = 0; s < 2; s++) { lcol[i * 2 + s] = gl.index[s ? comp[seq[i]] : seq[i]]; lfade[i * 2 + s] = 0; }
+  letters.geometry.attributes.which.needsUpdate = true;
+  const O = new THREE.Object3D();
+  const placeLetters = () => {
+    for (let i = 0; i < BP; i++) for (let s = 0; s < 2; s++) {
+      const aa = i * TWIST + (s ? PH2 : 0), R2 = RAD + 1.25;
+      O.position.set((i - TGT) * RISE, cos(aa) * R2, DNAZ + sin(aa) * R2);
+      O.quaternion.setFromUnitVectors(XA, q1.set(0, cos(aa), sin(aa))); O.scale.setScalar(1.2); O.updateMatrix(); letters.setMatrixAt(i * 2 + s, O.matrix);
+    }
+    letters.instanceMatrix.needsUpdate = true;
+  };
+  placeLetters();
+
+  // the one letter that matters: a whole adenine, every atom, with its name on it. Take off the blue group and it reads as G
+  const ADE = [[-1.291, 4.498], [.024, 4.897], [.877, 3.902], [.071, 2.771], [.369, 1.398], [-.668, .532], [-1.912, 1.023], [-2.320, 2.290], [-1.267, 3.124], [-2.479, 5.346], [1.611, .909], [1.611, .909]];
+  const base = new THREE.Group(), bb = new Balls(liveM2, 12); sc.add(base);
+  ADE.forEach(([x, yy], i) => bb.one((x + .55) * -.1, (yy - 2.7) * -.1, 0, i > 9 ? .19 : .185, i === 10 ? C.amine : i === 11 ? C.oxo : C.cp, 0));
+  const bbm = bb.done(); bbm.frustumCulled = false; base.add(bbm);
+  const mark = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, uniforms: { map: { value: gl.tex }, N: { value: gl.n }, a: { value: 0 }, b: { value: 2 }, k: { value: 0 }, o: { value: 0 } },
+    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D map; uniform float N, a, b, k, o; varying vec2 vU; float g1(float i, vec2 p){ return texture2D(map, vec2((clamp(p.x, .01, .99) + i) / N, p.y)).a; } float g(float i){ return g1(i, vU); }
+      float ring(float i){ float m = 0.; for (int n = 0; n < 12; n++) { float t = float(n) * .5236; m = max(m, g1(i, vU + vec2(cos(t), sin(t)) * .055)); } return m; }
+      void main(){ float q = mix(g(a), g(b), k), h = mix(ring(a), ring(b), k), v = max(q, h) * o; if (v < .03) discard; gl_FragColor = vec4(mix(vec3(.93, .87, .74), vec3(.018, .012, .010), q), v); }` }));
+  base.add(mark);
+  const chem = { v: 0 };
+  const putBase = (c) => {                                 // where the turned-out letter is, square on to you
+    const aa = TGT * TWIST + PH2, f = openK.flip, an = aa + near(OUT - aa) * min(1, f * 1.15), R2 = lerp(.35, RAD + REACH + .72, f);
+    base.position.set(0, cos(an) * R2 + f * .12, DNAZ + sin(an) * R2 - f * .75); base.quaternion.copy(c.quaternion);
+    const P = bb.P, v = chem.v, x = -(1.611 + .55) * .1, yy = -(.909 - 2.7) * .1;
+    P[30] = x - v * 2.4; P[31] = yy + v * 1.3 + sin(v * 5) * .12; P[32] = v * .5; bb.R[10] = .19 * (1 - smooth(.75, 1, v)) + .0001;
+    const q = smooth(.35, .8, v); P[33] = x - (1 - q) * .8; P[34] = yy - (1 - q) * .9; P[35] = .02; bb.R[11] = .19 * q + .0001;
+    bbm.geometry.attributes.iPos.needsUpdate = bbm.geometry.attributes.iRad.needsUpdate = true;
+    mark.position.set(0, .01, .24); mark.scale.setScalar(1.22); mark.material.uniforms.o.value = smooth(.55, .95, f); mark.material.uniforms.k.value = smooth(.62, .92, v);
+    base.visible = f > .02;
+  };
+
+  // ---- the editor: the measured base editor, held on the DNA the way it really holds it ----
+  const abeQ = new THREE.Quaternion().setFromUnitVectors(V(...M.abe.axis).normalize(), XA);
+  const abeOff = V(...M.abe.dna).applyQuaternion(abeQ).negate();
+  const editor = new THREE.Group();
+  { const b = new Balls(heroM, M.abe.n);
+    b.put(M.abe, abeOff, abeQ, [C.abe, C.dna, C.rna], 0);
+    const m = b.done(); m.frustumCulled = false; editor.add(m); }
+  sc.add(editor);
+
+  // ---- the enzyme his liver could not finish, and the one it can ----
+  const mito = new THREE.Group(); mito.position.set(330, -10, MITO); sc.add(mito);
+  for (let i = 0; i < 3; i++) {                           // the folded inner membrane, one fold behind another
+    const m = wall(w, { W: 420, H: 300, T: 10, z: 0, f: (x, z) => sin(x * .028 + i * 2) * 11 + cos(z * .034 + i) * 9, cut: 300, seg: [60, 44], paint: [HUE.mito, HUE.mitoQ, HUE.skinP2, HUE.mito], UNI });
+    m.position.set(-20 + i * 16, 6 + i * 10, 70 + i * 62); m.rotation.set(.30 + i * .06, .16 - i * .12, .1); mito.add(m);
+  }
+  const cpsFull = new Balls(heroM, M.cps1.n).put(M.cps1, V(-11, 2, 0), QA.identity(), [C.cps], 0).done();
+  const cpsCut = new Balls(heroM, M.cps1cut.n).put(M.cps1cut, V(15, 1, 0), QA.identity(), [C.cpsPale], 0).done();
+  cpsFull.frustumCulled = cpsCut.frustumCulled = false; mito.add(cpsFull, cpsCut);
+  const at = (m, x, yy, z) => { m.position.set(x, yy, z); return m; };
+  const onEnd = () => w.game.cam.aspect < .8, tagA = at(label('1,500 of 1,500', 1.35), -11, 8.4, -7), tagB = at(label('334 of 1,500', 1.35), 13.5, 8.4, -7); mito.add(tagA, tagB);   // on a phone the picture stands on its end
+  // ammonia going in through the whole enzyme and coming out as carbamoyl phosphate; piling up round the stub
+  const FLOW = coarse ? 120 : 220, flow = new Balls(liveM, FLOW), fl = [];
+  for (let i = 0; i < FLOW; i++) fl.push({ t: r(), k: r() < .62 ? 0 : 1, a: r() * TAU, s: .5 + r() * .7, j: r() });
+  for (let i = 0; i < FLOW; i++) flow.one(0, 0, 0, .3, C.nh3, 0);
+  const flowMesh = flow.done(); flowMesh.frustumCulled = false; mito.add(flowMesh);
+  const stepFlow = (t, dt) => {
+    const P = flow.P, Col = flow.C, R2 = flow.R;
+    for (let i = 0; i < FLOW; i++) {
+      const f = fl[i]; f.t += (.05 + f.s * .066) * dt;
+      if (f.t > 1) f.t -= 1;
+      const u = f.t;
+      if (f.k === 0) {                                     // the working enzyme: in one side, out the other
+        const x = lerp(-27, 5, u), yy = 2 + sin(u * 6.1 + f.a) * (3.4 - u * 2.2) + (u > .55 ? (u - .55) * 7 : 0);
+        const z = sin(u * 5.2 + f.a * 2) * (3.6 - u * 2.4);
+        P[i * 3] = x; P[i * 3 + 1] = yy; P[i * 3 + 2] = z;
+        const made = u > .62, c = made ? C.cp : C.nh3;
+        Col[i * 3] = c.r; Col[i * 3 + 1] = c.g; Col[i * 3 + 2] = c.b;
+        R2[i] = made ? .42 : .3;
+      } else {                                             // the stub: ammonia gathers and nothing happens
+        const a2 = f.a + t * .5 * f.s, rr = 8.2 + sin(t * .8 + f.j * 9) * 1.6;
+        P[i * 3] = 15 + cos(a2) * rr; P[i * 3 + 1] = 1 + sin(a2 * 1.3 + f.j * 6) * rr * .8; P[i * 3 + 2] = sin(a2) * rr;
+        Col[i * 3] = C.nh3.r; Col[i * 3 + 1] = C.nh3.g; Col[i * 3 + 2] = C.nh3.b; R2[i] = .3;
+      }
+    }
+    const g = flowMesh.geometry; g.attributes.iPos.needsUpdate = true; g.attributes.iCol.needsUpdate = true; g.attributes.iRad.needsUpdate = true;
+  };
+  const mitoAt = slabs.length;
+  region(['otc', 'otc', 'glud'], [250, 410, -70, 70, 630, 770], coarse ? 3200 : 1600, (p) => p.distanceTo(mito.position) < 86 && q3.set(332, 0, MITO).distanceTo(p) > 40 && q3.set(336, 10, MITO - 44).distanceTo(p) > 26 && !(p.z < MITO + 6 && abs(p.y) < 24), 1);
+  for (let i = mitoAt; i < slabs.length; i++) slabs[i].mito = 1;
+  mito.visible = false;
+
+  // ---- the last picture: the seven genes in the trial, each with its enzyme and an editor of its own ----
+  const plate = new THREE.Group(), PZ = 3000, tall = innerWidth < innerHeight; plate.position.set(0, 0, PZ); plate.visible = false; sc.add(plate);
+  const spots = tall ? [[0, 41], [17.5, 15], [-13.5, 11], [17.5, -14], [-13.5, -18], [17.5, -43], [-13.5, -47]] : [[0, 0], [31, 9], [1, 23], [-31, 19], [31, -16], [-1, -26], [-29, -5]];
+  const half = tall ? [36.5, 62] : [48, 39], tone = (c) => [0, .055, -.05, .09].map((l) => new THREE.Color(c).offsetHSL(0, 0, l));
+  { const q = rng(23), Q2 = new THREE.Quaternion(), Q3 = new THREE.Quaternion();
+    GENES.forEach(([name, key, hue], i) => {
+      const [px, py] = spots[i], mol = M[key], g = new THREE.Group(), L = 76, b = new Balls(heroM, L * 8 + M.abe.n + mol.n); g.position.set(px, py, (q() - .5) * 5); g.rotation.z = (q() - .5) * .30;
+      for (let k = 0; k < L; k++) for (let s = 0; s < 2; s++) { const aa = k * TWIST + (s ? PH2 : 0) + i;
+        for (const [rr, dy, into, rad] of NUC) { const R = RAD * rr * (1 - into * .7); b.one((k - L / 2 + (s ? -dy : dy)) * RISE, cos(aa) * R, sin(aa) * R, rad, into > .5 ? C.base : C.dna, 0); } }
+      Q2.setFromAxisAngle(XA, PI - .2 + (q() - .5) * .5); Q3.copy(Q2).multiply(abeQ);
+      b.put(M.abe, q1.copy(abeOff).applyQuaternion(Q2).add(q3.set(8, 0, 0)), Q3, [C.abe, C.dna, C.rna], 0);
+      Q2.set(q() - .5, q() - .5, q() - .5, q() - .5).normalize(); b.put(mol, q1.set(-8, 1.6 + mol.rad * .82, -2), Q2, tone(hue), 0);
+      const m = b.done(); m.frustumCulled = false; g.add(m); plate.add(g);
+      const lb = label(name, 3.2); lb.position.set(px - 8, py - 4.6, -8); plate.add(lb);
+    });
+    // the cell they all work in, crowded behind them
+    const kinds = [['gapdh', C.cyto1], ['ldh', C.cyto2], ['bip', C.cyto4], ['chap', C.chap], ['glud', C.cyto3], ['alb', C.skinP2], ['imp', C.imp], ['pro26', C.pro26]], pack = new Pack(30), fill = new Balls(crowdM, coarse ? 60000 : 130000);
+    for (let i = 0; i < 26000 && fill.k < fill.cap - 200; i++) { const [k, c] = kinds[(q() * kinds.length) | 0], m = M[k], z = 22 + q() ** 1.4 * 90, R = m.rad * .9, w2 = 1 + z / 120; q1.set((q() * 2 - 1) * half[0] * 1.25 * w2, (q() * 2 - 1) * half[1] * 1.25 * w2, z + R * .5);
+      if (!pack.free(q1, R)) continue; pack.add(q1, R); Q2.set(q() - .5, q() - .5, q() - .5, q() - .5).normalize(); fill.put(m, q1, Q2, [c], q()); }
+    plate.add(fill.done()); }
+
+  // ---- the look: flat colour on cold-pressed paper, and a wash of clean water when the story turns ----
+  const PP = pass(`uniform sampler2D t;uniform sampler2D bar;uniform vec4 br;uniform float asp,wash;uniform vec3 PAPER;
+    float h(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
+    float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    void main(){vec2 q=vec2(v.x*asp,v.y);vec3 c=texture2D(t,v).rgb;
+      float tooth=n(q*420.)*.55+n(q*170.+3.)*.45, wsh=n(q*2.7)*.6+n(q*6.3+5.)*.4;
+      c*=.958+.080*tooth; c*=.974+.050*wsh;
+      c=mix(c,PAPER,wash);
+      vec2 b=(v-br.xy)/br.zw;if(b.x>0.&&b.x<1.&&b.y>0.&&b.y<1.)c=texture2D(bar,b).rgb;
+      gl_FragColor=vec4(c,1.);}`, { t: null, asp: 1, wash: 0, PAPER, bar: null, br: new THREE.Vector4(2, 2, 1, 1) });
+  w.look = { flat_: 1, line: 0, bloom: 0, th: 2, ex: 1, sat: .99, con: 1.03, vig: .18, post: PP };
+  w.hear = [['heartbeat_adult', .16]];
+
+  // ---- the scale bar a painter puts in the corner, kept honest at every depth. It is laid on the finished picture, so it never blurs ----
+  const barC = document.createElement('canvas'), barX = barC.getContext('2d'), barT = new THREE.CanvasTexture(barC); barT.colorSpace = THREE.SRGBColorSpace; barT.generateMipmaps = false; barT.minFilter = THREE.LinearFilter;
+  barC.width = 512; barC.height = 128; PP.uniforms.bar.value = barT;
+  let barKey = '';
+  const setBar = (c, dist) => {
+    const H = innerHeight, W = innerWidth, px = H / (2 * dist * Math.tan(c.fov * PI / 360));   // screen pixels to a nanometre, at the thing you are looking at
+    const want = 92 / px, p = 10 ** Math.floor(Math.log10(want)), m = want / p, nm = (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p, len = nm * px, key = nm + '|' + len.toFixed(1);
+    if (key !== barKey) { barKey = key; const x = barX;       // 128 by 32 on the page, drawn four times over
+      x.fillStyle = '#f6f0df'; x.fillRect(0, 0, 512, 128); x.fillStyle = x.strokeStyle = '#241e19'; x.font = '500 60px Garamond, Cardo, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(nm >= 1000 ? nm / 1000 + ' \u00b5m' : nm + ' nm', 256, 48); const a = 256 - len * 2; x.fillRect(a, 98, len * 4, 5); x.fillRect(a, 88, 5, 25); x.fillRect(a + len * 4 - 5, 88, 5, 25); barT.needsUpdate = true; }
+    const bw = 132, bh = 33; PP.uniforms.br.value.set(1 - (bw + 22) / W, 1 - (bh + 20) / H, bw / W, bh / H);
+  };
+
+  // ---- the story ----
+  const AIR = { blood: [.00062, 90, 2600], cell: [.0016, 30, 1100], mito: [.0016, 34, 420], dna: [.0062, 9, 300], more: [.016, 34, 420] };
+  const FAR = [[C.alb, C.igg], [C.cyto1, C.cyto2], [C.hist, C.ndna], [C.cyto2, C.cyto1]];
+  let fogV = AIR.blood[0], n0V = AIR.blood[1], farV = AIR.blood[2];
+  let st = 'blood', t0 = 0, edX = -17, done = 0, touched = 0, lastTick = 0, washV = 0;
+  const say = (s) => w.say(s);
+  w.later(2.4, () => say('KJ was born with a wrong letter in each copy of one gene. Ammonia filled his blood.'));
+  w.later(11, () => say('The drip brings fat bubbles, seventy nanometres across, holding his drug.'));
+  w.later(20, () => say('Only liver vessels have windows like these. A bubble goes through.'));
+  w.later(36.5, () => say('Inside the cell the editor is built, and carried into the nucleus.'));
+
+  const toEdit = () => {
+    st = 'edit'; t0 = w.t; w.tween(1.8, (p) => { openK.flip = p * p * (3 - 2 * p); }); sound.chord([0, 4, 7], .07, .05);
+    say('Three billion letters, and the guide finds the one A that is wrong.');
+  };
+  const doEdit = () => {
+    if (done) return; done = 1; st = 'done'; t0 = w.t; sound.pop(1.4);
+    openK.flip = 1; w.tween(2.2, (p) => { chem.v = p; });
+    w.later(.5, () => sound.note(7, .1)); w.later(1.6, () => sound.note(9, .12));
+    w.later(2.2, () => { sound.note(12, .12); say('The A becomes a G. Nothing is cut, and the cell reads the gene right.'); });
+    w.later(9.6, () => w.tween(1.6, (p) => { openK.flip = 1 - p * p * (3 - 2 * p); }));
+    w.later(12.5, () => { st = 'protein'; t0 = w.t; mito.visible = true;
+      say('His copy stopped at 334 of 1,500. The whole enzyme clears the ammonia.'); });
+    w.later(27, () => { st = 'turn'; t0 = w.t; });
+    w.later(28.8, () => { plate.visible = true; mito.visible = base.visible = false; dnaMesh.visible = false; letters.visible = false; editor.visible = false; st = 'more'; t0 = w.t;
+      say('The trial covers seven genes. Five more children, each with their own drug.'); });
+    w.later(34, () => w.win(6));
+  };
+
+  return {
+    S: () => ({ st }),
+    mode: () => st === 'find' ? 'point' : 'walk',
+    tool: () => q3.set(edX, 0, DNAZ),
+    toolN: V(0, 1, 0),
+    pivot: () => (st === 'find' || st === 'edit' || st === 'done' ? q3.set(edX, 0, DNAZ) : st === 'protein' ? mito.position : y.p),
+    reach: [.5, .26, .7, 1.4],
+    bot: () => {
+      if (st === 'find') return { x: clamp((0 - edX) * .4, -1, 1), y: 0 };
+      if (st === 'edit') return { x: 0, y: 0, jump: w.t - t0 > 4 };
+      return { x: 0, y: 0 };
+    },
+    drive(dt, i) {
+      y.t += dt;
+      if (st === 'find') {
+        if (abs(i.x) > .02) { touched = w.t; edX = clamp(edX + i.x * 9 * dt, -17, 17); }
+        else if (w.t - touched > 6.5) edX = lerp(edX, 0, damp(.8, dt));
+        if (abs(edX - lastTick) > RISE * 3) { lastTick = edX; sound.note(Math.round(edX * 3) % 5, .018); }
+        if (abs(edX) < .3) { edX = 0; toEdit(); }
+      } else if (st === 'edit') { if (w.t - t0 > 1.2 && (i.hit || w.t - t0 > 9)) doEdit(); }
+      y.p.copy(w.cp || cp);
+    },
+    step(dt, t) {
+      w.T0.value = t;
+      for (const b of bubs) { b.m.position.addScaledVector(b.v, dt); if (b.m.position.z > WALL - 90) b.m.position.z -= 760; b.m.rotation.y += dt * .2; }
+      const dn = smooth(20.5, 32, t); goIn.position.set(sin(t * .7) * 2 * (1 - dn), lerp(6, PIT.y, dn), lerp(90, SKIN + 24, dn)); goIn.rotation.set(sin(t * .3) * .4, t * .18, 0);
+      const on = st === 'find' || st === 'edit' || st === 'done';
+      if (on || st === 'protein' || st === 'turn' || st === 'more') {
+        const ang = (TGT + edX / RISE) * TWIST;
+        editor.position.set(edX, 0, DNAZ);
+        editor.rotation.set(-ang + PI, 0, 0);
+      } else {
+        editor.position.set(lerp(30, 0, smooth(32, 48, t)), lerp(-4, 0, smooth(40, 48, t)), lerp(RIBO + 4, ENV + 30, smooth(32, 48, t)));
+        editor.rotation.set(t * .2, t * .13, 0);
+        editor.scale.setScalar(smooth(28, 33, t) * .92 + .08);
+      }
+      // the two strands open where the editor sits, and close again when it leaves
+      const wantOpen = st === 'edit' || st === 'done' ? 1 : st === 'find' ? .12 : 0;
+      openK.c = edX; openK.v = lerp(openK.v, wantOpen, damp(1.6, dt));
+      if (on) {                                   // the letters come up on either side of the editor while you look, and leave for the one that counts
+        putDNA(); const i0 = TGT + edX / RISE;
+        for (let k = 0; k < BP * 2; k++) { const i = k >> 1, d = abs(i - i0); lfade[k] = lerp(lfade[k], st !== 'find' || k & 1 || i % 4 || d < 23 || d > 44 ? 0 : 1, damp(st === 'find' ? 2.6 : 5, dt)); }
+        letters.geometry.attributes.fade.needsUpdate = true;
+      }
+      if (mito.visible) stepFlow(t, dt);
+      washV = lerp(washV, st === 'turn' ? .8 : 0, damp(st === 'turn' ? 1.7 : 1.4, dt));
+      PP.uniforms.wash.value = washV;
+      if (st === 'blood' && t > 49.4) { st = 'find'; t0 = t; touched = t; }
+    },
+    camera(dt, c) {
+      const t = w.t, e = t - t0;
+      c.near = .2;
+      if (st === 'blood') curve(t);
+      else if (on2()) {
+        const close = st === 'find' ? 0 : st === 'edit' ? smooth(0, 3, e) : 1 - smooth(9.4, 11.6, e) * .6;
+        cp.set(edX + lerp(2, 1.2, close), lerp(10, 6.9, close), DNAZ - lerp(30, 10.8, close));
+        cl.set(edX - lerp(.4, .1, close), lerp(.8, 3.9, close), DNAZ - lerp(.4, 1.6, close));
+      } else if (st === 'protein' || st === 'turn') {
+        const k = smooth(0, 5, e), T_ = onEnd(); tagA.position.set(T_ ? -10 : -10.6, T_ ? 11 : 9.6, T_ ? -6 : -1); tagB.position.set(T_ ? 14 : 14.4, T_ ? 10 : 8.8, T_ ? -6 : -1);
+        cp.set(mito.position.x + lerp(8, 2, k), mito.position.y + lerp(13, 6, k), mito.position.z - lerp(48, T_ ? 52 : 26.5, k));
+        cl.copy(mito.position).add(q1.set(T_ ? -5 : 2, lerp(0, 1, k), 0));
+      } else if (st === 'more') {                 // from his own, slowly back until you can see them all, and then never quite still
+        const k = smooth(-1, 10, e), tn = Math.tan(c.fov * PI / 360), fit = max(half[1] / tn, half[0] / (tn * c.aspect)) * .97;
+        cp.set(lerp(spots[0][0] - 2, sin(e * .12) * 5, k), lerp(spots[0][1] + 1, sin(e * .09) * 3, k), PZ - lerp(30, fit, k)); cl.set(lerp(spots[0][0], 0, k), lerp(spots[0][1], 0, k), PZ);
+      }
+      if (st !== 'blood' && st !== 'more' && !((st === 'protein' || st === 'turn') && onEnd())) { const wide = clamp(1.62 / max(.5, c.aspect), 1, st === 'edit' || st === 'done' ? 1.35 : 2.35); cp.lerpVectors(cl, cp, wide); }
+      const A = st === 'blood' ? (w.cp && w.cp.z > SKIN - 20 ? AIR.cell : AIR.blood) : st === 'protein' || st === 'turn' ? AIR.mito : st === 'more' ? AIR.more : AIR.dna;
+      const k2 = t < .06 ? 1 : damp(1.6, dt);
+      fogV = lerp(fogV, A[0], k2); n0V = st === 'more' ? w.cp.distanceTo(w.cl) + 10 : lerp(n0V, A[1], k2); farV = lerp(farV, A[2], k2); air(fogV, n0V); c.far = farV;
+      rest.position.copy(c.position);
+      { const bl = st === 'blood' ? 1 - .6 * smooth(30, 46, t) : 0; w.look.sat = lerp(st === 'protein' ? 1.24 : 1.06, 1.2, bl); w.look.con = lerp(st === 'protein' ? 1.12 : 1.05, 1.14, bl); }
+      const FA = FAR[A === AIR.blood ? 0 : A === AIR.cell ? (t > 44 ? 2 : 1) : A === AIR.dna ? 2 : 3]; rest.userData.u.a.value.lerp(FA[0], k2); rest.userData.u.b.value.lerp(FA[1], k2);
+      letters.material.uniforms.fog.value = fogV; letters.material.uniforms.n0.value = n0V;
+      if (st === 'more' && !w.jumped) { w.jumped = 1; w.cp.copy(cp); w.cl.copy(cl); }
+      const s = t < .06 ? 1 : damp(st === 'blood' ? 2.6 : 3.2, dt);
+      (w.cp ||= cp.clone()).lerp(cp, s); (w.cl ||= cl.clone()).lerp(cl, s);
+      c.position.copy(w.cp); c.up.set(...((st === 'protein' || st === 'turn') && onEnd() ? [1, 0, 0] : [0, 1, 0])); c.lookAt(w.cl); c.updateProjectionMatrix();
+      { const vis = w.cp.z < 330; for (const m of cellM) if (m.visible !== vis) m.visible = vis; }
+      if (on2()) putBase(c); for (const m of labels) if (m.parent.visible) m.quaternion.copy(c.quaternion);
+      setBar(c, max(1, w.cp.distanceTo(w.cl)));
+      for (const q of slabs) { const vis = st !== 'more' && !q.mito === !mito.visible && q.box.distanceToPoint(w.cp) < (st === 'blood' ? (w.cp.z > SKIN ? 175 : w.cp.z > 230 ? 210 : 280) * (coarse ? .8 : 1) : farV * .45); for (const m of q.ms) if (m.visible !== vis) m.visible = vis; }
+    },
+  };
+  function on2() { return st === 'find' || st === 'edit' || st === 'done'; }
 };

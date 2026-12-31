@@ -71,7 +71,7 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 
 /* Baby KJ: the painter's own hand, written on the plate beside the picture */
 [data-w=one-letter]{--f:Cardo,Garamond,serif}
-[data-w=one-letter] #hud .say{font-size:clamp(16px,1.3vw,21px);line-height:1.42;font-style:italic;color:#241e19;text-shadow:none;background:#f7f1e0f2;padding:13px 20px 12px;border-left:2px solid #241e19;max-width:min(30em,calc(100vw - 2*var(--x)))}
+[data-w=one-letter] #hud .say{width:max-content;font-size:clamp(16px,1.3vw,21px);line-height:1.42;font-style:italic;color:#241e19;text-shadow:none;background:#f7f1e0f2;padding:13px 20px 12px;border-left:2px solid #241e19;max-width:min(30em,calc(100vw - 2*var(--x)))}
 [data-w=one-letter] #hud #do{font:italic clamp(14px,1.1vw,17px)/1.3 Cardo,Garamond,serif;color:#241e19;text-shadow:none;background:#f7f1e0f2;padding:7px 14px;border-left:2px solid #241e19}
 [data-w=one-letter] #hud .say .row{white-space:normal}
 

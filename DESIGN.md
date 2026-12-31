@@ -42,24 +42,25 @@ No bars, no buttons on screen. One faint dot opens the menu. The way out is a do
 ## The planet
 A meadow small enough to run round, one long-eared rabbit, and fifteen stone moon gates. The picture in each gate is
 what's really behind it. The sun stays put, so half the planet is always night, with a moon and fireflies.
-Flowers come up as you run, and more come up round each gate you've been through.
+Flowers come up as you run, and more come up round each gate you've been through. Five butterflies fly ahead of you to
+the nearest gate you haven't been through. After the last one the whole planet flowers and its lights lift off and circle it.
 
 ## The worlds
 | | Made of | You | Verb | The turn | Register |
 |---|---|---|---|---|---|
 | **Coral Vita** | Museum scans of real coral, HDR sky through moving water. Hyper-real | a diver, first person | break a coral, set the pieces | the pieces close up and fuse, and years pass in a minute: a whole reef, fish and all | hush, then abundance |
 | **Rosie** | A real field at the last hour of sun, in flower: scanned grass, daisies, poppies, cornflowers | Rosie | run | the fence. She clears it | plain physical happiness |
-| **Cellino** | Macro photograph of living tissue lit from behind. Rose, amber, pearl; wet, soft, no glow | a pair of hands' worth of light | touch blood cells, steer what they become | the sheet of cells you made starts beating, in time, on its own | tender |
-| **Vesuvius** | The project's own scroll and ink images | a lamp | unroll | the word they really found, in the scan they really found it in | goosebumps |
-| **Aurora** | A letterpress shop: the real gene set in metal type, raking light, ink and brass | a hand with tweezers | read along the rows, find the wrong letter, swap it | it prints clean; pull back; how much type there is | relief |
-| **Zipline** | Real elevation of the hills of Rwanda, at first light, in mist | the aircraft | fly the route and let go | the parachute coming down and people walking out to it | pride |
+| **Cellino** | Macro photograph of living tissue lit from behind. Rose, amber, pearl; wet, soft, no glow | a pair of hands' worth of light | touch blood cells, steer what they become | the sheet of cells you made starts beating, in time, on its own; then a heart with three patches on it | tender |
+| **Vesuvius** | The project's own scroll and ink images | a lamp | unroll | the charcoal turns back to the papyrus it was, on a terrace the day before, with swallows (imagined) | goosebumps |
+| **Aurora** | A letterpress shop: the real gene set in metal type, raking light, ink and brass | a hand with tweezers | read along the rows, find the wrong letter, swap it | pull back: 20,000 trays of type make a baby's footprints, which walk off the page into the sun | relief |
+| **Zipline** | Real elevation of the hills of Rwanda, at first light, in mist. Fields, woods and tracks are drawn | the aircraft | fly the route and let go | the parachute coming down and people walking out to it | pride |
 | **Dwarf planet** | NASA star map; surfaces built from real maps of icy worlds | someone with a stack of photographs | slide them until a dot stops moving | the dot becomes ground under your feet, very quiet | awe |
 | **Matteo Paz** | The telescope's own infrared picture of the whole sky | a searchlight | sweep the sky; it catches what changes | all 1.5 million at once | vertigo |
 | **Light Bio** | Real petunias, real night, an eye adapting | a person in a dark garden | wait | the dark turns out to be full | calm |
-| **Science Corp** | A kitchen table and a letter, seen through 378 dots | someone reading again | look | the letters turn into a word, then who it's from | a lump in the throat |
+| **Science Corp** | A kitchen table and a letter, seen through 378 dots | someone reading again | look | the letters turn into a word, then the room comes back, then the girl at the window, one tooth short | a lump in the throat |
 | **Loyal** | Ink and watercolour on paper: a big empty beach, a few brushstrokes of dog | someone with an old dog | walk slowly | 1,317 dogs over the dune, each a brushstroke | laughing while crying |
 | **Monumental Labs** | A Piranesi etching, with real marble (scanned sculpture) under the ink | a chisel | carve | a face comes out of the block. Then the nose goes back on | funny, then grand |
-| **Earth Species** | Real recordings where licences allow, drawn as sound | something in the grass at night | call and listen | the herd answers, one voice at a time | being heard |
+| **Earth Species** | Real recordings where licences allow, drawn as sound | something in the grass at night | call and listen | she answers, the sound turns to daylight, and the calf tucks in under her mum | being heard |
 | **Every Cure** | A pharmacy with every drawer in it | the person looking | open, try, carry on | a drawer opened for one thing lights a house for another | hope |
 | **JoyCon** | San Francisco's real streets and building heights | a red balloon | drift, hand yourself over | the city goes from grey to colour, person by person | a party |
 

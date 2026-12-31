@@ -1,0 +1,6 @@
+[
+ {"file": "spool.bin", "title": "Protein Data Bank entries 1KX5 (DNA wound on its spool), 6T90 (Oct4 and Sox2 on it), 8OTS (c-Myc and Max on it) and 6VTX (Klf4 on DNA)", "author": "Davey et al. 2002; Michael et al. 2020; Michael et al. 2023; Sharma et al. 2021", "source_url": "https://www.rcsb.org/structure/1KX5", "licence": "CC0 1.0", "changes": "Four separate structures put together on one spool. Where Klf4 sits on the spool is our guess."},
+ {"file": "brain.glb", "title": "3D reference organ brain-male v1.4", "author": "HuBMAP Human Reference Atlas, from the Allen Human Reference Atlas", "source_url": "https://cdn.humanatlas.io/digital-objects/ref-organ/brain-male/v1.4/", "licence": "CC BY 4.0", "changes": "One half kept, with three of the deep parts; decimated; coloured by us."},
+ {"file": "knee.glb", "title": "3D reference organ knee-male-left v1.2", "author": "HuBMAP Human Reference Atlas", "source_url": "https://cdn.humanatlas.io/digital-objects/ref-organ/knee-male-left/v1.2/", "licence": "CC BY 4.0", "changes": "Bones trimmed, decimated, coloured by us."},
+ {"file": "rain.bin", "title": "Blood cells settling", "author": "Simulated for this project", "licence": "Made for this project"}
+]

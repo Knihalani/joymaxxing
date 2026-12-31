@@ -1,0 +1,29 @@
+// A colony of stem cells in wet clay. Each one is pressed flat against its neighbours, pinches in two, and pushes the others along.
+import { THREE, V, TAU, PI, sin, cos, abs, min, max, sqrt, hypot, floor, lerp, clamp, damp, smooth, pop, rng } from '../kit.js';
+import { soft, damp_ } from './new-cells-matter.js';
+const NB = 8, K = 9;
+const SHAPE = `uniform highp sampler2D nbt;uniform float tall;attribute vec4 ce;varying float vC,vBad;varying vec3 vD;varying float vN_;
+vec3 cN;vec3 cell(vec3 d){float R=ce.x,b=ce.y;float h=mix(tall,.42,b);float an=atan(d.z,d.x);float lob=1.+b*(.22*sin(an*5.+ce.w*20.)+.12*sin(an*9.+ce.w*50.));vec3 e=vec3(R*lob,R*h,R*lob);vec3 q=d/e;float l=length(q);float F=pow(l,${K}.);vec3 g=${K}.*pow(l,${K - 2}.)*d/(e*e);float con=0.;
+for(int j=0;j<${NB};j++){vec4 n=texelFetch(nbt,ivec2(j,int(ce.z+.5)),0);if(n.w<=0.)break;float k=max(dot(d,n.xyz),0.)/n.w;float p=pow(k,${K - 1}.);F+=p*k;g+=${K}.*p*n.xyz/n.w;con=max(con,p*k);}
+float dn=max(-d.y,0.)/(R*.40);float p=pow(dn,${K - 1}.);F+=p*dn;g+=vec3(0.,-${K}.*p/(R*.40),0.);
+cN=normalize(g);vC=con/F;vec3 o=d*pow(F,-1./${K}.);float up=smoothstep(0.,.35,d.y)*(1.-b);vec2 w=(o.xz-vec2(fract(ce.w*13.)-.5,fract(ce.w*29.)-.5)*.22)/(R*.50);float nh=exp(-pow(dot(w,w),1.6))*up;o.y+=nh*.17*R;cN=normalize(cN-vec3(1.,0.,0.)*(-w.x*nh*.62)*1.-vec3(0.,0.,1.)*(-w.y*nh*.62));vN_=nh;return o;}`;
+
+export function colony(w, MAX = 300) {
+  const lo = w.game.coarse, tx = new Float32Array(NB * MAX * 4), nbt = new THREE.DataTexture(tx, NB, MAX, THREE.RGBAFormat, THREE.FloatType); nbt.needsUpdate = true; const U = { nbt: { value: nbt }, tall: { value: .50 } }, wet = { value: 1 };
+  const g0 = new THREE.IcosahedronGeometry(1, lo ? 6 : 11), g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', g0.attributes.position); g.setAttribute('normal', g0.attributes.position); const ce = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4); g.setAttribute('ce', ce);
+  const m = damp_(soft(w, '#CDBBB8', '#97797F', { s: 1.15, wet, rings: 9, ring: 0, bump: .05, env: 1.1, u: U, vdecl: SHAPE, vn: 'vec3 sP=cell(normalize(position));objectNormal=cN;', v: 'transformed=sP;vD=normalize(position);vP=position*.95+vec3(ce.w*31.);vI=ce.w;vBad=ce.y;', decl: 'varying float vC,vBad,vN_;varying vec3 vD;', f: 'c*=1.-.34*smoothstep(.35,1.,vC);{float mv=net(q*7.);gH+=(smoothstep(.0,.30,mv)*.0016+vn(q*5.)*.0022)*keep(px*8.);c*=.90+.16*smoothstep(.0,.22,mv);float n2=smoothstep(.35,.62,vN_);float nl=smoothstep(.52,.68,vn(vec3(vD.xz*7.+vI*40.,vI*9.)))*n2;c=mix(c,vec3(.60,.42,.47),n2*.5*(1.-vBad));c=mix(c,vec3(.36,.20,.27),nl*.55*(1.-vBad));}c*=.90+.20*fract(vI*7.);{vec3 bc=mix(vec3(.30,.27,.23),vec3(.46,.42,.35),m);float k=net(q*2.6);bc*=1.-.7*smoothstep(.06,.0,k);c=mix(c,bc,vBad);gR=mix(wet,.05,vBad);}' }));
+  const I = new THREE.InstancedMesh(g, m, MAX); I.frustumCulled = false; I.castShadow = I.receiveShadow = true; I.count = 0;
+  I.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); I.customDepthMaterial.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SHAPE).replace('#include <begin_vertex>', 'vec3 transformed=cell(normalize(position));'); };
+  const r = rng(77), C = [], Mx = new THREE.Matrix4(); let half = [13.5, 7.6];
+  const O = { I, C, wet, half, U,
+    seed() { C.length = 0; C.push({ x: 0, z: 0, R: 1.35, to: 1.35, b: 0, bt: 0, id: r(), a: 9, y: 0 }); },
+    // everyone who's ready splits in two, a few at a time so it ripples outward
+    split(all = 1, cap = MAX) { const L = C.slice(); let k = 0; for (const c of L) { if (C.length + O.due >= cap) break; if (r() > all || c.sp || c.b) continue; c.sp = .02 + hypot(c.x, c.z) * .055 + r() * .35; O.due++; k++; } return k; }, due: 0,
+    one(c, cap = MAX) { if (C.length >= cap) return; const a = r() * PI, d = .06, n = { x: c.x + cos(a) * d, z: c.z + sin(a) * d, R: c.R, to: 1, b: 0, bt: 0, id: r(), a: 0, y: 0, sib: c }; c.x -= cos(a) * d; c.z -= sin(a) * d; c.to = 1; c.a = 0; c.sib = n; C.push(n); },
+    kill(c) { const i = C.indexOf(c); if (i >= 0) C.splice(i, 1); },
+    step(dt) { const n = C.length; for (const c of C.slice()) { c.a += dt; c.R = lerp(c.R, c.to * (1 + c.bt * .22), damp(1.6, dt)); c.b = lerp(c.b, c.bt, damp(1.2, dt)); if (c.sp !== undefined) { c.sp -= dt; if (c.sp <= 0) { delete c.sp; O.due = max(0, O.due - 1); O.one(c); } } if (c.sib && c.a > 2.4) c.sib = null; }
+      const m_ = C.length, it = 3; for (let q = 0; q < it; q++) { for (let i = 0; i < m_; i++) { const a = C[i]; for (let j = i + 1; j < m_; j++) { const b = C[j], x = b.x - a.x, z = b.z - a.z, d2 = x * x + z * z; if (d2 > 5) continue; const d = sqrt(d2) + 1e-5, s = a.sib === b ? lerp(.10, 1.52, smooth(0, 1.5, a.a)) : .76 * (a.R + b.R); if (d >= s) continue; const p = (s - d) / d * .5 * min(1, dt * 7); a.x -= x * p; a.z -= z * p; b.x += x * p; b.z += z * p; } }
+        for (const c of C) { const e = (c.x / half[0]) ** 2 + (c.z / half[1]) ** 2; const pull = dt * .05; c.x -= c.x * pull * .6; c.z -= c.z * pull; if (e > 1) { const k = 1 / sqrt(e); c.x = lerp(c.x, c.x * k, .3); c.z = lerp(c.z, c.z * k, .3); } } }
+      for (let i = 0; i < m_; i++) { const a = C[i]; let L = []; for (let j = 0; j < m_; j++) if (j !== i) { const b = C[j], x = b.x - a.x, z = b.z - a.z, d2 = x * x + z * z; if (d2 < 7.5) L.push([d2, x, z, b]); } L.sort((p, q) => p[0] - q[0]); for (let j = 0; j < NB; j++) { const o = (i * NB + j) * 4, l = L[j]; if (!l) { tx[o + 3] = 0; break; } const d = sqrt(l[0]) + 1e-5, k = a.R / (a.R + l[3].R); tx[o] = l[1] / d; tx[o + 1] = 0; tx[o + 2] = l[2] / d; tx[o + 3] = max(.012, d * k * .985); } ce.setXYZW(i, a.R, a.b, i, a.id); Mx.makeTranslation(a.x, a.y + a.R * .40, a.z); I.setMatrixAt(i, Mx); }
+      I.count = m_; nbt.needsUpdate = ce.needsUpdate = I.instanceMatrix.needsUpdate = true; } };
+  g.instanceCount = MAX; return O; }

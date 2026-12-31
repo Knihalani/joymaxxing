@@ -7,13 +7,6 @@
   "licence": "CC0 1.0"
  },
  {
-  "file": "reef_beach_waves.mp3",
-  "title": "Waves_WashingThroughCoral.wav",
-  "author": "floating tree (freesound.org)",
-  "source_url": "https://freesound.org/people/floating%20tree/sounds/253607/",
-  "licence": "CC0 1.0"
- },
- {
   "file": "crickets_serengeti.mp3",
   "title": "Night in the Serengeti with elephant rumble",
   "author": "zachrau (freesound.org)",
@@ -25,13 +18,6 @@
   "title": "Night in the Serengeti with elephant rumble",
   "author": "zachrau (freesound.org)",
   "source_url": "https://freesound.org/people/zachrau/sounds/818986/",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "night_village_uganda.mp3",
-  "title": "Uganda village at night",
-  "author": "lareunce1 (freesound.org)",
-  "source_url": "https://freesound.org/people/lareunce1/sounds/513506/",
   "licence": "CC0 1.0"
  },
  {
@@ -91,20 +77,6 @@
   "licence": "CC0 1.0"
  },
  {
-  "file": "elephant_growl_zoo.mp3",
-  "title": "Elephant sound",
-  "author": "ikbenraar (freesound.org)",
-  "source_url": "https://freesound.org/people/ikbenraar/sounds/819668/",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "crow_caws.mp3",
-  "title": "Hooded Crow: Cawing",
-  "author": "Mish7913 (freesound.org)",
-  "source_url": "https://freesound.org/people/Mish7913/sounds/741366/",
-  "licence": "CC0 1.0"
- },
- {
   "file": "crow_park.mp3",
   "title": "crow calling_caw .WAV",
   "author": "cupido-1 (freesound.org)",
@@ -126,24 +98,10 @@
   "licence": "CC0 1.0"
  },
  {
-  "file": "dog_run_past.mp3",
-  "title": "Dog Running Past",
-  "author": "qubodup (freesound.org)",
-  "source_url": "https://freesound.org/people/qubodup/sounds/827320/",
-  "licence": "CC0 1.0"
- },
- {
   "file": "ferry_building_noon.mp3",
   "title": "San Francisco Ferry Building Clock Tower at Noon",
   "author": "graihwing (freesound.org)",
   "source_url": "https://freesound.org/people/graihwing/sounds/578082/",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "wind_chimes.mp3",
-  "title": "Wind chimes 1",
-  "author": "giddster (freesound.org)",
-  "source_url": "https://freesound.org/people/giddster/sounds/437337/",
   "licence": "CC0 1.0"
  },
  {
@@ -158,20 +116,6 @@
   "title": "harfe impro.mp3",
   "author": "ChaliceWell (freesound.org)",
   "source_url": "https://freesound.org/people/ChaliceWell/sounds/574485/",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "music_kora.mp3",
-  "title": "110611-005_chora_harp_from_gambia.wav",
-  "author": "reinsamba (freesound.org)",
-  "source_url": "https://freesound.org/people/reinsamba/sounds/135811/",
-  "licence": "CC0 1.0"
- },
- {
-  "file": "music_drum_icibitiko.mp3",
-  "title": "Icibitiko - Luapula Traditional Drum",
-  "author": "tayznet (freesound.org)",
-  "source_url": "https://freesound.org/people/tayznet/sounds/693299/",
   "licence": "CC0 1.0"
  },
  {
@@ -196,23 +140,9 @@
   "licence": "US government work (NOAA), public domain in the US; credit requested"
  },
  {
-  "file": "humpback_reef.mp3",
-  "title": "Humpback whale vocalizations with snapping shrimp in the background, National Park of American Samoa",
-  "author": "NOAA PMEL Acoustics Program",
-  "source_url": "https://www.pmel.noaa.gov/acoustics/multimedia.html",
-  "licence": "US government work (NOAA), public domain in the US; credit requested"
- },
- {
   "file": "humpback_song.mp3",
   "title": "Humpback whale song (Meno-song-NOAA-PAGroup-13)",
   "author": "NOAA Fisheries, NEFSC Passive Acoustics Group",
-  "source_url": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
-  "licence": "US government work (NOAA), public domain in the US; credit requested"
- },
- {
-  "file": "beluga.mp3",
-  "title": "Beluga whale (Dele-multisound-NOAA-Castellote-01)",
-  "author": "NOAA Fisheries, Manuel Castellote",
   "source_url": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
   "licence": "US government work (NOAA), public domain in the US; credit requested"
  },

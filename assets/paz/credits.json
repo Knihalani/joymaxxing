@@ -1,0 +1,6 @@
+[
+ {"file": "finds.bin", "title": "VarWISE catalogue: the 1,573,362 objects with no earlier entry in SIMBAD", "author": "Paz, Kirkpatrick, Uttamchandani, Raen and Cutri 2026", "source_url": "https://doi.org/10.26131/IRSA656", "licence": "CC0 (NASA/IPAC Infrared Science Archive)", "changes": "Positions rounded to about a twentieth of a degree."},
+ {"file": "cards.webp, cards.json", "title": "NEOWISE single-exposure images and measurements of VarWISE J162421.74-374951.2, 3.4 micrometres, March 2014 to March 2024", "author": "NASA/JPL-Caltech/UCLA, NASA/IPAC Infrared Science Archive", "source_url": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/", "licence": "CC0", "changes": "178 clean pictures turned the same way up and shown as negatives."},
+ {"file": "last.webp", "title": "NEOWISE frame 64272r187, the last picture, 1 August 2024, 3.4 micrometres", "author": "NASA/JPL-Caltech/UCLA, NASA/IPAC Infrared Science Archive", "source_url": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/", "licence": "CC0", "changes": "Shown as a negative."},
+ {"file": "bright.bin", "title": "2MASS Point Source Catalog, the 44,632 stars brighter than K 4.6", "author": "University of Massachusetts and IPAC/Caltech", "source_url": "https://doi.org/10.26131/IRSA2", "licence": "CC0"}
+]

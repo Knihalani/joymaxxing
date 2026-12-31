@@ -1,0 +1,26 @@
+{
+ "retina": {
+  "what": "Healthy eye no. 02 from the High-Resolution Fundus (HRF) image database, with its vessel map",
+  "by": "Friedrich-Alexander University Erlangen-Nuremberg",
+  "licence": "CC BY 4.0",
+  "url": "https://www5.cs.fau.de/research/data/fundus-images/",
+  "changed": "rotated, relit, pale patch and chip added"
+ },
+ "cells": {
+  "what": "Reconstructions of retinal nerve cells, human and macaque, from NeuroMorpho.org",
+  "url": "https://neuromorpho.org",
+  "papers": [
+   "https://doi.org/10.1038/s41598-019-48042-2",
+   "https://doi.org/10.1016/j.cub.2020.01.040",
+   "https://doi.org/10.1016/j.cub.2020.10.010",
+   "https://doi.org/10.3389/fncel.2018.00409"
+  ],
+  "changed": "simplified and coloured"
+ },
+ "porch": {
+  "what": "Veranda",
+  "by": "Poly Haven",
+  "licence": "CC0",
+  "url": "https://polyhaven.com/a/veranda"
+ }
+}

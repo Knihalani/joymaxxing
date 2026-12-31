@@ -10,10 +10,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23fff' stroke='%23c9c4b4' stroke-width='.6'%3E%3Cellipse id='p' cx='16' cy='6.5' rx='3.4' ry='6'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(45 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(90 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(135 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(180 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(225 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(270 16 16)'/%3E%3Cellipse cx='16' cy='6.5' rx='3.4' ry='6' transform='rotate(315 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f0b818'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/words.css">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/kit.js">
 <link rel="modulepreload" href="js/input.js">
 <link rel="modulepreload" href="js/todo.js">
+<link rel="modulepreload" href="js/words.js">
 <link rel="modulepreload" href="js/audio.js">
 <link rel="modulepreload" href="js/world.js">
 <link rel="modulepreload" href="js/walker.js">
@@ -35,11 +37,11 @@
 <link rel="preload" href="assets/creatures/rabbit.glb" as="fetch" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-w="hub">
 <canvas id="view" tabindex="-1" aria-label="A small planet you can run around on as a rabbit. Everything on it is also in the list."></canvas>
 <div id="hud">
   <p id="near"><b></b><span></span></p>
-  <p id="say" role="status"></p>
+  <p id="say" class="say" role="status"></p>
   <p id="do" role="status"></p>
   <p id="how"></p>
   <button id="leave" aria-label="Back to the planet" title="Back to the planet" hidden></button>
@@ -117,12 +119,13 @@
 <p>They sell them in the United States each spring. The real glow is faint and pale, more like moonlight than this green, so give your eyes a few minutes in the dark.</p>
 <p class="source"><a href="https://light.bio">Light Bio</a></p></div>
 </article>
-<article id="first-light" data-order="9" data-name="Science Corporation" data-tease="A letter on a kitchen table.">
+<article id="first-light" data-order="9" data-name="Science Corporation" data-tease="A chip that helps blind people read again.">
 <img src="assets/doors/first-light.webp" alt="" loading="lazy" width="160" height="100">
 <div><h2>Science Corporation</h2>
-<p>In its late stage, macular degeneration kills the cells at the back of the eye that catch light from whatever you look straight at, so that’s the part that disappears. Science Corporation’s PRIMA is a chip two millimetres wide that sits under the retina there. A camera on a pair of glasses films what’s in front of you and projects it onto the chip as infrared light, and its 378 pixels pass it on to the nerve cells.</p>
-<p>A year after getting it, 27 of the 32 people tested could read letters and words again. It’s black and white and takes months of practice. Eighteen were tested again after three years, and on average they’d kept what they gained. It went on sale in Europe in July 2026. The colour at the end of this world is imagined.</p>
-<p class="source"><a href="https://science.xyz">Science</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41124203/">The trial</a> <a href="https://med.stanford.edu/news/all-news/2025/10/eye-prosthesis.html">How it works, from Stanford</a></p></div>
+<p>Late macular degeneration kills the cells at the back of the eye that catch light from whatever you look straight at, so that’s the part that disappears. Science’s PRIMA is a chip two millimetres wide that surgeons slide under the retina there. A camera on a pair of glasses films what’s in front of you and a projector sends it in as infrared light. Each of the chip’s 378 pixels is a tiny solar panel, and its current wakes up the living nerve cells on top of it. Daniel Palanker, a physicist at Stanford, had the idea about twenty years ago.</p>
+<p>A year after getting it, 27 of the 32 people tested could read letters and words again. It’s black and white, a few letters at a time, and takes months of practice. Eighteen of them were tested again after three years, and on average they’d kept what they gained. It went on sale in Europe in July 2026. The FDA hasn’t approved it yet.</p>
+<p>The eye you go into is a photograph of a real, healthy one, with the pale patch and the chip drawn on. The nerve cells are real ones too, traced under microscopes from human and monkey eyes by several labs and put here in colour. In life they’re clear, and packed much closer together. How they join up is our drawing.</p>
+<p class="source"><a href="https://science.xyz">Science</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41124203/">The trial</a> <a href="https://science.xyz/news/long-term-prima-results">After three years</a> <a href="https://med.stanford.edu/news/all-news/2025/10/eye-prosthesis.html">How it works, from Stanford</a> <a href="https://arxiv.org/html/2503.11677v2">What people see through it</a></p></div>
 </article>
 <article id="more-afternoons" data-order="10" data-name="Loyal" data-tease="An old dog on a beach.">
 <img src="assets/doors/more-afternoons.webp" alt="" loading="lazy" width="160" height="100">
@@ -165,6 +168,7 @@
 <dt>Plants</dt><dd>Petunias by Marianne Goudriaan, CC BY. The meadow is ours.</dd>
 <dt>People</dt><dd>Microsoft Rocketbox avatars, used under the <a href="assets/creatures/people/LICENSE.txt">MIT licence</a>.</dd>
 <dt>The heart</dt><dd>Kristen Browne and Heidi Schlehlein for HuBMAP and the NIH, CC BY. The colour, fat and fibres are ours.</dd>
+<dt>The eye</dt><dd>Retina photograph from the High-Resolution Fundus database, Friedrich-Alexander University Erlangen-Nuremberg, CC BY. Nerve cells from NeuroMorpho.org, listed in <a href="assets/eye/credits.json">this file</a>.</dd>
 <dt>The reef</dt><dd>Coral scans from the Smithsonian. Fish and rock from various makers, listed in <a href="assets/coral/credits.json">this file</a>.</dd>
 <dt>The scroll</dt><dd>Images and text from the Vesuvius Challenge and EduceLab, for non-commercial use.</dd>
 <dt>Sculpture</dt><dd>Scans from Three D Scans.</dd>
@@ -174,7 +178,7 @@
 <dt>Elephant voices</dt><dd>Rumbles from recordings published in PLOS ONE, CC BY.</dd>
 <dt>Sound</dt><dd>Most of it from freesound.org under CC0. Palestrina sung by the Tudor Consort, CC BY. Heartbeat from an open dataset, ODC BY. The full list is <a href="assets/audio/credits.json">here</a>.</dd>
 <dt>Surfaces and skies</dt><dd>Poly Haven, CC0.</dd>
-<dt>Type</dt><dd>Bagel Fat One, Gabarito and Libre Caslon, SIL Open Font Licence.</dd>
+<dt>Type</dt><dd>Bagel Fat One, Gabarito, Libre Caslon, Optician Sans, Roboto Mono, Gelasio, Cinzel, Patrick Hand, Playpen Sans, Cardo, Courier Prime, PT Sans Narrow, Sometype Mono, B612 Mono, Londrina Solid, IM Fell DW Pica and EB Garamond, all under the SIL Open Font Licence.</dd>
 <dt>Code</dt><dd>Built with three.js, MIT.</dd>
 </dl></details>
 <button id="reset">Start again from the beginning</button></footer>

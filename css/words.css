@@ -12,6 +12,7 @@
 @font-face{font-family:Londrina;src:url(../fonts/londrina-solid.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fell;src:url(../fonts/im-fell-dw-pica.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Garamond;src:url(../fonts/eb-garamond.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya Sans;src:url(../fonts/alegreya-sans.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Roboto Mono;src:url(../fonts/roboto-mono.woff2) format("woff2");font-display:swap}
 body{--b:var(--y);--f:Gabarito,sans-serif}
 @media(max-width:640px){body{--b:calc(var(--y) + 100px)}}
@@ -94,9 +95,9 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 [data-w=small-world]{--f:Fell,serif}
 [data-w=small-world] #hud .say{font-size:clamp(22px,2vw,31px);line-height:1.25}[data-w=small-world] #hud #do{font-size:clamp(18px,1.35vw,21px)}
 
-/* Light Bio: the caption on a botanical plate */
-[data-w=glowing-petunia]{--f:Garamond,serif}
-[data-w=glowing-petunia] #hud .say{font-size:clamp(21px,1.9vw,30px);line-height:1.25;letter-spacing:.01em}[data-w=glowing-petunia] #hud #do{font-size:clamp(17px,1.3vw,20px)}
+/* Light Bio: small and plain, and no brighter than it needs to be in the dark */
+[data-w=glowing-petunia]{--f:"Alegreya Sans",sans-serif}
+[data-w=glowing-petunia] #hud .say{font-size:clamp(21px,1.75vw,28px);line-height:1.32;letter-spacing:.012em;color:#eef4f0;text-shadow:0 0 3px #000,0 0 9px #000,0 0 18px #000,0 0 30px #000}[data-w=glowing-petunia] #hud #do{font-size:clamp(16px,1.2vw,19px);letter-spacing:.015em;color:#d3ddd7;text-shadow:0 0 3px #000,0 0 8px #000,0 0 16px #000,0 0 28px #000}
 [data-w=burnt-library].dark #hud{color:#1a0d04;text-shadow:0 0 5px #e9c988,0 0 12px #e9c988}
 [data-w=rosie] #hud .say{font-weight:800;font-size:clamp(23px,2.15vw,36px);line-height:1.12;max-width:min(21em,calc(100vw - 2*var(--x)));color:#fff3dc;text-shadow:none;-webkit-text-stroke:.36em #1b0c18;paint-order:stroke fill;text-wrap:balance}
 [data-w=rosie] #hud #do{font-weight:700;color:#ffc76a;text-shadow:none;-webkit-text-stroke:.36em #1b0c18;paint-order:stroke fill}

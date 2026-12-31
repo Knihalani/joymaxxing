@@ -1,0 +1,50 @@
+[
+ {
+  "file": "petals.glb, green.glb, mirror.glb, ages.bin, ages.json, flowers.json, petal.webp, leaf.webp, light.webp, room.glb, soil.glb, caps.glb, moss.bin",
+  "title": "The petunia, its light, the windowsill, the mushrooms and the moss",
+  "author": "joymaxxing",
+  "source_url": "",
+  "licence": "Made for this site",
+  "changes": "modelled from written descriptions; the light was worked out in Blender Cycles"
+ },
+ {
+  "file": "trunk.glb, bark.webp, bark_n.webp",
+  "title": "Dead Tree Trunk",
+  "author": "Rob Tuytel",
+  "source_url": "https://polyhaven.com/a/dead_tree_trunk",
+  "licence": "CC0 1.0",
+  "changes": "cut, reshaped, light worked out onto it"
+ },
+ {
+  "file": "fern.glb, fern.webp",
+  "title": "Fern 02",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "source_url": "https://polyhaven.com/a/fern_02",
+  "licence": "CC0 1.0",
+  "changes": "made lighter, light worked out onto it"
+ },
+ {
+  "file": "plaster.webp",
+  "title": "White Plaster 02",
+  "author": "Rob Tuytel",
+  "source_url": "https://polyhaven.com/a/white_plaster_02",
+  "licence": "CC0 1.0",
+  "changes": "repacked"
+ },
+ {
+  "file": "hand.glb",
+  "title": "generic-hand, from @webxr-input-profiles/assets 1.0.20",
+  "author": "Immersive Web Community Group, Amazon",
+  "source_url": "https://github.com/immersive-web/webxr-input-profiles",
+  "licence": "MIT License, Copyright (c) 2019 Amazon",
+  "changes": "posed, smoothed, retextured"
+ },
+ {
+  "file": "../../fonts/alegreya-sans.woff2",
+  "title": "Alegreya Sans",
+  "author": "Juan Pablo del Peral, Huerta Tipografica",
+  "source_url": "https://fonts.google.com/specimen/Alegreya+Sans",
+  "licence": "SIL Open Font License 1.1",
+  "changes": "latin subset"
+ }
+]

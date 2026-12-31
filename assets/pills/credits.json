@@ -1,0 +1,40 @@
+[
+ {
+  "files": [
+   "pills.webp",
+   "pills-near.webp",
+   "outline.png",
+   "pills.bin",
+   "pills.txt"
+  ],
+  "what": "3,000 photographed tablets and capsules, cut out, packed and laid in a tray by a physics simulation",
+  "source": "https://data.lhncbc.nlm.nih.gov/public/Pills/index.html (RxImage / C3PI)",
+  "by": "National Library of Medicine | Lister Hill National Center for Biomedical Communications | Office of High Performance Computing and Communications | Medicos Consultants LLC",
+  "licence": "Public domain (US government work)",
+  "note": "Row 0 (sirolimus 1 mg) and row 3000 (lenalidomide 10 mg) are drawn from the makers' label descriptions over the shape of other photographed pills; they are not photographs of those medicines."
+ },
+ {
+  "files": [
+   "scores0.webp",
+   "scores1.webp",
+   "scores2.webp",
+   "scores3.webp",
+   "medicines.txt",
+   "diseases.txt",
+   "known.txt"
+  ],
+  "what": "Every Cure's published scores (matrix-scores v0.15.58), 1,692 medicines by 22,585 diseases, reduced to four steps by overall rank; rows ordered so similar diseases sit together, columns by colour (medicines.txt also files our photographed pills under each medicine); disease names recapitalised",
+  "source": "https://huggingface.co/everycure",
+  "by": "Every Cure",
+  "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "note": "For research use only. Not medical advice."
+ },
+ {
+  "files": [],
+  "what": "C-reactive protein values in js/worlds/second-lives-lab.js",
+  "source": "https://doi.org/10.1172/JCI126091, figure 2A",
+  "by": "Fajgenbaum et al., J Clin Invest 2019",
+  "licence": "Values read from the chart; no image or text copied",
+  "note": "October 2010 could not be read and is estimated."
+ }
+]

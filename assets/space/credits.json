@@ -42,10 +42,10 @@
   "licence": "JPL image use policy: free to use with credit"
  },
  {
-  "file": "tess_1..5.webp, tess.json",
-  "title": "TESS full-frame images, sector 44, camera 1, CCD 1, 17-18 October 2021",
-  "author": "NASA/MIT/TESS, via MAST; asteroid names from IMCCE SkyBoT",
-  "source_url": "https://registry.opendata.aws/tess/",
-  "licence": "NASA mission data, public domain; credit requested"
+  "file": "field.webp, found.webp",
+  "title": "TESS full-frame images, sector 19, camera 1, CCD 4, 28 November to 24 December 2019. field.webp is the median picture. found.webp is 1,002 of the pictures in fifteen groups, with the background and stars taken away and each group added up along the orbit JPL gives for 2010 WD81. The dot in the sum is the object itself, about twelve times the noise.",
+  "author": "NASA/MIT/TESS, through TESScut (MAST, STScI). Orbit: JPL Horizons",
+  "source_url": "https://mast.stsci.edu/tesscut/",
+  "licence": "MAST data, public domain or CC0"
  }
 ]

@@ -1,0 +1,1692 @@
+Flavoxate|342 2545|f3478d
+Pentosan polysulfate|56|f3478d
+Silodosin|73|f35394
+Eprosartan|233|db2c69
+Telmisartan|292 1339 1655 1724|db2c69
+Irbesartan|206 1203 2606|db2c69
+Amlodipine|130 1618 2367 2734 2804 2970|95264c
+Furosemide|144 1555 1580 1651 2095 2643|a72a55
+Fosinopril|262 1537 2310|952d4c
+Perindopril|302|952d4c
+Pindolol|367 1912|ff2666
+Chlorothiazide|349 2251|db1650
+Atenolol|327 1589 2383 2712 2957|ff2666
+Captopril|346|952d4c
+Pentoxifylline|259 2468 2910|a73255
+Amiloride|124|ca2937
+Minoxidil|356 1280 2837|ff4051
+Ethacrynic acid|207 2333|ed3c43
+Torsemide|204 1222 1815 2375 2587|ed3c43
+Cilostazol|425 1684 2208|ed3c43
+Flecainide|260 1476 2282|ed3c43
+Gemfibrozil|164 1514 2590|951e0f
+Atorvastatin|191 1493 1799 2181 2328 2620|951e0f
+Ezetimibe|304|951e0f
+Colesevelam|238|951e0f
+Terbinafine|368 2637 2868|ff5e49
+Glycopyrronium|394 2193 2366 2768|f6622d
+Sevelamer|230 1943|c05928
+Pioglitazone|417 2239 2609 2922 2951|d76a28
+Miglitol|395|d76a28
+Hydrocortisone|351 2280 2652 2717|ff9549
+Diphenoxylate|393|ff8c21
+Misoprostol|128 1087 2711|d78b34
+Levocarnitine|443|ffbe2f
+Pitavastatin|382 1456 2293 2511|ffbe2f
+Methscopolamine|184|ffbe2f
+Potassium phosphate|167 2431|ffbe2f
+Linaclotide|113|d7b710
+Ursodeoxycholic acid|112 2569 2658|ffdb21
+Granisetron|268|c3a924
+Ivermectin|386 2753|a7a727
+Disulfiram|420 2471 2628 2918|a1a730
+Quinine|40 1994|81b50d
+Hydroxychloroquine|127 1861 2639|81b50d
+Chloroquine|442|81b50d
+Methylprednisolone|196 1511 1742 2994|56791e
+Methimazole|354 1373 1957 2679 2756|7bc040
+Liothyronine|360 1607 2440 2575|7bc040
+Desmopressin|173 1664 2360|63c02f
+Propylthiouracil|449|7dcf4f
+Tranexamic acid|285 1579|28723d
+Dipyridamole|341 1110 2820|3d9a57
+Ticlopidine|246 2322|3d9a57
+Ketorolac|413 2201|179884
+Meloxicam|155 2494 2969|179884
+Orphenadrine|363 1606|25b3a4
+Chlorzoxazone|275|25b3a4
+Linezolid|299 1069|06847e
+Alendronic acid|160 1448 2264 2393 2619 2627|116770
+Baclofen|142 1728 2617|32b2c0
+Carisoprodol|364 2508|32b2c0
+Trimethoprim|203|33adc3
+Phenoxymethylpenicillin|192 2025 2514 2899|0d6c84
+Dapsone|448 2335|2ba8d3
+Voriconazole|242 1278|2ba8d3
+Griseofulvin|214 2030 2690 2798|2ba8d3
+Zidovudine|398|2ba8d3
+Nevirapine|236|37abd3
+Isoniazid|254 1583 2365|067094
+Ethambutol|267|067094
+Nelfinavir|220|37abd3
+Famciclovir|270 1052 1073 1482 2601|37abd3
+Ribavirin|97|37abd3
+Ketoconazole|352 1623|146884
+Anagrelide|94|165d9a
+Bicalutamide|347 1228|2578be
+Anastrozole|416|2578be
+Exemestane|375 1048 2937|2578be
+Tioguanine|404|3da0f5
+Mercaptopurine|120|3da0f5
+Megestrol acetate|358 1063 2429 2610|3d84f5
+Tamoxifen|369 1152|3d84f5
+Cortisone acetate|338|3d84f5
+Doxylamine|273 923|3d84f5
+Levocetirizine|177 1023 2197|3d84f5
+Leucovorin|419 2434|6f7c93
+Medroxyprogesterone acetate|359|6f7c93
+Levonorgestrel|423 2352|6f7c93
+Pilocarpine|450|4375d8
+Cyclophosphamide|339|3e60d1
+Busulfan|403|3e60d1
+Frovatriptan|453|584bca
+Almotriptan|374 1054|584bca
+Escitalopram|308 1421 1760 2411 2746 2818|4431aa
+Cevimeline|107 1496|7e6aeb
+Pyridostigmine|365|7e6aeb
+Buprenorphine|295 1183|4a3e8a
+Trazodone|269 2304 2578 2680 2699 2765|4431aa
+Desipramine|340 2276 2483|4431aa
+Trihexyphenidyl|371|48399a
+Pimozide|265 1620 2971|5f48db
+Lurasidone|282 1127 1351 2642|5f48db
+Tramadol|197 1266 1955|4a3e8a
+Perphenazine|362 1282 1597 2287 2300|5f48db
+Phenobarbital|405 1028 2684|6653ca
+Selegiline|45 1678|8f5adb
+Benztropine|151 1492 1787 2793 2911|8f5adb
+Diethylpropion|303|8f5adb
+Iloperidone|435 1539|8f5adb
+Fentanyl|445 1879 2363 2710|8f5adb
+Meperidine|444 1730 1865|8f5adb
+Acamprosate|431 1793 2920|643f9a
+Clobazam|286 2156|50288a
+Armodafinil|231 2142 2894 2981|895bca
+Buspirone|149 2838 2843 2867 2892 2916|50288a
+Lorazepam|381 1072 2932|50288a
+Modafinil|227 1116 1999|895bca
+Rasagiline|373 1164|713dba
+Riluzole|229 1284 1748|713dba
+Cabergoline|252|713dba
+Bromocriptine|380 1318 2102|713dba
+Caffeine|272|895bca
+Roflumilast|452|973fac
+Hydrocodone|81 701|a236bb
+Albuterol|345 1173 2693|ca53bb
+Zafirlukast|440 1026|ca53bb
+Cetirizine|170 1810 2730|9d3a8c
+Clemastine|414|9d3a8c
+Loratadine|288 2370|9d3a8c
+Dimenhydrinate|429|9d3a8c
+Cyproheptadine|390 1504|9d3a8c
+Terbutaline|318|bb36a4
+Ospemifene|314|ab3a85
+Raloxifene|274 2714 2988|ab3a85
+Solifenacin|411 1411|cf1f93
+Sirolimus|0|193bac
+Oxazepam|68|eb3b85
+Diphenhydramine|23 1195 1213 1320 1407 1622|e60051
+Fluphenazine|344 619 943 1057 1325 1950|b70034
+Metoprolol|166 878 1148 1176 1380 1420|b8294d
+Entecavir|446|af7985
+Triamterene|57 838|a00015
+Amiodarone|325 1928 2037|d26875
+Folic acid|60 880 1374 1414 2179 2397|8c0012
+Calcium carbonate|271|e37f88
+Amantadine|104 660 2571|d60014
+Norethindrone|253 507 998 1124 2116 2770|d76f78
+Tolmetin|84|e10012
+Etodolac|15 485 553 1619 1693 2094|b02e38
+Conjugated estrogens|208 715 792 821 1083 1270|ae000d
+Rifampin|47 1324 1673|b8000d
+Cephalexin|8 589 688 1341 1599 2499|b1000b
+Dextromethorphan|421|e5000e
+Demeclocycline|426 1800|d3676d
+Tinidazole|283 2580|a9282f
+Galantamine|87 520 686 1663 1824 2065|bd000b
+Ferrous sulfate|337 1929|aa0008
+Benazepril|331 617 1198 1237 2257 2427|c80009
+Fluconazole|158 475 744 1158 1412 2479|ac5f62
+Desloratadine|343 590 810 2724|910006
+Pseudoephedrine|428|c60006
+Phenylephrine|427 2733|ca0002
+Cefadroxil|91 1524 2700 2777|d24446
+Erythromycin|174 783 1079 1092 2246 2472|b53939
+Bupropion|161 515 557 629 710 1042|a30100
+Meclizine|145 896 984 1934 2016 2664|d8817e
+Rifabutin|58|910500
+Disopyramide|92 607|a33d37
+Docusate|306|b80b00
+Pregabalin|59 567 881 909 1551 2424|8c0800
+Vancomycin|111 1039 1794|8c0c04
+Zolpidem|378 647 1358 1850|a6433b
+Budesonide|64 1086 2828|b56760
+Topotecan|67 2669|cc8d88
+Lisinopril|136 586 1301 1310 1450 1499|943a32
+Atovaquone|399 481 615 706 1927|a81d12
+Darunavir|291|8c0b00
+Rivaroxaban|410 842 1016|951207
+Rufinamide|276 1253|c26259
+Oxcarbazepine|152 655 874 1098 1442 1468|8c1f14
+Ascorbic acid|35|b83c2f
+Saxagliptin|406 1989 2244|923f36
+Tacrolimus|77 890 1090 1331 1958|c33222
+Raltegravir|239|ab4d42
+Clopidogrel|243 1145 1939 2290|af6b63
+Fosamprenavir|217|c68c85
+Pravastatin|154 603 948 1932 2263 2541|bc6e64
+Theophylline|76 763 1109 1898 2408 2755|c83928
+Rifaximin|287 641|a43c2f
+Montelukast|280 546 735 1150 1471 1831|a94b3f
+Estazolam|296 2168|c16c61
+Aliskiren|234 860|c45b4e
+Simvastatin|139 524 526 625 731 1135|a43426
+Valganciclovir|297|a35c52
+Sorafenib|397|af3526
+Linagliptin|436|a03325
+Cefaclor|29 486 1007|8d1b0b
+Rosiglitazone|316 593 1067|ac3828
+Ibuprofen|165 1139 1495 2436 2924 2953|a21400
+Candesartan|376 778 1012 1029 1106 2597|cb7165
+Trandolapril|256 579 583 973 2902|9b3d30
+Quinapril|137 782 814 999 1130 1186|8c1200
+Lithium carbonate|109 725 1250 1367 1825 2757|e57d6d
+Rosuvastatin|315 664 756 791 895 986|922a1a
+Nefazodone|249 651 661 2373|c06f63
+Moxifloxacin|222 551 1141 1780|cc4f3b
+Finasteride|131 958 1688 2032 2940|9d2f1d
+Glimepiride|181 1177 1193 1214 1260 1515|dd9a8e
+Lamotrigine|123 516 543 646 762 968|ae341e
+Desvenlafaxine|125 644 663|8c1701
+Phenytoin|19 1036 1419 1613 1819 2914|d32100
+Hydralazine|328 517 600 1050 1307 1370|cc2000
+Mycophenolate mofetil|54 605 618 677 2671|bb6a5a
+Rizatriptan|266 1764 2073 2534 2729|b1837b
+Donepezil|377 1523 1573 1906 2705 2726|a61e03
+Felodipine|330 511 822 1317 1385|cb3e21
+Amitriptyline|326 894 970 1060 1070 1285|921a00
+Quetiapine|226 508 537 539 690 723|a93f26
+Bisoprolol|372 566 1115|eb785e
+Atomoxetine|75 833 885 886 927 1010|a82100
+Isotretinoin|100 502 869 1936 2229|a22000
+Phenazopyridine|361 1095 1264 1396 2040 2237|8c2100
+Mirabegron|311|8c2200
+Niacin|224 461 687 1592 1792 1974|a04a2e
+Chlorambucil|402|8d2300
+Levofloxacin|211 562 608 1276 1395 1550|c03000
+Midodrine|357 813 1326 1357 1753 2295|eb693d
+Methotrexate|240 673 1166 1344 1519 1546|b94b26
+Metaxalone|188 2252|be8d7c
+Phendimetrazine|71|8c5542
+Progesterone|244 1430 1447 1452 2057 2226|b32e00
+Capecitabine|281 1762 2233|bc684a
+Propafenone|66 855 1364 1889 2126|d16741
+Indapamide|350 936 2931|eb4200
+Prednisone|322 1223 1231 1835 2078 2428|dba18a
+Mirtazapine|168 959 1149 1323 1429 1508|d15422
+Allopurinol|430 675 2990|cf5e2f
+Citalopram|148 985 1440 1552 1572 1713|b04618
+Paroxetine|153 738 1143 1338 1475 1603|a83300
+Mexiletine|102 920 2190|d44100
+Loperamide|1 1695 1966|a13200
+Cefprozil|250 2728|d24c0f
+Nabumetone|187 697 2186 2452 2986|c17857
+Valproic acid|202 2050 2562|8c2c00
+Cefpodoxime|307|973000
+Protriptyline|263|e5510d
+Ciprofloxacin|163 1030 1160 1876 1918 2166|dba085
+Chlorpromazine|348 519 826 1003 1235 1435|953000
+Lapatinib|216|d64500
+Acetazolamide|88 819 992 1032 2008|eb4c00
+Zinc acetate|101 1692|eb4c00
+Oxybutynin|321 1190 1822 1848 2337|c1896e
+Fenofibrate|34 550 620 851 938 1103|eb4e00
+Terazosin|22 807 944 1033 1308 1488|eb4f00
+Ethosuximide|261 691|903100
+Alprazolam|169 1108 1125 1313 1924 2121|ce6f3d
+Clonidine|143 1031 1075 1161 1773 1874|c66c3d
+Carbidopa|383|d86f38
+Venlafaxine|33 491 547 621 714 832|eb5100
+Nifedipine|135 522 525 582 712 722|e45100
+Vilazodone|235 1322|cb7342
+Isradipine|400 521|ba6536
+Eltrombopag|401 935 1478|d55006
+Cyclobenzaprine|90 1328 1462 1796 2169 2419|cf4a00
+Clorazepate|391 1393 2512|cc9577
+Doxazosin|126 799 977 1219 1951 2342|c16a3a
+Risperidone|132 576 578 698 817 893|c45212
+Methyldopa|353 1897 2098|d4560d
+Ropinirole|215 460 528 540 556 580|973801
+Darifenacin|434 1712|dc9e7a
+Eletriptan|409 1755|d75305
+Flutamide|93|a35e34
+Paliperidone|212 1128 1261 1502|9d3c00
+Entacapone|309 1335|924313
+Spironolactone|159 1257 1656 1702 2775|944e23
+Tretinoin|95|9e3d00
+Guanfacine|213 700 1005 1058 1181 1626|c37e52
+Lamivudine|121 1248 2119|bc5616
+Enalapril|247 879 2000 2238 2245 2469|d8783a
+Aspirin|335 510 534 585 1386 1417|eb5c00
+Nisoldipine|210 1100 1144 1698 2162|8c3700
+Acitretin|65 764 806 914 979 1017|a7490c
+Moexipril|248 1064 1774 1852 1978 2254|ba4a00
+Doxycycline|6 496 846 847 912 945|9d4104
+Labetalol|320 1293 1474 1829 1930 2630|bd5d1c
+Sitagliptin|389 888 1180|b86830
+Imipramine|36 937 969 1140 1877 1969|ce5500
+Mebendazole|319|ccac96
+Dofetilide|110|eb8a45
+Dextroamphetamine|116 640 1071 1689 1885|b5825c
+Prasugrel|129|994e18
+Ramipril|20 482 900 1093 1240 1512|eb6400
+Famotidine|317 929 1340 1451 2334 2353|bd5100
+Bisacodyl|433|de6300
+Tamsulosin|89 980 2776|a15413
+Risedronic acid|289 479 835 1179 1842 1998|ba641a
+Rivastigmine|46 571 668 1239 1376 1564|e76c00
+Senna|422|8c6542
+Nortriptyline|3 672 693 780 1078 1151|bb5e00
+Valsartan|279 463 648 726 772 963|a45301
+Gabapentin|18 650 824 989 1129 1196|d66c00
+Vardenafil|388 513 1561|cc7e2d
+Glipizide|329 1919 2405 2625 2668 2741|ab5700
+Diclofenac|332 724 849 1286 1644 1843|c56500
+Dutasteride|221 467 1680 2689|d58b39
+Sulfasalazine|194 548 808 1670|b96500
+Naltrexone|186 1262 1359 1458|d8b487
+Omeprazole|16 570 995 1354 1479 1558|ba6700
+Efavirenz|232|a66b21
+Lacosamide|237 638|b56a0c
+Letrozole|387 913 1225|965300
+Methocarbamol|185 1839 2107 2790|a88457
+Prednisolone|384 1718 2475|daad73
+Ofloxacin|251 750 2498|cb9651
+Ondansetron|198 1216 1319 1761 1858 2068|bd7413
+Duloxetine|51 530 584 760 1346 1449|cb7600
+Nitroglycerin|25|8c5200
+Clomipramine|30 743 1218|db8303
+Vortioxetine|457|caa265
+Nizatidine|39|dab681
+Oxycodone|451 633 1025 1915|a97629
+Nateglinide|209 947|b4781c
+Bethanechol|277 639 1041 1454 1746 1987|c59a59
+Fluvoxamine|178 803 1191 1766 2046 2858|da9e41
+Leflunomide|418 0 1337 2074 2318|b07821
+Abacavir|218|b77b1d
+Dolutegravir|437|b88a43
+Zolmitriptan|385 954 2438 2586|c5a573
+Amoxicillin|11 574 786 1013 1096 1353|d88e1a
+Tadalafil|455 759 2114|a76a0b
+Cyclosporine|255 563 1823 2340|a76600
+Canagliflozin|300 2676|b08e58
+Sertraline|138 473 542 1101 1205 1288|ab8342
+Naratriptan|355 1948|b18e55
+Carvedilol|52 498 1112 1189 1360 2038|caa364
+Ticagrelor|432|deb36c
+Zonisamide|48 1137 1238 2028 2203|ca9a4b
+Apixaban|305 1330|a8792b
+Ranolazine|228 581 2766|a17e44
+Posaconazole|290|ac905f
+Alfuzosin|379 875|a78c5d
+Aprepitant|106 1062|d3a041
+Sumatriptan|293 811 1757 1904 2521 2748|b89c66
+Oseltamivir|78 696 2306|e5af48
+Repaglinide|408 1226 1252 2097|ba9858
+Pantoprazole|193 1316 1545 1647 1662 2106|a76f00
+Olmesartan|205 1356|d1b98a
+Empagliflozin|441|bdab87
+Levomilnacipran|118 2055|dbb364
+Clozapine|258 501 848 1208 1577 1739|d5b980
+Avanafil|284 957 1182|bda77a
+Sulindac|370 588 974 2154 2634|c68600
+Loxapine|38 2314|e6b336
+Ramelteon|407|bead7c
+Topiramate|44 554 689 703 1089 1200|d5a700
+Phentermine|70 1006 2247|977c17
+Potassium chloride|42 728 997 1217 1729 1867|cca100
+Minocycline|2 705 785 930 1384 1601|cca300
+Probenecid|199|c5ac44
+Cinacalcet|225|988e61
+Chlorthalidone|454|b5a55c
+Danazol|32 852 2002|ebc200
+Potassium citrate|201 477 901 962|bcb385
+Nitrofurantoin|24 462 1404 1535 1687 1875|d5b400
+Tetracycline|26 464 2062 2222|8c7800
+Haloperidol|180 681 1309 1490 1584 2821|c6b645
+Oxaprozin|172 2372 2608 2640|bbb063
+Mefenamic acid|108|d1c674
+Prochlorperazine|323 604 1816 1923 2330 2422|b19d00
+Ranitidine|43 766 773 1157 1212 1392|cbb700
+Colestipol|278|c5c190
+Diazepam|396 1314 1501|bebb72
+Primidone|366 1410 2230|cecb7b
+Rabeprazole|424 702 1241 1534 1882|b7b122
+Benzonatate|150 741 820 1378 2550 2893|8c8c06
+Fludrocortisone|179 1786|ced15d
+Salsalate|195 624|bec529
+Azathioprine|312 1715 1965|babe8a
+Digoxin|334 493 676 1251 1567 1925|b0b982
+Clarithromycin|171 627 1175 1327 1832 2015|a9bd4c
+Chlordiazepoxide|53 1763 2103|b2d334
+Clonazepam|392 1368 1433 1632 1813 2054|80ba82
+Methyltestosterone|176 707 768 1162 1864 2012|30b15c
+Metoclopramide|183 1437 2031|89b598
+Cimetidine|264 924 1806|138c3f
+Lenalidomide|3000|82c09c
+Bumetanide|310 812 1643 2147 2493|59aa80
+Febuxostat|412 952|24955c
+Methoxsalen|301|10b069
+Losartan|190 770 1178 1234 2268 2621|438e6f
+Tiagabine|257 541 572 779 917 1926|51c295
+Hydroxyzine|4 891 1277 1790 1808 1855|00a274
+Temazepam|83 1388 2984|4da48d
+Metronidazole|96 1441 2960|19b18c
+Indomethacin|9 934 1289 1405 1553 1653|00b994
+Carbamazepine|27 596 609 665 709 717|008c71
+Celecoxib|103 905 1345 1706 1860 2188|008c73
+Piroxicam|17 918 1722 2058 2546 2688|008c76
+Warfarin|140 635 658 730 793 825|1b968d
+Verapamil|49 555 667 845 887 1022|008c86
+Diltiazem|13 478 529 535 602 630|008c8a
+Dexamethasone|333 1047 1187 2466 2805|7fc3c5
+Zaleplon|80 598 892|10aeb4
+Memantine|117 1334 1931 2719|01848c
+Itraconazole|37 861|28b9c5
+Mesalazine|72 643 815 1629 2051 2052|0095a6
+Hydrochlorothiazide|5 865 1136 1418 1520 1581|0092a3
+Dexmethylphenidate|114 523 699 966 1503 1738|3cbfd3
+Flurazepam|61 1933|24b0cd
+Guaifenesin|313 1009|2fb3dd
+Fexofenadine|157 536 761 1201 1646 1681|2594b8
+Lovastatin|189 1382 1590 2049 2410 2560|379fc2
+Trimipramine|98 1081 2288|48adcf
+Methylphenidate|115 594 903 1119 1811 2723|489ebd
+Eszopiclone|438 632 1701 1891|1c8cb7
+Sotalol|147 695 921 1329 1575 2014|47add5
+Dicloxacillin|85 614 1001 2117|008dc5
+Fluoxetine|7 1084 1274 1377 1617 1741|008fcb
+Levothyroxine|133 480 561 568 592 616|328db3
+Prazosin|41 599 818 1113 1691 2543|0095d6
+Doxepin|12 472 610 863 1491 1895|4ea5cd
+Flurbiprofen|415 745|0081be
+Ketoprofen|86 1838 1962|0b89c6
+Levetiracetam|182 459 494 795 941 942|0778b5
+Glyburide|134 573 1425 1528 1645 2194|3483af
+Cefdinir|55 575 2631|005a91
+Tolterodine|63 662 1085 1117 1297 1902|0074ba
+Dexlansoprazole|105 919|1f7bb5
+Colchicine|119 626 1275 1737|006fb7
+Ziprasidone|62 601 679 752 1102 1465|005792
+Ampicillin|28 2006 2815|19659a
+Tizanidine|79 569 611 659 777 1123|0068b4
+Propranolol|10 533 757 776 794 953|006dbe
+Olanzapine|223 559 797 1024 1061 1156|6896ba
+Aripiprazole|298 587 830 975 1292 1401|6289ab
+Maraviroc|219 2279|6a95ba
+Nadolol|336 2122 2183 2184 2302 2382|41729e
+Cefuroxime|162 504 1174 1302 1426 2847|1a7bd1
+Sildenafil|122 749 1080 2641|3e77ab
+Triazolam|241 2487|7394b4
+Azithromycin|141 1107 2371 2389|3d6b98
+Oxymorphone|294 809|6b8baa
+Tenofovir disoproxil|456|7c9dbd
+Metolazone|447 1536|7692ae
+Diflunisal|245|3e6ea4
+Acyclovir|21 991 1296 1372 1506 1542|165cb0
+Naproxen|156 506 558 1120 1227 1290|14438c
+Metformin|146 1185 1409 1679 1803 2175|0c398c
+Dicyclomine|14 497 802 2841 2896 2979|002da4
+Methenamine|50 490 1159 1269 2311|2e008c
+Trimethobenzamide|82|3b128c
+Estradiol|175 509 670 671 827 866|8c1282
+Acetaminophen|74 487 972 1321 1540 2198|ca399b
+Promethazine|324 1725 1960 2104 2485 2840|b46f9d
+Nebivolol|458 897 1413 1637|b16797
+Hydroxyurea|99 2273|a1407a
+Esomeprazole|69 595 993 1147 2281 2556|8c0c59
+Trifluoperazine|439 631|95667e
+Pramipexole|200 961 1197 1432 2093 2655|d65497
+Lansoprazole|31 1163 1431 1907 2044 2082|8c184f
+Fesoterodine||f3478d
+Dapoxetine||f3478d
+Choriogonadotropin alfa||f3478d
+Fezolinetant||f3478d
+Quinagolide||e12d76
+Bremelanotide||e12d76
+Estriol||ab1a55
+Estetrol||ab1a55
+Tibolone||ab1a55
+Atosiban||e12d76
+Estrone||ab1a55
+Butoconazole||cf4777
+Tioconazole||cf4777
+Gemeprost||992d53
+Ergometrine||992d53
+Terconazole||cf4777
+Miconazole||cf4777
+Carboprost||992d53
+Dinoprostone||992d53
+Ulipristal||e13774
+Desogestrel||e13774
+Enoximone||950f3d
+Lacidipine||95264c
+Angiotensin ii||950f3d
+Lercanidipine||95264c
+Levamlodipine||95264c
+Clevidipine||95264c
+Milrinone||950f3d
+Nicardipine||95264c
+Nimodipine||95264c
+Ephedrine||950f3d
+Metaraminol||950f3d
+Norepinephrine||950f3d
+Isoprenaline||950f3d
+Levosimendan||950f3d
+Dobutamine||950f3d
+Epinephrine||950f3d
+Dopamine||950f3d
+Acebutolol||ff2666
+Isoxsuprine||a73255
+Landiolol||ff2666
+Celiprolol||ff2666
+Naftidrofuryl||a73255
+Betaxolol||ff2666
+Carteolol||ff2666
+Timolol||ff2666
+Esmolol||ff2666
+Phenoxybenzamine||a73255
+Bendroflumethiazide||db1650
+Moxonidine||95163c
+Phentolamine||a73255
+Cyproterone||e12252
+Nicorandil||b83843
+Vericiguat||b83843
+Eplerenone||ca2937
+Diazoxide||ff4051
+Nesiritide||b83843
+Sodium tetradecyl sulfate||951e23
+Conivaptan||a72127
+Sparsentan||db2128
+Tolvaptan||a72127
+Vernakalant||ed232c
+Procainamide||ed232c
+Fenoldopam||ed3c43
+Enalaprilat||ed3c43
+Dronedarone||ed3c43
+Droxidopa||ed3c43
+Azilsartan||ed3c43
+Ibutilide||ed3c43
+Tafamidis||ed3c43
+Pamabrom||ed3c43
+Xipamide||ed3c43
+Polidocanol||ed3c43
+Atrasentan||ed3c43
+Ethanolamine oleate||ed3c43
+Imidapril||ed3c43
+Cilazapril||ed3c43
+Sebetralstat||ed3c43
+Ecallantide||ed3c43
+Icosapent ethyl||ed3c43
+Sacubitril||ed3c43
+Mecamylamine||b81219
+Sotatercept||ff2926
+Riociguat||ff2926
+Macitentan||ff2926
+Aprocitentan||ff2926
+Ambrisentan||ff2926
+Bosentan||ff2926
+Evolocumab||951e0f
+Evinacumab||951e0f
+Ciprofibrate||951e0f
+Bempedoic acid||951e0f
+Lomitapide||951e0f
+Inclisiran||951e0f
+Acipimox||951e0f
+Volanesorsen||951e0f
+Alirocumab||951e0f
+Bezafibrate||951e0f
+Collagenase||ff462e
+Imiquimod||f65a46
+Mafenide||f65a46
+Tirbanibulin||f65a46
+Docosanol||f65a46
+Afamelanotide||ce4230
+Sinecatechins||f65a46
+Ingenol mebutate||f65a46
+Acoramidis||db5237
+Ivabradine||db5237
+Mavacamten||db5237
+Adenosine||db5237
+Pimecrolimus||f6622d
+Alitretinoin||f6622d
+Clascoterone||a74927
+Crisaborole||f6622d
+Hydroquinone||f6622d
+Azelaic acid||a74927
+Aminobenzoate potassium||f6622d
+Abrocitinib||f6622d
+Trifarotene||a74927
+Adapalene||a74927
+Tralokinumab||f6622d
+Retinol||a74927
+Lebrikizumab||f6622d
+Nemolizumab||f6622d
+Delgocitinib||f6622d
+Macimorelin||cf6741
+Metyrapone||cf6741
+Zinc oxide||ff7a3c
+Halcinonide||ff7a3c
+Flurandrenolide||ff7a3c
+Tazarotene||ff7a3c
+Ciclesonide||ff7a3c
+Sofpironium||ff7a3c
+Botulinum toxin type a||ff7a3c
+Fluocinolone||ff7a3c
+Halobetasol||ff7a3c
+Prademagene zamikeracel||ff7a3c
+Cantharidin||ff7a3c
+Podofilox||ff7a3c
+Anthralin||ff7a3c
+Trolamine salicylate||ff7a3c
+Difamilast||ff7a3c
+Tapinarof||ff7a3c
+Flumazenil||c05928
+Cobicistat||c05928
+Difelikefalin||c05928
+Palifermin||c05928
+Trilaciclib||c05928
+Amifostine||c05928
+Rasburicase||c05928
+Fomepizole||c05928
+Pralidoxime||c05928
+Naloxone||c05928
+Teplizumab||ff6c13
+Pramlintide||d76a28
+Semaglutide||d76a28
+Bexagliflozin||d76a28
+Sotagliflozin||d76a28
+Gliclazide||d76a28
+Vildagliptin||d76a28
+Alogliptin||d76a28
+Ertugliflozin||d76a28
+Tirzepatide||d76a28
+Lixisenatide||d76a28
+Tolbutamide||d76a28
+Liraglutide||d76a28
+Pramocaine||bb6222
+Natamycin||e26911
+Amcinonide||ff9549
+Desonide||ff9549
+Mometasone||ff9549
+Desoximetasone||ff9549
+Fluocinonide||ff9549
+Clobetasol||ff9549
+Alclometasone||ff9549
+Diflorasone||ff9549
+Prednicarbate||ff9549
+Clotrimazole||e26911
+Ciclopirox||e26911
+Clioquinol||e27e35
+Clocortolone||ff9549
+Mupirocin||ce6010
+Butenafine||e26911
+Oxiconazole||e26911
+Tolnaftate||e26911
+Becaplermin||f68939
+Ozenoxacin||ce6010
+Sertaconazole||e26911
+Luliconazole||e26911
+Amorolfine||e26911
+Sulconazole||e26911
+Naftifine||e26911
+Undecylenic acid||e26911
+Clobetasone||ff9549
+Beremagene geperpavec||f68939
+Domperidone||ae632a
+Eluxadoline||ff8c21
+Difenoxin||ff8c21
+Resmetirom||ae630d
+Vonoprazan||d78b34
+Lafutidine||d78b34
+Rebamipide||d78b34
+Crofelemer||ec8c1f
+Clidinium||ffbe2f
+Thiamine||ffbe2f
+Cholestyramine||ffbe2f
+Insulin human||ffbe2f
+Cholic acid||ffbe2f
+Tromethamine||ffbe2f
+Lanthanum||ffbe2f
+Sapropterin||ffbe2f
+Cysteine||ffbe2f
+Arginine||ffbe2f
+Calcium gluconate||ffbe2f
+Cysteamine||ffbe2f
+Polyethylene glycol||ffbe2f
+L-methylfolate||ffbe2f
+Dronabinol||ffbe2f
+Netupitant||ffbe2f
+Methylnaltrexone||ffbe2f
+Taurine||ffbe2f
+Calcium chloride||ffbe2f
+Sacrosidase||ffbe2f
+Sebelipase alfa||ffbe2f
+Phytonadione||ffbe2f
+Plecanatide||ffbe2f
+Bismuth subgallate||ffbe2f
+Maralixibat||ffbe2f
+Seladelpar||ffbe2f
+Olezarsen||ffbe2f
+Vutrisiran||ffbe2f
+Ferric citrate||ffbe2f
+Simethicone||ffbe2f
+Sodium phenylacetate||ffbe2f
+Idursulfase||ffbe2f
+Taliglucerase alfa||ffbe2f
+Vestronidase alfa||ecaf2c
+Imiglucerase||ecaf2c
+Uridine triacetate||ecaf2c
+Elivaldogene autotemcel||ecaf2c
+Glutamine||ecaf2c
+Cerliponase alfa||ecaf2c
+Velaglucerase alfa||ecaf2c
+Sodium phenylbutyrate||ecaf2c
+Sepiapterin||ecaf2c
+Triheptanoin||ecaf2c
+Migalastat||ecaf2c
+Agalsidase alfa||ecaf2c
+Asfotase alfa||ecaf2c
+Eladocagene exuparvovec||ecaf2c
+Nedosiran||ecaf2c
+Pegunigalsidase alfa||ecaf2c
+Laronidase||ecaf2c
+Elosulfase alfa||ecaf2c
+Olipudase alfa||ecaf2c
+Alglucosidase alfa||ecaf2c
+Galsulfase||ecaf2c
+Carglumic acid||ecaf2c
+Givosiran||ecaf2c
+Eliglustat||ecaf2c
+Miglustat||ecaf2c
+Avalglucosidase alfa||ecaf2c
+Pegvaliase||ecaf2c
+Cipaglucosidase alfa||ecaf2c
+Fosdenopterin||ecaf2c
+Velmanase alfa||ecaf2c
+Glycerol phenylbutyrate||ecaf2c
+Lumasiran||ecaf2c
+Betaine||ecaf2c
+Nitisinone||ecaf2c
+Metreleptin||ecaf2c
+Lonafarnib||ecaf2c
+Oxymetholone||d79504
+Trientine||ecaf2c
+Sodium benzoate||ecaf2c
+Olsalazine||ae840d
+Nicotinamide||ffcd13
+Naldemedine||d7b710
+Lubiprostone||d7b710
+Rolapitant||c3a924
+Pinaverium||ffe03d
+Obeticholic acid||ffdb21
+Chenodeoxycholic acid||ffdb21
+Elafibranor||ffdb21
+Alvimopan||d7b710
+Lactulose||d7b710
+Sorbitol||d7b710
+Benzydamine||ecc912
+Magnesium hydroxide||ae9303
+Odevixibat||ffdb21
+Naloxegol||d7b710
+Trimebutine||ffe03d
+Magnesium carbonate||ae9303
+Mebeverine||ffe03d
+Dolasetron||c3a924
+Nabilone||c3a924
+Prucalopride||d7b710
+Palonosetron||c3a924
+Paromomycin||ffd605
+Aluminium hydroxide||ae9303
+Tenapanor||d7b710
+Orlistat||eccf39
+Setmelanotide||eccf39
+Alosetron||ffe03d
+Propantheline||ffe03d
+Papaverine||ffe03d
+Magnesium oxide||ae9303
+Levamisole||a7a727
+Albendazole||a7a727
+Benznidazole||717220
+Diethylcarbamazine||a7a727
+Moxidectin||a7a727
+Melarsoprol||717220
+Nifurtimox||717220
+Miltefosine||717220
+Nitazoxanide||929a13
+Lindane||a1a730
+Malathion||a1a730
+Praziquantel||6d8d28
+Pyrimethamine||81b50d
+Primaquine||81b50d
+Artemether||81b50d
+Artesunate||81b50d
+Triclabendazole||6d8d28
+Elagolix||587918
+Octreotide||587918
+Osilodrostat||8db244
+Linzagolix||587918
+Cetrorelix||587918
+Nafarelin||587918
+Pasireotide||587918
+Betamethasone||56791e
+Corticotropin||77a42f
+Thyrotropin alfa||77a42f
+Teriparatide||8fc040
+Vamorolone||56791e
+Somatrogon||77a42f
+Glucagon||678733
+Palopegteriparatide||8fc040
+Parathyroid hormone||8fc040
+Somapacitan||77a42f
+Abaloparatide||8fc040
+Mecasermin||77a42f
+Tesamorelin||77a42f
+Pegvisomant||77a42f
+Somatotropin||7bc040
+Calcitonin||7bc040
+Sodium iodide i-131||7bc040
+Metyrosine||7bc040
+Teduglutide||7bc040
+Dapagliflozin||7bc040
+Dasiglucagon||7bc040
+Anamorelin||7bc040
+Crinecerfont||7bc040
+Gonadorelin acetate||7bc040
+Vasopressin||7bc040
+Dulaglutide||7bc040
+Oxytocin||63c02f
+Terlipressin||63c02f
+Carbimazole||7dcf4f
+Carbetocin||63c02f
+Etelcalcetide||427923
+Sodium chloride||328d46
+Epoprostenol||3d9a57
+Urokinase||3d9a57
+Aminocaproic acid||28723d
+Mitapivat||388d4f
+Iloprost||3d9a57
+Heparin||3d9a57
+Bivalirudin||3d9a57
+Tirofiban||3d9a57
+Treprostinil||3d9a57
+Acenocoumarol||3d9a57
+Argatroban||3d9a57
+Reteplase||3d9a57
+Fondaparinux||3d9a57
+Phenindione||3d9a57
+Enoxaparin||3d9a57
+Dalteparin||3d9a57
+Alteplase||3d9a57
+Danaparoid||3d9a57
+Selexipag||3d9a57
+Desirudin||3d9a57
+Tenecteplase||3d9a57
+Vorapaxar||3d9a57
+Crizanlizumab||388d4f
+Berotralstat||388d4f
+Garadacimab||388d4f
+Conestat alfa||388d4f
+Eptifibatide||3d9a57
+Nadroparin||3d9a57
+Betibeglogene autotemcel||388d4f
+Exagamglogene autotemcel||388d4f
+Caplacizumab||3d9a57
+Lanadelumab||388d4f
+Deferoxamine||40b566
+Sargramostim||40b566
+Epoetin alfa||40b566
+Filgrastim||40b566
+Deferiprone||40b566
+Deferasirox||40b566
+Edoxaban||40b566
+Plasminogen||40b566
+Apadamtase alfa||40b566
+Daprodustat||40b566
+Monteplase||40b566
+Antithrombin alfa||40b566
+Fibrinogen human||40b566
+Dabigatran||40b566
+Defibrotide||40b566
+Cangrelor||40b566
+Lusutrombopag||2c8d5f
+Mannitol||2d7252
+Lysine||2c8d5f
+Roxadustat||337f5b
+Etranacogene dezaparvovec||2c8d5f
+Vadadustat||337f5b
+Von willebrand factor||2c8d5f
+Cyanocobalamin||34c27f
+Valoctocogene roxaparvovec||2c8d5f
+Coagulation factor x||2c8d5f
+Coagulation factor viia||2c8d5f
+Coagulation factor ix||2c8d5f
+Coagulation factor viii||2c8d5f
+Emicizumab||2c8d5f
+Avatrombopag||2c8d5f
+Fostamatinib||2c8d5f
+Romiplostim||2c8d5f
+Luspatercept||337f5b
+Auranofin||05705a
+Onasemnogene abeparvovec||1d7063
+Nusinersen||1d7063
+Golodirsen||1d7063
+Tolfenamic acid||179884
+Eteplirsen||1d7063
+Delandistrogene moxeparvovec||1d7063
+Pegloticase||217e6f
+Dimethyl sulfoxide||0b7060
+Palovarotene||1d7063
+Viltolarsen||1d7063
+Ataluren||1d7063
+Risdiplam||1d7063
+Tenoxicam||179884
+Tiaprofenic acid||179884
+Dexketoprofen||179884
+Etoricoxib||179884
+Pancuronium||07a58d
+Cisatracurium||07a58d
+Vecuronium||07a58d
+Atracurium||07a58d
+Givinostat||1d7063
+Parecoxib||179884
+Felbinac||0b7060
+Capsaicin||0b7060
+Aceclofenac||179884
+Succinylcholine||25b3a4
+Rocuronium||25b3a4
+Botulinum toxin type b||25b3a4
+Vosoritide||25b3a4
+Lefamulin||06847e
+Ansuvimab||1ec3bb
+Palivizumab||1ec3bb
+Nirsevimab||1ec3bb
+Delafloxacin||16e2d8
+Dalbavancin||06847e
+Clofazimine||2fb3ad
+Oritavancin||06847e
+Fosfomycin||06847e
+Telavancin||06847e
+Bacitracin||06847e
+Gatifloxacin||16e2d8
+Chloramphenicol||20d3ca
+Norfloxacin||16e2d8
+Fusidic acid||06847e
+Burosumab||116770
+Romosozumab||116770
+Strontium ranelate||116770
+Pridinol||32b2c0
+Denosumab||116770
+Zoledronic acid||116770
+Pamidronic acid||116770
+Streptomycin||178794
+Tobramycin||178794
+Amikacin||178794
+Sulfanilamide||33adc3
+Sulfamethoxazole||33adc3
+Sulfadiazine||33adc3
+Benzylpenicillin||0d6c84
+Temocillin||0d6c84
+Sulbactam||0d6c84
+Oxacillin||0d6c84
+Nafcillin||0d6c84
+Cloxacillin||0d6c84
+Aminosalicylic acid||2ba8d3
+Cidofovir||2ba8d3
+Selenium sulfide||2ba8d3
+Pyrithione||2ba8d3
+Imipenem||2ba8d3
+Piperacillin||2ba8d3
+Polymyxin b||2ba8d3
+Tazobactam||2ba8d3
+Secnidazole||2ba8d3
+Suramin||2ba8d3
+Pyrantel pamoate||2ba8d3
+Lopinavir||2ba8d3
+Pentamidine||2ba8d3
+Baloxavir||2ba8d3
+Tedizolid||2ba8d3
+Bismuth subsalicylate||2ba8d3
+Tafenoquine||2ba8d3
+Piperonyl butoxide||2ba8d3
+Econazole||2ba8d3
+Daptomycin||2ba8d3
+Capreomycin||2ba8d3
+Plazomicin||2ba8d3
+Taurolidine||2ba8d3
+Gentian violet||2ba8d3
+Ibrexafungerp||2ba8d3
+Saquinavir||2ba8d3
+Adefovir||2ba8d3
+Glecaprevir||2ba8d3
+Ceftaroline||2ba8d3
+Fidaxomicin||2ba8d3
+Quinupristin||2ba8d3
+Sarecycline||2ba8d3
+Durlobactam||2ba8d3
+Iodoquinol||2ba8d3
+Efinaconazole||2ba8d3
+Brincidofovir||2ba8d3
+Spinosad||2ba8d3
+Fexinidazole||2ba8d3
+Avibactam||2ba8d3
+Ceftobiprole||2ba8d3
+Flucloxacillin||2ba8d3
+Clavulanic acid||2ba8d3
+Pivmecillinam||2ba8d3
+Dalfopristin||2ba8d3
+Rezafungin||2ba8d3
+Lumefantrine||2ba8d3
+Tavaborole||2ba8d3
+Tecovirimat||2ba8d3
+Zanamivir||2ba8d3
+Ledipasvir||2ba8d3
+Dasabuvir||2ba8d3
+Bictegravir||2ba8d3
+Pibrentasvir||2ba8d3
+Nirmatrelvir||2ba8d3
+Ombitasvir||2ba8d3
+Paritaprevir||2ba8d3
+Eflornithine||2ba8d3
+Ibalizumab||2ba8d3
+Lymecycline||258fb3
+Tigecycline||258fb3
+Omadacycline||258fb3
+Eravacycline||258fb3
+Oxytetracycline||258fb3
+Bulevirtide||37abd3
+Fostemsavir||37abd3
+Ritonavir||37abd3
+Oteseconazole||146884
+Inosine pranobex||37abd3
+Delamanid||067094
+Grazoprevir||37abd3
+Elbasvir||37abd3
+Pretomanid||067094
+Sofosbuvir||37abd3
+Atazanavir||37abd3
+Tipranavir||37abd3
+Emtricitabine||37abd3
+Anidulafungin||146884
+Stavudine||37abd3
+Enfuvirtide||37abd3
+Maribavir||37abd3
+Peramivir||37abd3
+Simeprevir||37abd3
+Rimantadine||37abd3
+Remdesivir||37abd3
+Molnupiravir||37abd3
+Elvitegravir||37abd3
+Cabotegravir||37abd3
+Etravirine||37abd3
+Rilpivirine||37abd3
+Letermovir||37abd3
+Doravirine||37abd3
+Tenofovir alafenamide||37abd3
+Bedaquiline||067094
+Rifamycin||067094
+Isavuconazole||146884
+Micafungin||146884
+Caspofungin||146884
+Ganciclovir||37abd3
+Ethionamide||067094
+Flucytosine||146884
+Pyrazinamide||067094
+Penciclovir||37abd3
+Foscarnet||37abd3
+Rifapentine||067094
+Cycloserine||067094
+Amphotericin b||146884
+Rituximab||4cbfff
+Pembrolizumab||4cbfff
+Bevacizumab||4cbfff
+Margetuximab||4cbfff
+Glofitamab||4cbfff
+Trastuzumab||4cbfff
+Trastuzumab deruxtecan||4cbfff
+Trastuzumab emtansine||4cbfff
+Epcoritamab||4cbfff
+Atezolizumab||4cbfff
+Nivolumab||4cbfff
+Loncastuximab tesirine||4cbfff
+Tremelimumab||4cbfff
+Blinatumomab||4cbfff
+Avelumab||4cbfff
+Panitumumab||4cbfff
+Ramucirumab||4cbfff
+Pertuzumab||4cbfff
+Naxitamab||4cbfff
+Cetuximab||4cbfff
+Toripalimab||4cbfff
+Enfortumab vedotin||4cbfff
+Obinutuzumab||4cbfff
+Mogamulizumab||4cbfff
+Cemiplimab||4cbfff
+Inotuzumab ozogamicin||4cbfff
+Elotuzumab||4cbfff
+Ipilimumab||4cbfff
+Mosunetuzumab||4cbfff
+Belantamab mafodotin||4cbfff
+Elranatamab||4cbfff
+Isatuximab||4cbfff
+Gemtuzumab ozogamicin||4cbfff
+Retifanlimab||4cbfff
+Brentuximab vedotin||4cbfff
+Necitumumab||4cbfff
+Amivantamab||4cbfff
+Tisotumab vedotin||4cbfff
+Mirvetuximab soravtansine||4cbfff
+Dostarlimab||4cbfff
+Linvoseltamab||4cbfff
+Spiramycin||2f99e2
+Lincomycin||2f99e2
+Dactinomycin||1c7cbe
+Mitomycin||1c7cbe
+Mitoxantrone||1c7cbe
+Epirubicin||1c7cbe
+Valrubicin||1c7cbe
+Ixabepilone||1c7cbe
+Cefotetan||075ca4
+Cefiderocol||075ca4
+Cefoxitin||075ca4
+Meropenem||075ca4
+Cefazolin||075ca4
+Ceftazidime||075ca4
+Cefradine||075ca4
+Ceftriaxone||075ca4
+Pegaspargase||165d9a
+Procarbazine||165d9a
+Cisplatin||165d9a
+Carboplatin||165d9a
+Pentostatin||165d9a
+Bortezomib||165d9a
+Oxaliplatin||165d9a
+Apalutamide||2578be
+Abiraterone||2578be
+Nilutamide||2578be
+Enzalutamide||2578be
+Estramustine||165d9a
+Aminolevulinic acid||165d9a
+Romidepsin||165d9a
+Eribulin||165d9a
+Lurbinectedin||165d9a
+Bexarotene||165d9a
+Relugolix||2578be
+Mitotane||165d9a
+Toremifene||2578be
+Tisagenlecleucel||165d9a
+Adagrasib||165d9a
+Temoporfin||165d9a
+Enasidenib||165d9a
+Sotorasib||165d9a
+Ixazomib||165d9a
+Niraparib||165d9a
+Venetoclax||165d9a
+Rucaparib||165d9a
+Nirogacestat||165d9a
+Sonidegib||165d9a
+Obecabtagene autoleucel||165d9a
+Axicabtagene ciloleucel||165d9a
+Carfilzomib||165d9a
+Belinostat||165d9a
+Panobinostat||165d9a
+Amsacrine||165d9a
+Olaparib||165d9a
+Ivosidenib||165d9a
+Glasdegib||165d9a
+Selinexor||165d9a
+Olutasidenib||165d9a
+Methyl aminolevulinate||165d9a
+Belzutifan||165d9a
+Vorasidenib||165d9a
+Revumenib||165d9a
+Lisocabtagene maraleucel||165d9a
+Vismodegib||165d9a
+Nadofaragene firadenovec||165d9a
+Fulvestrant||2578be
+Denileukin diftitox||165d9a
+Tabelecleucel||165d9a
+Fluorouracil||3da0f5
+Nelarabine||3da0f5
+Clofarabine||3da0f5
+Gemcitabine||3da0f5
+Fludarabine||3da0f5
+Cytarabine||3da0f5
+Pemetrexed||3da0f5
+Pralatrexate||3da0f5
+Raltitrexed||3da0f5
+Azacitidine||3da0f5
+Lodoxamide||476ba4
+Alcaftadine||476ba4
+Tetryzoline||476ba4
+Fenoprofen||3d84f5
+Ibrutinib||3d84f5
+Floxuridine||3d84f5
+Decitabine||3d84f5
+Idarubicin||3d84f5
+Daunorubicin||3d84f5
+Leuprolide||3d84f5
+Pixantrone||3d84f5
+Ruxolitinib||3d84f5
+Cromolyn||3d84f5
+Beclomethasone||3d84f5
+Iobenguane i-131||3d84f5
+Mechlorethamine||3d84f5
+Doxorubicin||3d84f5
+Ifosfamide||3d84f5
+Interferon alfa||3d84f5
+Eculizumab||3d84f5
+Filgotinib||3d84f5
+Intravesical bacillus calmette-guerin||3d84f5
+Pomalidomide||3d84f5
+Canakinumab||3d84f5
+Pirfenidone||3d84f5
+Hydroxyprogesterone caproate||3d84f5
+Rupatadine||3d84f5
+Icatibant||3d84f5
+Meclofenamate||3d84f5
+Defactinib||3d84f5
+Plerixafor||3d84f5
+Omacetaxine||3d84f5
+Porfimer sodium||3d84f5
+Dordaviprone||3d84f5
+Remestemcel-l||3d84f5
+Zilucoplan||3d84f5
+Elacestrant||3d84f5
+Degarelix||3d84f5
+Strontium-89||3d84f5
+Sacituzumab govitecan||3d84f5
+Imetelstat||3d84f5
+Talquetamab||3d84f5
+Inbakicept||3d84f5
+Lutetium lu-177 vipivotide tetraxetan||3d84f5
+Penpulimab||3d84f5
+Calaspargase pegol||3d84f5
+Zanubrutinib||3d84f5
+Duvelisib||3d84f5
+Deflazacort||3d84f5
+Darolutamide||3d84f5
+Ponatinib||3d84f5
+Fingolimod||3d84f5
+Teclistamab||3d84f5
+Tebentafusp||3d84f5
+Polatuzumab vedotin||3d84f5
+Zolbetuximab||3d84f5
+Secukinumab||3d84f5
+Efgartigimod alfa||3d84f5
+Vorinostat||3d84f5
+Dasatinib||3d84f5
+Talazoparib||3d84f5
+Beractant||3d84f5
+Calfactant||3d84f5
+Pirtobrutinib||3d84f5
+Rilzabrutinib||3d84f5
+Ensartinib||3d84f5
+Brigatinib||3d84f5
+Capmatinib||3d84f5
+Tazemetostat||3d84f5
+Esterified estrogens||3d84f5
+Durvalumab||3d84f5
+Tafasitamab||3d84f5
+Thymoglobulin||3d84f5
+Daratumumab||3d84f5
+Telisotuzumab vedotin||3d84f5
+Idelalisib||3d84f5
+Sarilumab||3d84f5
+Ciltacabtagene autoleucel||3d84f5
+Talimogene laherparepvec||3d84f5
+Zanidatamab||3d84f5
+Guselkumab||3d84f5
+Tagraxofusp||3d84f5
+Interferon beta||3d84f5
+Sunvozertinib||3d84f5
+Zenocutuzumab||3d84f5
+Brodalumab||3d84f5
+Ibritumomab tiuxetan||3d84f5
+Dinutuximab||3d84f5
+Satralizumab||3d84f5
+Avutometinib||3d84f5
+Lutetium lu-177 dotatate||3d84f5
+Tarlatamab||3d84f5
+Danicopan||3d84f5
+Taletrectinib||3d84f5
+Drospirenone||6f7c93
+Ergonovine||6f7c93
+Nonoxynol-9||6f7c93
+Norgestrel||6f7c93
+Cedazuridine||6f7c93
+Levoleucovorin||6f7c93
+Fidanacogene elaparvovec||6f7c93
+Patiromer||6f7c93
+Brexucabtagene autoleucel||6f7c93
+Omidubicel||6f7c93
+Ripasudil||4375d8
+Netarsudil||4375d8
+Latanoprostene bunod||4375d8
+Apraclonidine||4375d8
+Methazolamide||4375d8
+Physostigmine||4375d8
+Bimatoprost||4375d8
+Diclofenamide||4375d8
+Dorzolamide||4375d8
+Imatinib||155ae3
+Erlotinib||155ae3
+Everolimus||155ae3
+Lenvatinib||155ae3
+Temsirolimus||155ae3
+Pazopanib||155ae3
+Gefitinib||155ae3
+Nilotinib||155ae3
+Sunitinib||155ae3
+Regorafenib||155ae3
+Axitinib||155ae3
+Tivozanib||155ae3
+Cabozantinib||155ae3
+Vandetanib||155ae3
+Futibatinib||155ae3
+Copanlisib||155ae3
+Capivasertib||155ae3
+Abemaciclib||155ae3
+Dacomitinib||155ae3
+Selumetinib||155ae3
+Tovorafenib||155ae3
+Pemigatinib||155ae3
+Tepotinib||155ae3
+Pacritinib||155ae3
+Nintedanib||155ae3
+Midostaurin||155ae3
+Osimertinib||155ae3
+Gilteritinib||155ae3
+Alpelisib||155ae3
+Ribociclib||155ae3
+Entrectinib||155ae3
+Ceritinib||155ae3
+Pexidartinib||155ae3
+Asciminib||155ae3
+Larotrectinib||155ae3
+Dabrafenib||155ae3
+Tucatinib||155ae3
+Cobimetinib||155ae3
+Momelotinib||155ae3
+Selpercatinib||155ae3
+Mobocertinib||155ae3
+Erdafitinib||155ae3
+Encorafenib||155ae3
+Repotrectinib||155ae3
+Acalabrutinib||155ae3
+Fedratinib||155ae3
+Inavolisib||155ae3
+Vimseltinib||155ae3
+Ripretinib||155ae3
+Crizotinib||155ae3
+Neratinib||155ae3
+Avapritinib||155ae3
+Lorlatinib||155ae3
+Binimetinib||155ae3
+Quizartinib||155ae3
+Alectinib||155ae3
+Mirdametinib||155ae3
+Trametinib||155ae3
+Vemurafenib||155ae3
+Bosutinib||155ae3
+Fruquintinib||155ae3
+Palbociclib||155ae3
+Lazertinib||155ae3
+Afatinib||155ae3
+Fluorometholone||3a5393
+Vincristine||1e419a
+Paclitaxel||1e419a
+Vindesine||1e419a
+Irinotecan||1e419a
+Etoposide||1e419a
+Teniposide||1e419a
+Trabectedin||1e419a
+Cabazitaxel||1e419a
+Verteporfin||5e7bd8
+Ranibizumab||5e7bd8
+Faricimab||5e7bd8
+Besifloxacin||3558c7
+Lotilaner||3558c7
+Aflibercept||5e7bd8
+Trifluridine||3558c7
+Sulfacetamide||3558c7
+Framycetin||3558c7
+Thalidomide||193bac
+Carmustine||3e60d1
+Aldesleukin||2c57e3
+Thiotepa||3e60d1
+Lomustine||3e60d1
+Temozolomide||3e60d1
+Anakinra||193bac
+Etanercept||193bac
+Tocilizumab||193bac
+Infliximab||193bac
+Interferon gamma||2c57e3
+Deucravacitinib||193bac
+Teriflunomide||193bac
+Melphalan||3e60d1
+Cladribine||193bac
+Streptozocin||3e60d1
+Alemtuzumab||193bac
+Diroximel fumarate||193bac
+Monomethyl fumarate||193bac
+Tofacitinib||193bac
+Adalimumab||193bac
+Pegcetacoplan||193bac
+Buserelin||26419a
+Goserelin||26419a
+Triptorelin||26419a
+Apremilast||193bac
+Elapegademase||2c57e3
+Teprotumumab||193bac
+Leniolisib||2c57e3
+Pozelimab||193bac
+Crovalimab||193bac
+Etrasimod||193bac
+Avacopan||193bac
+Mirikizumab||193bac
+Mavorixafor||2c57e3
+Spesolimab||193bac
+Certolizumab pegol||193bac
+Ustekinumab||193bac
+Belumosudil||193bac
+Emapalumab||193bac
+Bimekizumab||193bac
+Voclosporin||193bac
+Bendamustine||3e60d1
+Histrelin||26419a
+Glatiramer acetate||2c57e3
+Iptacopan||193bac
+Deuruxolitinib||193bac
+Baricitinib||193bac
+Motixafortide||2c57e3
+Dacarbazine||3e60d1
+Treosulfan||3e60d1
+Rilonacept||193bac
+Basiliximab||193bac
+Ixekizumab||193bac
+Siltuximab||193bac
+Risankizumab||193bac
+Upadacitinib||193bac
+Belatacept||193bac
+Golimumab||193bac
+Vedolizumab||193bac
+Inebilizumab||193bac
+Rozanolixizumab||193bac
+Ocrelizumab||193bac
+Sutimlimab||193bac
+Abatacept||193bac
+Ritlecitinib||193bac
+Siponimod||193bac
+Sipuleucel-t||2c57e3
+Natalizumab||193bac
+Anifrolumab||193bac
+Ravulizumab||193bac
+Ublituximab||193bac
+Belimumab||193bac
+Tildrakizumab||193bac
+Mifamurtide||2c57e3
+Axatilimab||193bac
+Ofatumumab||193bac
+Oxybuprocaine||4e5ec7
+Echothiophate||5c67ea
+Brimonidine||5c67ea
+Levobunolol||5c67ea
+Hydroxyamphetamine||5c67ea
+Idebenone||5c67ea
+Tafluprost||5c67ea
+Brinzolamide||5c67ea
+Omidenepag isopropyl||5c67ea
+Revakinagene taroretcel||5c67ea
+Lifitegrast||5c67ea
+Acoltremon||5c67ea
+Bepotastine||5c67ea
+Brolucizumab||5c67ea
+Tropicamide||4352fb
+Avacincaptad pegol||353393
+Cenegermin||353393
+Nepafenac||6865ea
+Bromfenac||6865ea
+Difluprednate||6865ea
+Voretigene neparvovec||353393
+Loteprednol||6865ea
+Eptinezumab||584bca
+Fremanezumab||584bca
+Erenumab||584bca
+Galcanezumab||584bca
+Rimegepant||584bca
+Lasmiditan||584bca
+Remimazolam||564daa
+Lemborexant||564daa
+Loprazolam||564daa
+Zopiclone||564daa
+Suvorexant||564daa
+Clomethiazole||564daa
+Nitrazepam||564daa
+Quazepam||564daa
+Betahistine||5145ba
+Istradefylline||503fdb
+Flunarizine||5145ba
+Cinnarizine||5145ba
+Atogepant||584bca
+Dihydroergotamine||584bca
+Midazolam||564daa
+Pentobarbital||564daa
+Amobarbital||564daa
+Ergotamine||584bca
+Dexmedetomidine||564daa
+Melatonin||564daa
+Stiripentol||6653ca
+Sufentanil||4a36ba
+Alfentanil||4a36ba
+Sevoflurane||4a36ba
+Gepirone||4431aa
+Lumateperone||5f48db
+Esketamine||4431aa
+Methohexital||4a36ba
+Profenamine||48399a
+Benperidol||5f48db
+Flupentixol||5f48db
+Viloxazine||4431aa
+Ganaxolone||6653ca
+Amisulpride||5f48db
+Agomelatine||4431aa
+Pimavanserin||5f48db
+Phenelzine||4431aa
+Reboxetine||4431aa
+Mianserin||4431aa
+Amoxapine||4431aa
+Hydromorphone||4a3e8a
+Butorphanol||4a3e8a
+Nalbuphine||4a3e8a
+Perampanel||6653ca
+Lofepramine||4431aa
+Etomidate||4a36ba
+Nitrous oxide||4a36ba
+Thiopental||4a36ba
+Desflurane||4a36ba
+Isoflurane||4a36ba
+Tryptophan||4431aa
+Cariprazine||5f48db
+Zuranolone||4431aa
+Remifentanil||4a36ba
+Zuclopenthixol||5f48db
+Isocarboxazid||4431aa
+Moclobemide||4431aa
+Vigabatrin||6653ca
+Felbamate||6653ca
+Procyclidine||48399a
+Thioridazine||5f48db
+Molindone||5f48db
+Asenapine||5f48db
+Morphine||4a3e8a
+Dihydrocodeine||4a3e8a
+Neostigmine||7e6aeb
+Propofol||4a36ba
+Maprotiline||4431aa
+Ketamine||4a36ba
+Lecanemab||5c399a
+Aducanumab||5c399a
+Donanemab||5c399a
+Benzgalantamine||5c399a
+Levodopa||8f5adb
+Thiothixene||8f5adb
+Brexpiprazole||8f5adb
+Scopolamine||8f5adb
+Droperidol||8f5adb
+Lidocaine||8f5adb
+Edaravone||8f5adb
+Methsuximide||8f5adb
+Cannabidiol||8f5adb
+Piracetam||8f5adb
+Dalfampridine||8f5adb
+Pitolisant||8f5adb
+Benzphetamine||8f5adb
+Brivaracetam||8f5adb
+Serdexmethylphenidate||8f5adb
+Daridorexant||8f5adb
+Fenfluramine||8f5adb
+Amphetamine||8f5adb
+Flibanserin||8f5adb
+Brexanolone||8f5adb
+Xanomeline||8f5adb
+Benserazide||8f5adb
+Safinamide||8f5adb
+Pizotifen||8f5adb
+Cocaine (topical)||8f5adb
+Tapentadol||8f5adb
+Levorphanol||8f5adb
+Levomepromazine||8f5adb
+Methamphetamine||8f5adb
+Dyclonine||8f5adb
+Levobupivacaine||8f5adb
+Benzhydrocodone||8f5adb
+Suzetrigine||8f5adb
+Tasimelteon||8f5adb
+Proparacaine||8f5adb
+Zavegepant||8f5adb
+Tofersen||713dba
+Eplontersen||713dba
+Levacetylleucine||713dba
+Patisiran||713dba
+Inotersen||713dba
+Mepivacaine||9463db
+Solriamfetol||895bca
+Methoxyflurane||6f46aa
+Nefopam||6f46aa
+Nalmefene||643f9a
+Chloroprocaine||9463db
+Cytisinicline||643f9a
+Valbenazine||713dba
+Opicapone||713dba
+Varenicline||643f9a
+Lofexidine||643f9a
+Amifampridine||713dba
+Articaine||9463db
+Tetracaine||9463db
+Benzocaine||9463db
+Omaveloxolone||713dba
+Arimoclomol||713dba
+Trofinetide||713dba
+Bupivacaine||9463db
+Ropivacaine||9463db
+Prilocaine||9463db
+Nicotine||643f9a
+Methadone||643f9a
+Lisdexamfetamine||895bca
+Rotigotine||713dba
+Apomorphine||713dba
+Tetrabenazine||713dba
+Meprobamate||50288a
+Sodium oxybate||713dba
+Tolcapone||713dba
+Tezepelumab||973fac
+Mepolizumab||973fac
+Omalizumab||973fac
+Benralizumab||973fac
+Reslizumab||973fac
+Clofedanol||a236bb
+Codeine||a236bb
+Aminophylline||973fac
+Ensifentrine||c861d8
+Revefenacin||c861d8
+Nedocromil||c861d8
+Fluticasone||c861d8
+Triamcinolone||c861d8
+Salmeterol||ca53bb
+Vilanterol||ca53bb
+Umeclidinium||ca53bb
+Arformoterol||ca53bb
+Propylhexedrine||ca53bb
+Aclidinium||ca53bb
+Xylometazoline||ca53bb
+Levalbuterol||ca53bb
+Tiotropium||ca53bb
+Zileuton||ca53bb
+Dornase alfa||ca53bb
+Lumacaftor||ca53bb
+Poractant alfa||ca53bb
+Deutivacaftor||ca53bb
+Dupilumab||ca53bb
+Brensocatib||ca53bb
+Carbocisteine||9d3490
+Erdosteine||9d3490
+Potassium iodide||9d3490
+Acetylcysteine||9d3490
+Doxapram||d847c0
+Ivacaftor||d847c0
+Nitric oxide||d847c0
+Flunisolide||ac3f99
+Dequalinium||7f2a70
+Ketotifen||9d3a8c
+Olodaterol||bb36a4
+Indacaterol||bb36a4
+Naphazoline||ac3f99
+Thonzylamine||9d3a8c
+Epinastine||9d3a8c
+Formoterol||bb36a4
+Acrivastine||9d3a8c
+Bilastine||9d3a8c
+Azelastine||ac3f99
+Mizolastine||9d3a8c
+Clenbuterol||bb36a4
+Dexbrompheniramine||9d3a8c
+Carbinoxamine||9d3a8c
+Brompheniramine||9d3a8c
+Dexchlorpheniramine||9d3a8c
+Oxymetazoline||ac3f99
+Cyclizine||9d3a8c
+Triprolidine||9d3a8c
+Dydrogesterone||cf47a8
+Dienogest||cf47a8
+Propiverine||cf1f93
+Lasofoxifene||ab3a85
+Bazedoxifene||ab3a85
+Vibegron||cf1f93
+Tiopronin||cf1f93
+Mifepristone||ab3a85
+Testosterone||ff33ba
+Prasterone||ab3a85
+Alprostadil||cf1f93
+Lutropin alfa||bd2573
+Follitropin alfa||bd2573

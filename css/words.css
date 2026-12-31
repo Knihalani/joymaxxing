@@ -56,7 +56,7 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 
 /* the scrolls: one narrow column, as the scribes wrote it */
 [data-w=burnt-library]{--f:Cardo,serif}
-[data-w=burnt-library] #hud .say{font-size:clamp(20px,1.7vw,27px);line-height:1.36;max-width:min(13em,calc(100vw - 2*var(--x)));text-align:justify;text-wrap:wrap;hyphens:auto}[data-w=burnt-library] #hud #do{font-size:clamp(17px,1.25vw,20px)}
+[data-w=burnt-library] #hud .say{font-size:clamp(20px,1.7vw,27px);line-height:1.36;max-width:min(13em,calc(100vw - 2*var(--x)));text-align:justify;text-wrap:wrap;hyphens:manual}[data-w=burnt-library] #hud #do{font-size:clamp(17px,1.25vw,20px)}
 [data-w=burnt-library] .say.on .w{animation:ink 1.1s calc(var(--i)*70ms) backwards}@keyframes ink{from{opacity:0;filter:blur(3px)}}
 
 /* Every Cure: a pharmacist's label, and the bright sticker under it */
@@ -87,3 +87,4 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 /* Light Bio: the caption on a botanical plate */
 [data-w=glowing-petunia]{--f:Garamond,serif}
 [data-w=glowing-petunia] #hud .say{font-size:clamp(21px,1.9vw,30px);line-height:1.25;letter-spacing:.01em}[data-w=glowing-petunia] #hud #do{font-size:clamp(17px,1.3vw,20px)}
+[data-w=burnt-library].dark #hud{color:#1a0d04;text-shadow:0 0 5px #e9c988,0 0 12px #e9c988}

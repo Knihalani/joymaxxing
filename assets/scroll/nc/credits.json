@@ -84,5 +84,61 @@
   "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
   "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
   "changes": "Built from the segment surface grid; about 25% of rows extrapolated where no papyrus survives"
+ },
+ {
+  "file": "pap_*.webp",
+  "title": "PHerc. 1667, unrolled sheet, CT papyrus surface",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "pherc1667_papyrus_*.webp resized to 3072 px"
+ },
+ {
+  "file": "ink_*.webp",
+  "title": "PHerc. 1667, detected ink",
+  "author": "Vesuvius Challenge",
+  "source_url": "https://scrollprize.org/img/firstscroll/banner-full.webp",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "pherc1667_ink_*.webp resized to 3072 px"
+ },
+ {
+  "file": "slices.webp",
+  "title": "PHerc. 1667, 48 CT cross-sections",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Level 5, every 23rd slice, cropped, contrast stretched"
+ },
+ {
+  "file": "slice.webp",
+  "title": "PHerc. 1667, one CT cross-section",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Level 3, slice 3682, cropped, contrast stretched"
+ },
+ {
+  "file": "sheet.bin, path.bin",
+  "title": "PHerc. 1667, traced sheet surface and its line through that slice",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/segments/20260612121456-w011_20260108140509268_merged_v4_flatboi_straightened_v4/mesh/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "tifxyz grid resampled; gaps filled from neighbours for the geometry only"
+ },
+ {
+  "file": "scroll.glb",
+  "title": "PHerc. 1667, outer surface",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Isosurface meshed from the CT, decimated, normal map resized; colour is not scanned"
+ },
+ {
+  "file": "end.webp",
+  "title": "PHerc. 1667, CT cross-section used as the broken end of the roll",
+  "author": "Angelotti, Parsons, Johnson et al., \"Vesuvius Challenge - CT Scans of Herculaneum Papyri\"",
+  "source_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/",
+  "licence": "CC BY-NC 4.0 (NON-COMMERCIAL)",
+  "changes": "Level 3, slice 4002, resized to 1024 px, outline mask added; lit as an object, the colour is not scanned"
  }
 ]

@@ -49,7 +49,7 @@ the nearest gate you haven't been through. After the last one the whole planet f
 | | Made of | You | Verb | The turn | Register |
 |---|---|---|---|---|---|
 | **Coral Vita** | Museum scans of real coral, HDR sky through moving water. Hyper-real | a diver, first person | break a coral, set the pieces | the pieces close up and fuse, and years pass in a minute: a whole reef, fish and all | hush, then abundance |
-| **Rosie** | A real field at the last hour of sun, in flower: scanned grass, daisies, poppies, cornflowers | Rosie | run | the fence. She clears it | plain physical happiness |
+| **Rosie** | Her own sleeping body, the size of a range of hills, above a sea of dawn mist: black fur, seen against the light. Then a real field in flower | a rabbit | click or run; find the three red hairs only the tumour has | her own cells turning round and coming for it. Then she jumps the fence after you | relief, then plain happiness |
 | **Cellino** | Macro photograph of living tissue lit from behind. Rose, amber, pearl; wet, soft, no glow | a pair of hands' worth of light | touch blood cells, steer what they become | the sheet of cells you made starts beating, in time, on its own; then a heart with three patches on it | tender |
 | **Vesuvius** | The project's own scroll and ink images | a lamp | unroll | the charcoal turns back to the papyrus it was, on a terrace the day before, with swallows (imagined) | goosebumps |
 | **Aurora** | A letterpress shop: the real gene set in metal type, raking light, ink and brass | a hand with tweezers | read along the rows, find the wrong letter, swap it | pull back: 20,000 trays of type make a baby's footprints, which walk off the page into the sun | relief |

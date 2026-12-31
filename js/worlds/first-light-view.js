@@ -15,8 +15,8 @@ export function page() {
   return { t, L, lit };
 }
 export function view(porch, P) {
-  const U = { env: { value: porch }, ink: { value: P.t }, asp: { value: 1.6 }, tf: { value: .5 }, look: { value: new THREE.Vector2() }, g: { value: new THREE.Vector2() }, sc: { value: 1 }, pr: { value: 0 }, zoom: { value: 3 }, T: { value: 0 }, day: { value: 1 }, shut: { value: 2 } };
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: 'varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 v;uniform sampler2D env,ink;uniform float asp,tf,sc,pr,zoom,T,day,shut;uniform vec2 look,g;${ONCHIP}
+  const U = { env: { value: porch }, ink: { value: P.t }, asp: { value: 1.6 }, tf: { value: .5 }, look: { value: new THREE.Vector2() }, g: { value: new THREE.Vector2() }, sc: { value: 1 }, pr: { value: 0 }, zoom: { value: 3 }, T: { value: 0 }, day: { value: 1 }, shut: { value: 2 }, all: { value: 0 }, up: { value: 0 } };
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: 'varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 v;uniform sampler2D env,ink;uniform float asp,tf,sc,pr,zoom,T,day,shut,all,up;uniform vec2 look,g;${ONCHIP}
   float h1(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}float n1(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
   vec3 lin(vec3 c){return pow(c,vec3(2.2));}
   vec3 room(vec2 d,float l){vec2 u=vec2(.527+(d.x+look.x*.35)/360.,.462+(d.y+look.y*.2)/180.);vec3 c=lin(textureLod(env,u,l).rgb);c=c*c*.42+c*.30;return mix(vec3(dot(c,vec3(.3,.6,.1))),c,1.22);}
@@ -24,7 +24,7 @@ export function view(porch, P) {
   float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
   // the world in front of them: a sheet of paper, held up, and the garden behind it
   vec3 seen(vec2 d,float l){vec3 c=room(d,l*.7);vec2 q=d;float s=box(q-vec2(.6,-1.1),vec2(${PW / 2}.,${PH / 2}),.3);c*=1.-.45*(1.-smoothstep(-2.,3.2,s));float e=box(q,vec2(${PW / 2}.,${PH / 2}),.12),a=1.-smoothstep(-.06-l*.03,.06+l*.03,e);vec3 P=vec3(.70,.62,.47)*(1.05-.12*smoothstep(-16.,16.,q.x-q.y*.6));P*=.985+.03*n1(q*9.);float k=inkat(q,1.5+l);P=mix(P,vec3(.028,.024,.026),k*.94);return mix(c,P,a);}
-  void main(){vec2 d=v*vec2(asp,1.)*tf*57.29;vec2 r=d-g;float e=length(r);
+  void main(){vec2 d=v*vec2(asp,1.)*tf*57.29-vec2(0.,up);vec2 r=d-g;float e=length(r);
     // sight round a dead patch is weak and bends a little
     float edge=8.6+1.1*(n1(r/max(e,.01)*1.7+9.)-.5)+.5*(n1(r*.55+4.)-.5);vec2 w=sc*1.1*exp(-pow((e-edge-1.5)/2.6,2.))*(vec2(n1(d*.35+T*.05),n1(d*.35+31.-T*.05))-.5)*2.;vec2 b=d+w;
     float S=sc*(.46+.040*max(0.,e-7.));vec3 c=vec3(0.);float W=0.,j=h1(gl_FragCoord.xy)*6.283;if(S<.01)c=seen(d,0.);else{for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,a=float(i)*2.39996+j;float k=sqrt(f);c+=seen(b+vec2(cos(a),sin(a))*k*S*2.,clamp(log2(S*68.*.42),0.,7.))*exp(-f*1.6);W+=exp(-f*1.6);}c/=W;}
@@ -32,6 +32,9 @@ export function view(porch, P) {
     // what the chip sends: each pixel is either on or off, and the brain joins them up
     if(pr>.001){vec2 p=r/${PIT.toFixed(5)};vec2 h0=hexat(p);float s=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 h=h0+vec2(x,y);if(!onchip(h))continue;vec2 q=hexpos(h);float o=smoothstep(.34,.50,inkat(g+q*${PIT.toFixed(5)}/zoom,log2(68.*${PIT.toFixed(5)}*1.25/zoom)));vec2 z=p-q;s+=o*exp(-dot(z,z)*1.25);}
       s=smoothstep(.30,1.35,s);float f=onchip(h0)?1.:0.;vec3 W_=vec3(1.,.965,.86);c=mix(c,vec3(.010,.010,.013),pr*(1.-smoothstep(10.6,12.2,length(p))));c+=W_*s*pr*1.5*(.96+.04*n1(vec2(T*7.,1.)));}
+    // everything that has been read, kept where it was
+    if(all>0.){float e=box(d,vec2(${PW / 2}.,${PH / 2}),.12);c=mix(c,vec3(.010,.010,.013),smoothstep(0.,.5,all)*(1.-smoothstep(-.4,.4,e)));float q=${(PIT/2.6).toFixed(5)};vec2 p=d/q,h0=hexat(p);float s=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 k=hexpos(h0+vec2(x,y)),z=p-k;s+=smoothstep(.34,.50,inkat(k*q,log2(68.*q*1.25)))*exp(-dot(z,z)*1.25);}
+      float ln=(8.6-d.y)/4.28,fr=floor(ln)+clamp(d.x/30.+.5,0.,1.);c+=vec3(1.,.965,.86)*smoothstep(.30,1.35,s)*1.5*(1.-smoothstep(all-.45,all-.3,fr));}
     // blinking
     float o=length(v*vec2(asp,1.))/length(vec2(asp,1.));c*=1.-smoothstep(shut-.10,shut,o);gl_FragColor=vec4(c,1.);}` })); m.frustumCulled = false; m.U = U; return m;
 }

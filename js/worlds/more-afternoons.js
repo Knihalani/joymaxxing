@@ -8,7 +8,7 @@ export const load = async (L, game) => { const [beach, dogs, h, palm] = await Pr
 
 const ROAD = ['gold', 'next', 'storm', 'pink', 'frost', 'stars', 'gold'];
 // where you look on each evening (towards the sea, then up), how wide, and where he walks: to your side, and ahead
-const EYES = [[.16, -.20, 44, -1.45, -3.3], [-.04, -.27, 42, 1.10, -2.9], [.40, -.19, 46, -2.0, -3.6], [.06, -.24, 44, 1.25, -3.2], [.14, -.25, 44, -1.35, -3.1], [.12, -.07, 52, -1.5, -4.0], [.04, -.17, 46, 1.30, -3.6]];
+const EYES = [[.16, -.19, 45, -1.45, -3.6], [-.04, -.24, 44, 1.10, -3.5], [.40, -.18, 46, -2.0, -3.8], [.06, -.23, 45, 1.25, -3.6], [.14, -.23, 45, -1.35, -3.6], [.12, -.09, 52, -1.5, -4.1], [.04, -.17, 46, 1.30, -3.8]];
 const TALL = 1.62;
 
 function makeStick(B) {
@@ -67,7 +67,7 @@ export default (w, a) => {
     let x = p.x + .5, z = p.z - 6; if (tap) { ray.setFromCamera(nd.set(tap.x, tap.y), cam); const o = ray.ray.origin, d = ray.ray.direction, k = d.y < -.01 ? -o.y / d.y : 60; x = o.x + d.x * k; z = o.z + d.z * k; }
     const dx = x - p.x, dz = min(z - p.z, -2.2), l = hypot(dx, dz), k = clamp(l, 4.4, 7) / l; F.set(clamp(p.x + dx * k, -6, 9), 0, p.z + dz * k); at('throw'); w.hush = 1; perk = 1;
   };
-  const call = () => { at('come'); F.set(p.x, 0, p.z - 13); CR.call(F, w.t); say('These are the 1,317 dogs in the trial.', .8); say('Half of them get a dummy tablet, and nobody’s told which.', .6); say('Vets will follow them all for up to four years.', .8); };
+  const call = () => { at('come'); F.set(p.x, 0, p.z - 13); CR.call(F, w.t); }; const count = () => { if (w.c3) return; w.c3 = 1; say('These are the 1,317 dogs in the trial.', .8); say('Half of them get a dummy tablet, and nobody’s told which.', .6); say('Vets will follow them all for up to four years.', .8); };
   const close = () => { at('two'); Y.show(true); Y.p.set(p.x + 4.6, 0, p.z - 1.2); Y.yaw = -PI / 2; w.yv = 0; };
   w.later(.9, () => { say('Loyal is testing a daily tablet that might help old dogs live longer.', .8); });
 
@@ -95,16 +95,16 @@ export default (w, a) => {
       }
       if (st === 'come') { const l = p.z - F.z; want = l < .25 ? 0 : clamp(l * .6, 0, .95); }
       if (st === 'fetch' && S.at === 'jaw' && (w.jt && w.t - w.jt > 1.2 && p.z - H.p.z < 3.4 || w.t - w.jt > 6)) { at('walk'); w.hush = 0; w.gone_ = 1; }
-      if (st === 'walk') { if (back !== 1) want *= clamp((p.z - H.p.z - .9) / 1.7, .30, 1); if (back === 2) want = 0; } // he sets the pace
+      if (st === 'walk') { const far_ = p.z - H.p.z; want *= clamp((far_ - 2.1) / 1.1, far_ < 1.8 ? 0 : .12, 1); } // he sets the pace
       sp = lerp(sp, want, damp(2.2, dt)); if (sp < .02 && !want) sp = 0;
       side = lerp(side, sx * sp / max(.3, want || 1), damp(2.5, dt)); p.z -= sp * dt; p.x = clamp(p.x + side * dt, -5.5, 12);
       if ((foot += sp * dt) > .66) { foot -= .66; w.lr = -(w.lr || 1); const fx = p.x + w.lr * .10, fz = p.z - .28; B.print(fx, fz, Math.atan2(side, -sp), 1); B.ring(fx, fz, 1); hiss(.10, .020, 1500 + Math.random() * 500); hiss(.14, .008, 4200, .05); }
       // walking is what brings the next evening
-      if (st === 'walk' || st === 'come') { const rate = st === 'come' ? .15 : back === 1 || back === 2 ? .05 : lerp(.02, w.gone_ ? .215 : .135, clamp(sp / .7)); E = min(E + rate * dt, w.gone_ ? 6 : 3.12); }
+      if (st === 'walk' || st === 'come') { const rate = st === 'come' ? .15 : back === 1 ? .03 : lerp(.02, w.gone_ ? .215 : .135, clamp(sp / .7)); E = min(E + rate * dt, w.gone_ ? 6 : 3.12); }
       if (st === 'walk') {
         if (E > 1.05 && !w.c1) { w.c1 = 1; say('Labradors fed a quarter less lived about 650 evenings longer.', 1); }
         if (E >= 3.1 && !w.gone_ && !now && !Q.length) { at('stick'); S.at = 'hand'; }
-        if (E > 3.75 && !w.c2) { w.c2 = 1; say('Nobody knows yet if the tablet does the same.', .8); }
+        if (back === 1 && w.t - w.bt0 > .8 && !w.c2) { w.c2 = 1; say('Nobody knows yet if the tablet does the same.', .8); }
         if (E > 5.0 && !w.mu) { w.mu = 1; sound.play('music_morning', .42, { fade: 2.5 }); }
         if (E > 5.5) call();
       }
@@ -125,13 +125,12 @@ export default (w, a) => {
         else { fast = .9; tx = p.x + 1.1 * thin; tz = p.z - 2.9; stop = t - w.jt < .5 ? 1 : 0; }
       } else if (st === 'two') { tx = p.x - (thin < 1 ? .34 : .46); tz = p.z - 1.55; }
       else { // now and then something smells interesting, and now and then he looks round for you
-        if (st === 'walk' && sp > .4 && !back) { sniffT -= dt; if (sniffT < 0) { sniff = 2.0; sniffT = 11 + Math.random() * 5; } }
-        // one frosty evening he stops for a good long sniff. You go on, look round, and wait for him
+        if (st === 'walk' && sp > .4 && !back) { sniffT -= dt; if (sniffT < 0) { sniff = 2.0; sniffT = 14 + Math.random() * 5; } }
+        // one frosty evening he stops for a good long sniff, and you wait for him
         if (st === 'walk' && E > 3.86 && !back) { back = 1; w.bt0 = t; }
-        if (back === 1) { sniff = 1.2; if (H.p.z - p.z > 3.2 || t - w.bt0 > 9) { back = 2; w.bt1 = t; } }
-        if (back === 2) { if (t - w.bt1 < 2.4) sniff = 1.2; else sniff = min(sniff, .3); tx = p.x - 1.5 * thin; tz = p.z - 1.2; if (H.p.z < p.z + 2.3 || t - w.bt1 > 11) { back = 3; sniffT = 12; } }
+        if (back === 1) { sniff = 1.2; if (t - w.bt0 > 5) { back = 3; sniff = .3; sniffT = 14; glance = 2; } }
         if (sniff > 0) { sniff -= dt; stop = 1; if (perk > .5 && !back || st !== 'walk') sniff = 0; }
-        glT -= dt; if (glT < 0) { glance = 1.7; glT = 7 + Math.random() * 4; } if ((glance -= dt) > 0 && sniff <= 0 && back !== 2 && H.p.z < p.z) { to = eye; far = 1.05; }
+        glT -= dt; if (glT < 0) { glance = 1.7; glT = 7 + Math.random() * 4; } if ((glance -= dt) > 0 && sniff <= 0 && H.p.z < p.z) { to = eye; far = 1.05; }
       }
       const dx = tx - H.p.x, dz = tz - H.p.z, l = hypot(dx, dz);
       let v = stop ? 0 : clamp(l < .10 ? 0 : l * .9 + (sp > .1 ? sp * .8 : 0), 0, fast || min(1.35, .85 + max(0, l - .8) * .8 + perk * .3));
@@ -146,7 +145,7 @@ export default (w, a) => {
       H.A.step(dt); perk = max(0, perk - dt * .5);
       const taking = st === 'take' ? smooth(.55, 1.1, e) * smooth(1.95, 1.4, e) : 0, chew = st === 'take' ? smooth(1.5, 1.9, e) * smooth(4.2, 3.5, e) : 0, nose = sniff > 0 ? smooth(0, .4, sniff) * (back ? 1 : smooth(2.0, 1.5, sniff)) : 0;
       const down = st === 'fetch' && S.at === 'sand' && w.mt ? smooth(0, .6, t - w.mt) : st === 'fetch' && S.at === 'jaw' ? smooth(.7, 0, t - w.jt) : 0, b = H.B;
-      pitch = lerp(pitch, seat ? 1 : 0, damp(3, dt)); w.nose = lerp(w.nose || 0, back === 2 ? max(nose, .30) : nose, damp(5, dt));
+      pitch = lerp(pitch, seat ? 1 : 0, damp(3, dt)); w.nose = lerp(w.nose || 0, nose, damp(5, dt));
       bend(b.neck1, w.nose * .62 + down * .72 - perk * .14 - pitch * .06 + taking * .22, 0); bend(b.neck2, w.nose * .52 + down * .60 + taking * .10, sin(t * .43) * .10 * (1 - pitch) * (1 - w.nose));
       gaze(H, to, far, dt); bend(b.head, w.nose * .15 + down * .25 - perk * .1, sin(t * .31) * .05 * pitch, 0);
       const jawTo = taking > .5 ? .10 : chew ? -.18 + .15 * abs(sin(t * 9)) : H.A.now === 'sit' ? -.24 : 0; jaw = lerp(jaw, jawTo, damp(14, dt)); bend(b.jaw, jaw + (S.at === 'jaw' ? .10 : 0));
@@ -191,7 +190,7 @@ export default (w, a) => {
       else if (S.at === 'sand') { stick.quaternion.slerp(qe.setFromEuler(eu.set(PI / 2, 0, 1.0)), damp(12, dt)); stick.position.set(S.p.x, .016, S.p.z); }
       else if (S.at === 'jaw') { H.at('jaw', q0.set(0, .004, .078), q1); S.k = min(1, S.k + dt * 4); stick.position.lerpVectors(S.f, q1, smooth(0, 1, S.k)); stick.quaternion.setFromEuler(eu.set(0, H.yaw + (H.gy || 0), PI / 2 + .06, 'YXZ')); if (st === 'two' && w.sat2 && t - w.sat2 > .2) { S.at = 'sand'; S.p.set(H.p.x - .1, 0, H.p.z - .5); sound.thud(); } }
       // ---- everyone else
-      if (CR.on) { if (st === 'free') CR.follow(p, dt); CR.step(dt, t, p, H.p); if (st === 'come') { if (e > 2.4 && !w.bk) { w.bk = 1; sound.play('dogs_barking', .16, { low: 1500, fade: 3, len: 13 }); } if (e > 15 && !w.bk2) { w.bk2 = 1; sound.play('dog_bark', .22); } if (e > 27 && CR.here > 1100 && !now && !Q.length || e > 44) close(); } }
+      if (CR.on) { if (st === 'free') CR.follow(p, dt); CR.step(dt, t, p, H.p); if (st === 'come') { if (e > 2.4 && !w.bk) { w.bk = 1; sound.play('dogs_barking', .16, { low: 1500, fade: 3, len: 13 }); } if (e > 15 && !w.bk2) { w.bk2 = 1; sound.play('dog_bark', .22); } if (CR.here > 420 || e > 19) count(); if (e > 27 && w.c3 && CR.here > 1100 && !now && !Q.length || e > 50) close(); } }
       if (st === 'two') { if (w.sat2 && t - w.sat2 > 2.2 && !w.qt) { w.qt = 1; say('“It could help other dogs, including my younger dogs someday.” Deb Hanna, whose whippet Boo was first.', 2.2); } if (w.qt && !now && !Q.length && !end) { end = t; at('free'); w.win(1.5); H.pose = Y.pose = ''; } }
     },
     camera(dt, c) {
@@ -199,11 +198,11 @@ export default (w, a) => {
       if (st === 'give' || st === 'take') { const n = smooth(0, 8, t); a_ = .40 - n * .05; b_ = -.25; f_ = 34; hi = 1.02; if (st === 'take') k = 1.8; }
       else if (st === 'stick') { a_ = .02; b_ = -.24; k = 1.4; }
       else if (st === 'throw' || st === 'fetch') { q0.copy(st === 'throw' ? stick.position : H.p); if (e < .6 && st === 'throw') q0.copy(F); a_ = -Math.atan2(q0.x - p.x, p.z - q0.z) * .8; a_ = clamp(a_, -.6, .6); b_ = st === 'throw' && S.at === 'air' ? -.08 : -.17; k = 2.2; }
-      else if (st === 'walk' && back === 2) { const d = max(.5, H.p.z - p.z); a_ = PI - Math.atan2(p.x - H.p.x, d) * .75 - .10; b_ = -.24; k = 1.7; }
-      else if (st === 'come') { const g = smooth(10, 23, e); a_ = .02; b_ = lerp(-.05, -.235, g); f_ = lerp(48, 42, g); hi = lerp(TALL, 6.6, g); ox = 1.2 * g; oz = 8.6 * g; k = 1.3; }
+      else if (st === 'walk') { const d = max(1.2, p.z - H.p.z), off = -Math.atan2(H.p.x - p.x, d); a_ = lerp(a_, off, .35); }
+      else if (st === 'come') { const g = smooth(5, 17, e); a_ = .02; b_ = lerp(-.05, -.235, g); f_ = lerp(48, 42, g); hi = lerp(TALL, 6.6, g); ox = 1.2 * g; oz = 8.6 * g; k = 1.3; }
       else if (st === 'two') { const g = smooth(0, 4.2, e); a_ = .03; b_ = lerp(-.235, -.13, g); f_ = lerp(42, 38, g); hi = lerp(6.6, 1.12, g); ox = 1.2 * (1 - g); oz = lerp(8.6, .45, g); }
       else if (st === 'free') { a_ = .05; b_ = -.13; f_ = 48; k = .9; }
-      if (nar) { if (st === 'walk' && back !== 2) a_ *= .55; f_ = min(64, f_ * 1.28); if (st === 'two') oz += 1.0; }
+      if (nar) { if (st === 'walk') a_ *= .7; f_ = min(64, f_ * 1.28); if (st === 'two') oz += 1.0; }
       if (t < .06) { look.a = a_; look.b = b_; look.f = f_; w.eh = hi; } const s = damp(k, dt), cr = st === 'come' || st === 'two';
       look.a = lerp(look.a, a_, s); look.b = lerp(look.b, b_, s); look.f = lerp(look.f, f_, s); w.eh = cr ? lerp(w.eh, hi, damp(4, dt)) : lerp(w.eh, hi, damp(1.4, dt)); w.ox = lerp(w.ox || 0, ox, damp(cr ? 4 : 1.2, dt)); w.oz = lerp(w.oz || 0, oz, damp(cr ? 4 : 1.2, dt));
       // each step carries your head a little

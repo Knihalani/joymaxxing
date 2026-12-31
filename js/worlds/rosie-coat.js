@@ -31,7 +31,7 @@ export function coat(q, U, { n = 14000, dye, unit, len = .0092, blades = 7, seed
     flow(bn, f); f.x += (r() - .5) * .35; f.y += (r() - .5) * .3; f.addScaledVector(nn, -f.dot(nn)).normalize(); const l = /head/.test(bn) ? .5 : /ear/.test(bn) ? .55 : /forearm|hand|foot/.test(bn) ? .6 : /shin/.test(bn) ? .75 : /neck|chest/.test(bn) ? 1.15 : 1; iP.set([m.x, m.y, m.z], i * 3); iN.set([nn.x, nn.y, nn.z], i * 3); iF.set([f.x, f.y, f.z], i * 3); iR.set([l * len / unit * (.8 + r() * .4), r(), r(), r()], i * 4); const w = o > e && o > h ? x : e > h ? y : z; si.set([J.getX(w), J.getY(w), J.getZ(w), J.getW(w)], i * 4); sw.set([W.getX(w), W.getY(w), W.getZ(w), W.getW(w)], i * 4); }
   G.instanceCount = n;
   const M = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U, vertexShader: `${LUMP}
-    attribute vec3 k,iP,iN,iF;attribute vec4 iR;uniform float T,Br,Ms,Wv;uniform vec3 me,K;varying float vK,vC,vR,vD;varying vec3 vT,vN,vW;
+    attribute vec3 k,iP,iN,iF;attribute vec4 iR;uniform float T,Br,Ms,Wv;uniform vec4 tp;uniform vec3 me,K;varying float vK,vC,vR,vD;varying vec3 vT,vN,vW;
     #include <skinning_pars_vertex>
     void main(){float g=lump(iP),on=smoothstep(.10,.45,g)*step(.02,La);float kind=floor(iR.w*3.),hit=kind<1.?K.x:kind<2.?K.y:K.z;float c=on*step(.35,iR.y)*hit;
       vec3 X=normalize(cross(iN,iF));float L=iR.x*mix(1.,.8+.5*iR.y,on);float up=mix(0.,.06+.26*iR.z,on);up=mix(up,.85,c);
@@ -45,7 +45,7 @@ export function coat(q, U, { n = 14000, dye, unit, len = .0092, blades = 7, seed
       mat4 sm=bindMatrixInverse*(boneMatX*skinWeight.x+boneMatY*skinWeight.y+boneMatZ*skinWeight.z+boneMatW*skinWeight.w)*bindMatrix;
       vec4 w=modelMatrix*(bindMatrixInverse*sk),wr=modelMatrix*(bindMatrixInverse*rk);float cl=mix(1.,smoothstep(.35,1.5,distance(wr.xyz,cameraPosition)),step(1.,Wv));w.xyz=mix(wr.xyz,w.xyz,cl);w.y+=Br*exp(-dot(wr.xz,wr.xz)*Ms);
       vN=normalize(mat3(modelMatrix)*mat3(sm)*lumpN(iP,iN));vT=normalize(mat3(modelMatrix)*mat3(sm)*tn);
-      vec3 d=wr.xyz-me;float ps=exp(-dot(d,d)*4.)*k.y;w.xz+=normalize(d.xz+1e-4)*ps*.22*step(1.,Wv);w.y-=ps*.20*step(1.,Wv);
+      vec3 d=wr.xyz-me;float ps=exp(-dot(d,d)*4.)*k.y;w.xz+=normalize(d.xz+1e-4)*ps*.22*step(1.,Wv);w.y-=ps*.20*step(1.,Wv);if(tp.w<2.5){vec3 e=wr.xyz-tp.xyz;float l=length(e),g=l-tp.w*3.4,q=exp(-g*g*7.)*exp(-tp.w*1.9)*smoothstep(4.2,.2,l)*k.y;w.xyz+=vN*q*.34;w.xz+=normalize(e.xz+1e-4)*q*.24;vT=normalize(mix(vT,vN+normalize(e+1e-4)*.6,min(.8,q*1.6)));}
       vK=k.y;vC=c;vR=iR.y;vD=distance(iP,Lc);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
     fragmentShader: `${SHINE}varying float vK,vC,vR,vD;varying vec3 vT,vN,vW;${U.air}
     void main(){vec3 T=normalize(vT),Vv=normalize(cameraPosition-vW),N=normalize(vN);vec3 c=shine(T,N,Vv,mix(vec3(.013,.0115,.0112),vec3(.20,.055,.022),vC),mix(vec3(1.,.90,.78),vec3(1.,.56,.34),vC),vK,.55+.9*vR)*mix(.22,1.,vK)*(.7+.6*vR);

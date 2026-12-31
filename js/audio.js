@@ -19,6 +19,8 @@ class Sound {
   note(n, vol = .10, delay = 0) { if (this.on) this.mallet(hz(n), this.c.currentTime + delay, vol); }
   chord(ns, vol = .10, gap = .07) { ns.forEach((n, i) => this.note(n, vol, i * gap)); }
   boing(k = 1) { if (!this.on) return; const t = this.c.currentTime, o = this.v(210 * k, t, .26, .12, 'triangle'); o.frequency.exponentialRampToValueAtTime(520 * k, t + .16); }
+  // stones shifting against each other and settling back
+  stones(v = 1) { if (!this.on) return; for (let i = 0; i < 9; i++) this.mallet(118 + (i * 53) % 90, this.c.currentTime + .02 + i * .045, .035 * v * (1 - i * .07)); }
   pop(k = 1) { if (!this.on) return; const t = this.c.currentTime, o = this.v(420 * k, t, .07, .10); o.frequency.exponentialRampToValueAtTime(900 * k, t + .05); }
   step() { if (this.on) this.hiss(this.c.currentTime, .05, .018, 900 + Math.random() * 500); }
   whoosh(f = 800, d = .4, vol = .09) { if (this.on) this.hiss(this.c.currentTime, d, vol, f); }

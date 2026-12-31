@@ -138,7 +138,7 @@ export default (w, assets) => {
   const stepCalls = (dt, t) => { const on = st === 'back' || st === 'pick' || st === 'put' && age() < .6; for (const k of K) { const c = call[k], [x, yy] = OFF[k]; c.l.put(WS[k], x * (1 + c.on * .06), yy + c.h * .02 * sin(t * 40), on, dt); (c.at ||= V()).copy(WS[k]).add(A3.set(x + (x > 0 ? .1 : -.1), yy, 0)); } };
   // ---------- the camera
   w.camera = (dt, cam) => { asp = cam.aspect; const a = age(), t = w.t, p = A1, l = A2, wide = asp > 1.05, s = st; let k = 3;
-    if (s === 'open') { const e = calm ? 1 : smooth(.3, 5.2, a); l.copy(WS.heart).lerp(A3.set(wide ? -.12 : .06, wide ? 1.08 : .98, 0), e); const d = lerp(.42, fit(wide ? 1.4 : .80, wide ? 1.06 : 1.5), e * e * (3 - 2 * e)), an = lerp(1.0, .06, e); p.set(l.x + sin(an) * d, l.y + lerp(-.10, .10, e), l.z + cos(an) * d); k = 60; }
+    if (s === 'open') { const e = calm ? 1 : smooth(.3, 5.2, a); l.copy(WS.heart).lerp(A3.set(wide ? -.12 : .06, wide ? 1.14 : .98, 0), e); const d = lerp(.42, fit(wide ? 1.4 : .80, wide ? 1.20 : 1.5), e * e * (3 - 2 * e)), an = lerp(1.0, .06, e); p.set(l.x + sin(an) * d, l.y + lerp(-.10, .10, e), l.z + cos(an) * d); k = 60; }
     else if (s === 'arm' || s === 'draw') { l.set(ELB.x + .04, ELB.y + .04, ELB.z); p.set(l.x + .16, l.y + .16, l.z + fit(wide ? .60 : .42, .56)); k = 1.7; }
     else if (s === 'dive') { l.set(0, .14, 0).applyQuaternion(tb.quaternion).multiplyScalar(.86).add(tb.position); p.set(l.x, l.y, l.z + lerp(.6, .02, smooth(0, 1.1, a))); k = 9; }
     else if (s === 'blood' || s === 'find') { p.copy(O.b).add(A3.set(sin(t * .2) * .3, .2, 9.5 - 2.5 * exp(-a * 1.4) * (s === 'blood' ? 1 : 0))); l.copy(O.b); }

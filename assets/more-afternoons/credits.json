@@ -1,0 +1,13 @@
+[
+ { "file": "gold.webp", "title": "Umhlanga Sunrise (cropped to the sun, re-graded, one side mirrored)", "author": "Greg Zaal, Poly Haven", "source_url": "https://polyhaven.com/a/umhlanga_sunrise", "licence": "CC0 1.0" },
+ { "file": "next.webp", "title": "Qwantani Sunset (Pure Sky) (cropped, re-graded)", "author": "Greg Zaal, Jarod Guest, Poly Haven", "source_url": "https://polyhaven.com/a/qwantani_sunset_puresky", "licence": "CC0 1.0" },
+ { "file": "storm.webp", "title": "Overcast Soil (Pure Sky) (cropped, re-graded)", "author": "Sergej Majboroda, Jarod Guest, Poly Haven", "source_url": "https://polyhaven.com/a/overcast_soil_puresky", "licence": "CC0 1.0" },
+ { "file": "pink.webp", "title": "The Sky Is On Fire (cropped, re-graded, one side mirrored)", "author": "Greg Zaal, Rico Cilliers, Poly Haven", "source_url": "https://polyhaven.com/a/the_sky_is_on_fire", "licence": "CC0 1.0" },
+ { "file": "frost.webp", "title": "Qwantani Sunrise (Pure Sky) (cropped, re-graded)", "author": "Greg Zaal, Jarod Guest, Poly Haven", "source_url": "https://polyhaven.com/a/qwantani_sunrise_puresky", "licence": "CC0 1.0" },
+ { "file": "stars.webp", "title": "Syferfontein 0d Clear (Pure Sky) (cropped, re-graded)", "author": "Greg Zaal, Jarod Guest, Poly Haven", "source_url": "https://polyhaven.com/a/syferfontein_0d_clear_puresky", "licence": "CC0 1.0" },
+ { "file": "ripples.webp", "title": "Aerial Beach 01 (height map)", "author": "Rob Tuytel, Poly Haven", "source_url": "https://polyhaven.com/a/aerial_beach_01", "licence": "CC0 1.0" },
+ { "file": "sand.webp", "title": "Damp Beach Sand 02 (colour map)", "author": "Dimitrios Savva, Poly Haven", "source_url": "https://polyhaven.com/a/damp_beach_sand_02", "licence": "CC0 1.0" },
+ { "file": "hand.bin", "title": "generic-hand, right (posed and smoothed), from @webxr-input-profiles/assets 1.0.20", "author": "Immersive Web Community Group, Amazon", "source_url": "https://github.com/immersive-web/webxr-input-profiles", "licence": "MIT License, Copyright (c) 2019 Amazon" },
+ { "file": "palm.webp", "title": "Palm creases", "author": "drawn for this site", "source_url": "", "licence": "own work" },
+ { "file": "dog_low.bin", "title": "Lighter versions of assets/creatures/dog.glb (triangle lists only); see assets/creatures/credits.json", "author": "LastDies", "source_url": "", "licence": "CC BY 4.0" }
+]

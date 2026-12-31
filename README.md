@@ -22,6 +22,8 @@ Then open http://localhost:8000. Any static host will do.
 | `index.html` | The list of all fifteen: stories, links, dates, credits. The game reads names and teasers from here, and it's what people get without WebGL or JavaScript |
 | `js/main.js` | Loop, going in and out, the menu, saving |
 | `js/hub.js` | The planet, the rabbit, the arches, day and night |
+| `js/rabbit.js` | How the rabbit hops, runs, jumps and turns |
+| `js/lib.js` | Fetches files ahead of time and unpacks them off the main thread. `height.bin` files are squeezed ground heights |
 | `js/flora.js`, `js/sky.js` | The planet's plants and its sky |
 | `js/world.js` | What every place starts from: camera, sun, captions, the arch home, clearing up afterwards |
 | `js/worlds/<id>.js` | One file per place, loaded when you go in |

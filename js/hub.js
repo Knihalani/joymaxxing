@@ -31,7 +31,7 @@ function rabbit(glb, W, coarse, ground) {
 
 export class Hub {
   constructor(game, stories, A) {
-    this.game = game; this.A = A; const sc = this.scene = new THREE.Scene(), co = game.coarse; sc.environment = game.env; this.t = 0; this.party = new Party(sc); this.look = { bloom: .16, th: 1.3, vig: .30, ex: .92, sat: 1.06, con: 1.06, grain: .010, ao: co ? 0 : .5, aoR: .6 };
+    this.game = game; this.A = A; const sc = this.scene = new THREE.Scene(), co = game.coarse; sc.environment = game.env; this.t = 0; this.party = new Party(sc); this.look = { bloom: .16, th: 1.3, vig: .30, ex: .92, sat: 1.06, con: 1.06, ao: co ? 0 : .5, aoR: .6 };
     const n = stories.length + 1, dirs = this.dirs = layout(n), home = dirs[0], next = dirs[1]; // sunrise is a little ahead of where you start
     const f0 = next.clone().addScaledVector(home, -next.dot(home)).normalize(), side = V().crossVectors(home, f0); const sunV = f0.clone().applyAxisAngle(home, .42).multiplyScalar(cos(.33)).addScaledVector(home, sin(.33)).normalize();
     const W = this.W = { T: { value: 0 }, foot: { value: V(0, 99, 0) }, far: { value: 0 }, eye: { value: V(0, 99, 0) }, sunV: { value: sunV }, sunC: { value: new THREE.Color(1, 1, 1) }, moonV: sunV.clone().negate().applyAxisAngle(side, .75).normalize() };

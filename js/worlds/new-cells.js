@@ -56,8 +56,8 @@ export default (w, A) => {
 
   // ---- what they can become
   const BE = V(1200, 0, 0), PA = parts(w, A); PA.G.position.copy(BE); PA.G.visible = false; S.add(PA.G); let on = -1, pt = 0, lb = 0; const seen = new Set(), LINES = [
-    ['Heart muscle. It starts beating by itself around day nine.', 'After a heart attack, muscle doesn\'t grow back. Surgeons in Japan now lay sheets of this on top.'],
-    ['The floor at the back of your eye. It feeds the cells that catch light.', 'When it dies, sight goes with it. Cellino works on this one with the US National Eye Institute.'],
+    ['Heart muscle. It starts beating by itself after a week or so.', 'After a heart attack, muscle doesn\'t grow back. Surgeons in Japan now lay sheets of this on top.'],
+    ['The floor at the back of your eye. It feeds the cells that catch light.', 'When it dies, sight goes with it.'],
     ['Nerve cells, finding each other. This kind makes dopamine.', 'Parkinson\'s kills them. Japan has given an early approval to putting new ones in.'],
     ['Cartilage. The cells live in pockets and make everything around them.', 'A knee can hardly mend its own. This one\'s still being worked out.']];
   const lastly = () => { where('end'); if (!end.box.children.length) { NE.cas.position.set(0, 0, 0); NE.cas.rotation.set(0, 0, 0); end.box.add(NE.cas); } };
@@ -85,7 +85,7 @@ export default (w, A) => {
         if (st === 'loose') { if (at > .4) say(6, 'Shinya Yamanaka\'s lab in Kyoto found the four in 2006.'); if (at > 8.6) { go('grow'); where('lab'); tags.forEach((t) => t.visible = false); snap = true; divide(); } } }
       if (st === 'grow' || st === 'spot' || st === 'zap') { let R = 0; for (const c of CO.C) R = max(R, abs(c.x) * .62, abs(c.z)); R0 = lerp(R0, R, damp(1.5, dt)); const asp = w.game.cam.aspect, d = CS * (R0 * lerp(4.2, 3.1, smooth(2, 9, R0)) + 8.6) * (asp < 1 ? 1.75 : asp < 1.45 ? 1.2 : 1); { const e = lerp(.70, .90, smooth(3, 8, R0)); cam(CW.x + d * .06, CW.y + d * e, CW.z + d * sqrt(1 - e * e), CW.x, CW.y - d * .055, CW.z + d * .055); } growT += dt;
         if (st === 'grow') { if ((act && growT > .35 || growT > 2.1) && CO.due === 0) divide(); if (at > .6) say(7, 'It\'s a stem cell now. It can become almost any part of the body.'); if (CO.C.length > 165 && at > 9) { go('spot'); choose(); } }
-        if (st === 'spot') { if (at > .8) say(8, 'Some go wrong. Cellino\'s machine finds them and marks them green.'); if (at > 2.2) go('zap'); }
+        if (st === 'spot') { if (at > .8) say(8, 'Some go wrong. Cellino\'s machine finds them. We\'ve marked them green.'); if (at > 2.2) go('zap'); }
         if (st === 'zap') { if (act && bad.length) { let b = bad[0], bd = 9e9; if (i.tap) for (const c of bad) { t0.set(c.x, .6, c.z); CO.I.localToWorld(t0).project(w.game.cam); const e = hypot((t0.x - i.tap.x) * asp, t0.y - i.tap.y); if (e < bd) { bd = e; b = c; } } zap(b); if (!once.l) { once.l = 1; w.later(.8, () => say(9, 'A laser makes a bubble under that cell. Its neighbours are fine.')); } } if (!bad.length && zapT < 0) { if (!healed) healed = at; if (at - healed > 1.4) say(10, 'People still do this by hand, with a pipette, for months.'); if (at - healed > 7.5) go('machine'); } }
         marks.forEach((m, j) => { const c = bad[j]; m.material.opacity = lerp(m.material.opacity, c && (st === 'zap' || at > .9) ? .95 : 0, damp(6, dt)); if (c) { m.position.x = c.x; m.position.z = c.z; } }); }
       if (NE.G.visible && st !== 'machine') CO.step(min(dt, .04));

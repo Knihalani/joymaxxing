@@ -399,8 +399,8 @@ export default (w, a) => {
   let st = 'blood', t0 = 0, edX = -17, done = 0, touched = 0, lastTick = 0, washV = 0;
   const say = (s) => w.say(s);
   w.later(2.4, () => say('KJ was born with a wrong letter in each copy of one gene. Ammonia filled his blood.'));
-  w.later(11, () => say('The drip brings fat bubbles, seventy nanometres across, holding his drug.'));
-  w.later(20, () => say('Only liver vessels have windows like these. A bubble goes through.'));
+  w.later(11, () => say('The drip brings tiny bubbles of fat, with his drug inside.'));
+  w.later(20, () => say('Vessels in the liver have open windows. A bubble goes through.'));
   w.later(36.5, () => say('Inside the cell the editor is built, and carried into the nucleus.'));
 
   const toEdit = () => {
@@ -411,7 +411,7 @@ export default (w, a) => {
     if (done) return; done = 1; st = 'done'; t0 = w.t; sound.pop(1.4);
     openK.flip = 1; w.tween(2.2, (p) => { chem.v = p; });
     w.later(.5, () => sound.note(7, .1)); w.later(1.6, () => sound.note(9, .12));
-    w.later(2.2, () => { sound.note(12, .12); say('The A becomes a G. Nothing is cut, and the cell reads the gene right.'); });
+    w.later(2.2, () => { sound.note(12, .12); say('The A becomes a G. The DNA isn’t cut in two, and the gene reads right.'); });
     w.later(9.6, () => w.tween(1.6, (p) => { openK.flip = 1 - p * p * (3 - 2 * p); }));
     w.later(12.5, () => { st = 'protein'; t0 = w.t; mito.visible = true;
       say('His copy stopped at 334 of 1,500. The whole enzyme clears the ammonia.'); });

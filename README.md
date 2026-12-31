@@ -45,6 +45,8 @@ Then open http://localhost:8000. Any static host will do.
 
 The planet is about 3.5 MB and a place adds up to 18 MB, fetched on the way in. Resolution drops by itself on slower
 machines. Phones get lighter models and fewer plants. Leaving a place gives its memory back.
+The controls are the same everywhere: drag to look around, scroll or pinch to go closer or further, click to go somewhere or use what you're holding, arrow keys to move. On a phone, the left thumb moves and the right thumb looks. The view never turns unless you turn it, except on a long run to an arch you clicked.
+
 People who ask for less motion get no flying camera on the way in or home.
 
 Progress is kept in the visitor's own browser. Nothing is sent anywhere.

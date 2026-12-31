@@ -1,5 +1,5 @@
 [
 {"file":"buildings.bin","title":"Building Footprints (2010 LiDAR heights)","author":"City and County of San Francisco / Pictometry","source_url":"https://data.sfgov.org/d/ynuv-fyni","licence":"ODC PDDL 1.0 (public domain)"},
 {"file":"streets.json","title":"Streets - Active and Retired","author":"City and County of San Francisco","source_url":"https://data.sfgov.org/d/3psu-pn9h","licence":"ODC PDDL 1.0 (public domain)"},
-{"file":"height.png","title":"AWS Terrain Tiles (Terrarium), zoom 15; USGS 3DEP and NOAA elevation","author":"Mapzen / Tilezen, from USGS and NOAA data","source_url":"https://registry.opendata.aws/terrain-tiles/","licence":"US government public domain sources; attribution: 3DEP courtesy of the U.S. Geological Survey, NOAA"}
+{"file":"height.bin","title":"AWS Terrain Tiles (Terrarium), zoom 15; USGS 3DEP and NOAA elevation","author":"Mapzen / Tilezen, from USGS and NOAA data","source_url":"https://registry.opendata.aws/terrain-tiles/","licence":"US government public domain sources; attribution: 3DEP courtesy of the U.S. Geological Survey, NOAA"}
 ]

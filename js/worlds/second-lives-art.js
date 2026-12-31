@@ -15,12 +15,12 @@ const inside = (g, p, f) => { g.save(); path(g, p, true); g.clip(); f(); g.resto
 
 // ---- the medicines: what it's filed under, its name, where it acts, what the pill looks like
 export const DRUGS = [
-  { l: ['INFECTIONS'], n: 'Amoxicillin', at: [], pill: 'capsule', c: ['#c23c26', '#e9b04f'], s: 'Amoxicillin kills bacteria, and there aren’t any here.' },
-  { l: ['HIGH BLOOD', 'PRESSURE'], n: 'Propranolol', at: ['heart'], pill: 'round', c: ['#e08e7c'], s: 'Propranolol blocks adrenaline. It slows the heart and narrows blood vessels.' },
+  { l: ['INFECTIONS'], n: 'Amoxicillin', at: [], pill: 'capsule', c: ['#c23c26', '#e9b04f'], s: 'Amoxicillin stops bacteria, and there aren’t any here.' },
+  { l: ['HIGH BLOOD', 'PRESSURE'], n: 'Propranolol', at: ['heart'], pill: 'round', c: ['#e08e7c'], s: 'Propranolol blocks adrenaline. It slows the heart and brings blood pressure down.' },
   { l: ['PARKINSON’S'], n: 'Levodopa', at: ['brain'], pill: 'oval', c: ['#8fb0c4'], s: 'Levodopa gets into the brain and turns into dopamine.' },
   { l: ['ASTHMA'], n: 'Salbutamol', at: ['lungL', 'lungR'], pill: 'puffer', c: ['#3f78a8'], s: 'Salbutamol loosens the muscle round the airways.' },
   { l: ['DIABETES'], n: 'Metformin', at: ['liver'], pill: 'oval', c: ['#f4efe4'], s: 'Metformin makes the liver let out less sugar.' },
-  { l: ['STOMACH', 'ULCERS'], n: 'Omeprazole', at: ['stomach'], pill: 'capsule', c: ['#8a5a86', '#e6c9d8'], s: 'Omeprazole shuts off the pumps that make stomach acid.' },
+  { l: ['STOMACH', 'ULCERS'], n: 'Omeprazole', at: ['stomach'], pill: 'capsule', c: ['#8a5a86', '#e6c9d8'], s: 'Omeprazole turns down the pumps that make stomach acid.' },
   { l: ['UNDERACTIVE', 'THYROID'], n: 'Levothyroxine', at: ['thyroid'], pill: 'round', c: ['#f4efe4'], s: 'Levothyroxine stands in for the hormone the thyroid makes.' },
   { l: ['KIDNEY', 'TRANSPLANTS'], n: 'Sirolimus', at: ['nodes'], pill: 'tri', c: ['#f4efe4'], s: 'Sirolimus holds back mTOR, the signal that tells immune cells to multiply.' },
   { l: ['SWOLLEN', 'ANKLES'], n: 'Furosemide', at: ['kidneyL', 'kidneyR'], pill: 'round', c: ['#f4efe4'], s: 'Furosemide makes the kidneys pass more salt and water.' },

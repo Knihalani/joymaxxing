@@ -1,0 +1,8 @@
+{
+ "dna.bin": {
+  "what": "1,048,576 letters of dog DNA: chromosome 13, 47,700,000 to 48,748,575, two bits a letter. It holds the KIT gene",
+  "from": "Ensembl, ROS_Cfam_1.0 (GCA_014441545.1), a Labrador",
+  "url": "https://www.ensembl.org/Canis_lupus_familiaris",
+  "licence": "No restrictions on use"
+ }
+}

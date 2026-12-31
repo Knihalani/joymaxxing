@@ -48,7 +48,7 @@ the nearest gate you haven't been through. After the last one the whole planet f
 ## The worlds
 | | Made of | You | Verb | The turn | Register |
 |---|---|---|---|---|---|
-| **Coral Vita** | Museum scans of real coral, HDR sky through moving water. Hyper-real | a diver, first person | break a coral, set the pieces | the pieces close up and fuse, and years pass in a minute: a whole reef, fish and all | hush, then abundance |
+| **Coral Vita** | A blue farm tank in Bahamian sun, then a real Caribbean reef. Hyper-real | your own hands, dry then underwater | saw a coral into squares, watch them fuse, plant them | ten years pass over your head; then one night the whole reef spawns | hush, then abundance |
 | **Gamgee** | A painting: dusk park, a wall of tumour cells, then a flight between two copies of her DNA that meet at the horizon | a thrown ball, then a pointer that takes mistakes | throw, watch, fly, take seven, throw again | she clears the fence after the rabbit | joy, then honesty |
 | **Cellino** | An anatomy book: ink outlines and hand-tinted colour, on black inside the body, then on paper in daylight | the person holding the needle, the genes and the laser | take blood, pick a cell, add genes, clear the bad ones, choose what they become | the hall fills with daylight, people walk in and each is matched to their own box | that could be me |
 | **Vesuvius** | A charred lump on slate beside a steel ruler, then a black-and-white X-ray, then inside the real scan: a canyon of charcoal papyrus that turns gold and flattens out | a beam, then a pointer that finds ink | lower the beam, watch the sheet traced, travel between its layers, find the Greek | the whole strip lying in front of the 659 that are still shut | goosebumps |

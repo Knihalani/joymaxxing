@@ -56,7 +56,7 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 [data-w=big-coral]{--f:Patrick,sans-serif}
 [data-w=big-coral] #hud :is(.say,#do){left:auto;right:var(--x);text-shadow:none;color:#33383b}
 [data-w=big-coral] #hud .say{font-size:clamp(21px,1.75vw,28px);line-height:1.18;max-width:min(15em,calc(100vw - 2*var(--x)));padding:18px 24px 20px;background:#eef0ea;border-radius:14px;rotate:-1.4deg;box-shadow:0 2px 0 #b9beb6,0 14px 34px #001a2a66}
-[data-w=big-coral] #hud #do{font-size:clamp(19px,1.4vw,23px);color:#fff;text-shadow:0 1px 3px #012a}
+[data-w=big-coral] #hud #do{font-size:clamp(18px,1.3vw,22px);padding:.42em .9em .46em;background:#eef0ea;border-radius:10px;box-shadow:0 2px 0 #b9beb6,0 8px 20px #001a2a55}
 
 /* the scrolls: one narrow column, as the scribes wrote it */
 [data-w=burnt-library]{--f:Cardo,serif}
@@ -71,8 +71,8 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 
 /* Baby KJ: the painter's own hand, written on the plate beside the picture */
 [data-w=one-letter]{--f:Cardo,Garamond,serif}
-[data-w=one-letter] #hud .say{font-size:clamp(16px,1.3vw,21px);line-height:1.42;font-style:italic;color:#241e19;text-shadow:none;background:#efe6d2d9;padding:13px 20px 12px;border-left:2px solid #241e19;max-width:min(30em,calc(100vw - 2*var(--x)))}
-[data-w=one-letter] #hud #do{font:italic clamp(14px,1.1vw,17px)/1.3 Cardo,Garamond,serif;color:#241e19;text-shadow:none;background:#efe6d2d9;padding:7px 14px;border-left:2px solid #241e19}
+[data-w=one-letter] #hud .say{font-size:clamp(16px,1.3vw,21px);line-height:1.42;font-style:italic;color:#241e19;text-shadow:none;background:#f7f1e0f2;padding:13px 20px 12px;border-left:2px solid #241e19;max-width:min(30em,calc(100vw - 2*var(--x)))}
+[data-w=one-letter] #hud #do{font:italic clamp(14px,1.1vw,17px)/1.3 Cardo,Garamond,serif;color:#241e19;text-shadow:none;background:#f7f1e0f2;padding:7px 14px;border-left:2px solid #241e19}
 [data-w=one-letter] #hud .say .row{white-space:normal}
 
 /* Zipline: the numbers on a flight display */

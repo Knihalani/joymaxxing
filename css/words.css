@@ -98,5 +98,5 @@ body:is([data-w=changing-stars],[data-w=first-light],[data-w=stone-flowers],[dat
 [data-w=glowing-petunia]{--f:Garamond,serif}
 [data-w=glowing-petunia] #hud .say{font-size:clamp(21px,1.9vw,30px);line-height:1.25;letter-spacing:.01em}[data-w=glowing-petunia] #hud #do{font-size:clamp(17px,1.3vw,20px)}
 [data-w=burnt-library].dark #hud{color:#1a0d04;text-shadow:0 0 5px #e9c988,0 0 12px #e9c988}
-[data-w=rosie] #hud .say{font-weight:800;font-size:clamp(23px,2.15vw,36px);line-height:1.12;max-width:min(21em,calc(100vw - 2*var(--x)));color:#fff3dc;text-shadow:none;-webkit-text-stroke:.5em #1b0c18;paint-order:stroke fill;text-wrap:balance}
-[data-w=rosie] #hud #do{font-weight:700;color:#ffc76a;text-shadow:none;-webkit-text-stroke:.5em #1b0c18;paint-order:stroke fill}
+[data-w=rosie] #hud .say{font-weight:800;font-size:clamp(23px,2.15vw,36px);line-height:1.12;max-width:min(21em,calc(100vw - 2*var(--x)));color:#fff3dc;text-shadow:none;-webkit-text-stroke:.36em #1b0c18;paint-order:stroke fill;text-wrap:balance}
+[data-w=rosie] #hud #do{font-weight:700;color:#ffc76a;text-shadow:none;-webkit-text-stroke:.36em #1b0c18;paint-order:stroke fill}

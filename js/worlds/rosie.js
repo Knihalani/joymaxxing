@@ -91,7 +91,7 @@ export default (w, a) => {
       if (st === 'see' && e > 1.1) { set('chase'); sound.bark(); w.later(.9, () => sound.bark()); w.later(1.9, () => w.say(null)); }
       if (st === 'wide' && e > 6.0) { set('call'); w.say(null); }
       if (st === 'call' && click) { whistle = w.t; sound.note?.(12, .10); w.later(.16, () => sound.note?.(16, .12)); w.later(.42, () => sound.note?.(14, .10)); w.say(null); set('back'); }
-      if (st === 'free' && click && w.t - (w.lt0 || -9) > 1.2) { w.lt0 = w.t; const p = spot(i); if (hypot(p.x - you.x, p.z - you.z) > 26) p.sub(you).setY(0).setLength(26).add(you); p.z = min(p.z, you.z - 1.4); throwTo(p); goal = { p: V(p.x, 0, p.z), k: 'fetch', t: w.t }; }
+      if (st === 'free' && click && (!goal ? w.t - (w.lt0 || -9) > 1.2 : w.t - goal.t > 9)) { w.lt0 = w.t; const p = spot(i); if (hypot(p.x - you.x, p.z - you.z) > 26) p.sub(you).setY(0).setLength(26).add(you); p.z = min(p.z, you.z - 2.2); { const m = 1.5 + (you.z - p.z) * .55; p.x = clamp(p.x, you.x - m, you.x + m); } throwTo(p); goal = { p: V(p.x, 0, p.z), k: 'fetch', t: w.t }; }
     },
     step(dt, t) {
       e = w.t - t0; for (const m of words) m.go(dt); frK = lerp(frK, burst ? 0 : 1, damp(burst ? 3.2 : 2, dt)); act = t;
@@ -100,7 +100,7 @@ export default (w, a) => {
       if (bs === 'fly') { bv.y -= 9 * dt; ball.position.addScaledVector(bv, dt); ball.rotation.x += dt * 9; ball.rotation.z -= dt * 6; const g = gh(ball.position.x, ball.position.z) + .042; if (ball.position.y < g) { ball.position.y = g; if (abs(bv.y) > .9) { sound.step(); bv.y = abs(bv.y) * .45; bv.x *= .55; bv.z *= .55; } else { bv.y = 0; bv.x *= 1 - damp(2.4, dt); bv.z *= 1 - damp(2.4, dt); if (hypot(bv.x, bv.z) < .05) bs = 'rest'; } } }
       // where she's going
       let want = 0, to = hd.a, turnK = 5.5; const R = RP;
-      if (goal && !air) { if (goal.k === 'fetch') { const tx = ball.position.x, tz = ball.position.z, d = hypot(tx - R.x, tz - R.z); to = Math.atan2(tx - R.x, tz - R.z); want = w.t - goal.t < .28 ? 0 : clamp(d * 2.2, 1.1, 6.6); if (d < .62 && ball.position.y - gh(tx, tz) < .5) { if (!goal.dip) goal.dip = w.t; want = d > .50 ? .8 : 0; if (w.t - goal.dip > .30) { ball.scale.setScalar(1); bone.head.attach(ball); ball.position.copy(mouth); bs = 'held'; sound.pop(.5); goal = { k: 'bring', t: w.t }; } } }
+      if (goal && !air) { if (goal.k === 'fetch') { const tx = ball.position.x, tz = ball.position.z, d = hypot(tx - R.x, tz - R.z); to = Math.atan2(tx - R.x, tz - R.z); want = w.t - goal.t < .28 ? 0 : clamp(d * 2.2, 1.1, 6.6); if (d < .62 + .5 * smooth(2.5, 5, w.t - goal.t) && ball.position.y - gh(tx, tz) < .5 + .8 * smooth(4, 6, w.t - goal.t)) { if (!goal.dip) goal.dip = w.t; want = d > .50 ? .8 : 0; if (w.t - goal.dip > .30) { ball.scale.setScalar(1); bone.head.attach(ball); ball.position.copy(mouth); bs = 'held'; sound.pop(.5); goal = { k: 'bring', t: w.t }; } } }
         else if (goal.k === 'bring') { const tx = you.x - .25, tz = you.z - 1.35, d = hypot(tx - R.x, tz - R.z); to = Math.atan2(tx - R.x, tz - R.z); want = d < .15 ? 0 : clamp(d * 1.8, .9, 3.9); if (d < .4) { goal = null; out.attach(ball); ball.quaternion.identity(); bs = 'fly'; bv.set(.3, .4, .7); w.wag = w.t; sound.bark(); if (st === 'well') cap([[.2, n === 1 ? 'Again!' : null]]); w.face = w.t; } } }
       if (st === 'see') { to = Math.atan2(bp.x - R.x, bp.z - R.z); want = 0; turnK = 9; }
       if (st === 'chase' || st === 'jump') { to = Math.atan2(bp.x - R.x, bp.z - R.z); if (R.x > FX - 6) to = Math.atan2(4, -.12 - R.z); want = lerp(3, 7.4, smooth(0, .9, st === 'jump' ? 9 : e)); if (st === 'jump' && !air && w.k8) want = 7; }
@@ -140,7 +140,7 @@ export default (w, a) => {
         else if (st === 'wide') { const m = smooth(.0, 4.5, e); cp.set(lerp(RP.x + 1.0, 31, m * .70), lerp(.55, 3.0, m), lerp(4.2, 11.5, m) * f); cl.set(RP.x + 2.4 + m * 1.5, lerp(.7, 1.1, m), RP.z - m * 4); fov = tl ? 46 : 34; k = lerp(4, 2.2, m); }
         else if (st === 'call') { cp.set(38.4, 1.7, 9.6 * f); cl.set(41.4, .8, -4.0); fov = tl ? 40 : 30; k = 1.3; you.set(38.6, 0, 6.6); }
         else if (st === 'back') { cp.set(you.x, 1.0, you.z + 1.9 * f); cl.set(lerp(41, you.x, smooth(0, 2.4, e)), .55, you.z - 2.4); fov = tl ? 40 : 32; k = 2.2; }
-        else { const fr = st === 'free' && goal ? 1 : 0; cp.set(you.x + (tl ? .1 : .45), .62 + fr * .3, you.z + (1.35 + fr * 1.1) * f); cl.set(you.x + (tl ? 0 : .36) + fr * clamp(RP.x - you.x, -4, 4) * .4, .56, you.z - 1.5); fov = tl ? 38 : 30; k = 1.8; }
+        else { const fr = st === 'free' && goal ? 1 : 0; cp.set(you.x + (tl ? .1 : .45), .62 + fr * .3, you.z + (1.35 + fr * 1.1) * f); cl.set(you.x + (tl ? 0 : .36) + fr * clamp(RP.x - you.x, -8, 8) * .5, .56, you.z - 1.5); fov = tl ? 38 : 30; k = 1.8; }
         cp.y += gh(cp.x, cp.z) * (/wide|call|back|sit|free/.test(st) ? 1 : 0); if (/wide|call|back|sit|free/.test(st)) cl.y += gh(cl.x, cl.z);
         const s = !w.c0 || w.c0 !== 1 && !w.k0 ? 1 : damp(k / (w.rate < 1 ? .4 : 1), dt); w.c0 = 1; w.k0 = 1; if (w.t < .06 || inside !== w.wasIn) { camP.copy(cp); camL.copy(cl); w.fv = fov; } camP.lerp(cp, s); camL.lerp(cl, min(1, s * 1.15)); w.fv = lerp(w.fv ?? fov, fov, damp(3, dt)); c.position.copy(camP); c.fov = w.fv; c.updateProjectionMatrix(); c.lookAt(camL); B.at.value.set(camL.x, 0, camL.z - 3); }
       w.wasIn = inside;

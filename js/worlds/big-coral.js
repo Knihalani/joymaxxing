@@ -17,7 +17,7 @@ const SAY = {
   meet: 'Cut this small, coral grows much faster. Pieces of one coral join back into one.',
   reef: 'Heat, disease and storms did this.',
   small: 'The Caribbean has lost about half its living coral since 1980.',
-  spawn: 'Star corals spawn together, a few nights after August’s full moon.',
+  spawn: 'Star corals spawn together, a few nights after August’s full moon. Each pink ball is eggs and sperm.',
   mote: 'Star corals grown from cut pieces, planted in Florida in 2015, were doing this by 2020.',
 };
 const YRS = 10, NC = 2, NP = 4; // pieces to plant: cookies of star coral on the old head, then staghorn on the rock

@@ -28,7 +28,7 @@ export function skin(O, tex, kind, o = {}) {
       c*=.80+.30*n0+.14*n1;c=mix(c,c*vec3(1.12,.92,.72),(n0-.4)*.7);
       ${kind === 'stag' ? `c=mix(c,vec3(.93,.88,.72),smoothstep(.62,.02,vG)*.85);` : kind === 'elk' ? `c=mix(c,vec3(.88,.80,.58),smoothstep(.55,.0,vG)*.75);` : ''}
       if(vL<1.){vec4 nB=_N(vW.xz*.194+vW.y*.144);float al=nB.r*.6+nB.b*.4;vec3 dd=mix(vec3(.40,.36,.27),mix(vec3(.13,.110,.050),vec3(.21,.165,.085),n1),smoothstep(.24,.56,al))*(.35+.85*L);dd=mix(dd,vec3(.36,.18,.20)*(.4+.7*L),smoothstep(.62,.72,nB.g)*.7);c=mix(dd,c,vL);}
-      diffuseColor.rgb=c;}`,
+      diffuseColor.rgb=${o.sick ? 'sick(c,vW)' : 'c'};}`,
     fn: star ? `{vec3 tb=pow(abs(normalize(vON)),vec3(5.));tb/=tb.x+tb.y+tb.z;vec2 a=texture2D(pol,vO.zy*pS).rg*2.-1.,b=texture2D(pol,vO.xz*pS).rg*2.-1.,c=texture2D(pol,vO.xy*pS).rg*2.-1.;vec3 pn=vec3(0.,a.y,a.x)*tb.x+vec3(b.x,0.,b.y)*tb.y+vec3(c.x,c.y,0.)*tb.z;normal=normalize(normal+vM*pn*${(o.bump ?? .9).toFixed(2)});}`
       : `{vec2 t=texture2D(map,vMapUv).rg*2.-1.;vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 a=dFdx(vMapUv),b=dFdy(vMapUv);vec3 p0=cross(q1,normal),p1=cross(normal,q0);vec3 tt=p0*a.x+p1*b.x,bb=p0*a.y+p1*b.y;float dt=max(dot(tt,tt),dot(bb,bb)),sc=dt==0.?0.:inversesqrt(dt);normal=normalize(tt*sc*t.x*${(o.bump ?? 1).toFixed(2)}+bb*sc*t.y*-${(o.bump ?? 1).toFixed(2)}+normal*sqrt(max(1.-dot(t,t),.05)));}`,
     // light gets a little way into living skin, and thousands of tiny arms soften its edge
@@ -37,4 +37,4 @@ export function fill(m, list) { const M = new THREE.Matrix4(), q = new THREE.Qua
 // draws nothing itself: only throws a shadow, in fewer pieces than the thing it stands for
 export function shade(geo, mat, list) { const m = many(geo, new THREE.ShaderMaterial({ vertexShader: 'void main(){gl_Position=vec4(2.,2.,2.,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(0.);}', colorWrite: false, depthWrite: false }), list); m.receiveShadow = false; m.customDepthMaterial = dark(mat); return m; }
 export function many(geo, mat, list, o = {}) { const g = new THREE.BufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setIndex(geo.index); const m = new THREE.InstancedMesh(g, mat, list.length); m.frustumCulled = false; m.castShadow = o.cast ?? true; m.receiveShadow = true; if (m.castShadow && mat.userData.w?.key && /^(stag|elk)|g$/.test(mat.userData.w.key)) m.customDepthMaterial = dark(mat); return fill(m, list); }
-export const TINT = { stag: ['#c98a34', '#b97a2c', '#d09a48'], elk: ['#c08a3a', '#b07d34'], brain: ['#d99a3a', '#c7a23e', '#b5862f'], star: ['#b8753a', '#a8803a', '#9b7a45', '#c07f45'], leaf: ['#a8703a', '#b98a4a'], finger: ['#d8b64a', '#c9a94e'] };
+export const TINT = { stag: ['#d09a62', '#c08a58', '#dcb380'], elk: ['#cf9a6a', '#bf8a5e', '#c9986e'], brain: ['#e8a860', '#c8b85a', '#d98a5a'], star: ['#e07a3a', '#5fa878', '#c85a4a', '#d8954a'], leaf: ['#a8703a', '#b98a4a'], finger: ['#d8b64a', '#c9a94e'] };

@@ -15,6 +15,8 @@ const pump = () => { while (busy < 4 && queue.length) { const p = queue.shift();
 const bitmap = async (p, flip) => { const b = await file(p); return createImageBitmap(b, { imageOrientation: flip ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); };
 const one = (p, f) => { seen.add(p); return f(); };
 const dress = (t, o) => { t.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 8; if (o.one) { t.format = THREE.RedFormat; } if (o.repeat) t.repeat.set(o.repeat, o.repeat); return t; };
+const soft = (p, o) => once('soft' + p + JSON.stringify(o), async () => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.fillStyle = o.fill || (/_n\.|_nor|normal/.test(p) ? '#8080ff' : '#808080'); x.fillRect(0, 0, 4, 4); const t = dress(new THREE.Texture(c), o); t.flipY = false; t.needsUpdate = true; later.push(async () => { try { const b = await bitmap(p, o.flip !== 0); t.dispose(); t.image = b; t.needsUpdate = true; } catch {} }); setTimeout(drip, 60); return t; }), later = [];
+let dripping = 0; const drip = async () => { while (dripping < 3 && later.length) { dripping++; later.shift()().finally(() => { dripping--; drip(); }); } };
 let pm = null, un = null;
 export const lib = {
   r: null, clone: Skel.clone,
@@ -25,7 +27,8 @@ export const lib = {
   keep: null, pin() { this.keep = new Set(mem.keys()); }, forget() { if (this.keep) for (const k of [...mem.keys()]) if (!this.keep.has(k)) { mem.delete(k); seen.clear(); } },
   glb: (p) => once(p, () => one(p, async () => { await probe; const g = await gl.parseAsync(await (await file(p)).arrayBuffer(), at(p).replace(/[^/]*$/, '')); g.scene.traverse((o) => { if (o.geometry) o.geometry.keep = 1; if (o.isMesh) { o.castShadow = o.receiveShadow = true; const m = o.material; if (m.map) m.map.anisotropy = 8; } }); return g; })),
   // pictures are unpacked off the main thread, already the right way up
-  tex: (p, o = {}) => once(p + JSON.stringify(o), () => one(p, async () => { if (!o.img) try { const t = new THREE.Texture(await bitmap(p, o.flip !== 0)); t.flipY = false; t.needsUpdate = true; return dress(t, o); } catch {} const t = await tl.loadAsync(at(p)); await t.image.decode?.().catch(() => {}); if (o.flip === 0) t.flipY = false; return dress(t, o); })),
+  // `soft`: here's something plain to be going on with; the picture walks in by itself a moment later
+  tex: (p, o = {}) => o.soft ? soft(p, o) : once(p + JSON.stringify(o), () => one(p, async () => { if (!o.img) try { const t = new THREE.Texture(await bitmap(p, o.flip !== 0)); t.flipY = false; t.needsUpdate = true; return dress(t, o); } catch {} const t = await tl.loadAsync(at(p)); await t.image.decode?.().catch(() => {}); if (o.flip === 0) t.flipY = false; return dress(t, o); })),
   json: (p) => once(p, () => one(p, async () => JSON.parse(await (await file(p)).text()))),
   text: (p) => once(p, () => one(p, async () => (await file(p)).text())),
   bin: (p) => once(p, () => one(p, async () => (await file(p)).arrayBuffer())),

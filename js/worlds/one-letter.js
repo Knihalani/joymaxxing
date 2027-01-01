@@ -398,7 +398,7 @@ export default (w, a) => {
   let fogV = AIR.blood[0], n0V = AIR.blood[1], farV = AIR.blood[2];
   let st = 'blood', t0 = 0, edX = -17, done = 0, touched = 0, lastTick = 0, washV = 0;
   const say = (s) => w.say(s);
-  w.later(2.4, () => say('Baby KJ was born with a wrong letter in each copy of one gene. Ammonia filled his blood.'));
+  w.later(2.4, () => say('Baby KJ was born with a wrong letter in each copy of one gene. Ammonia built up in his blood, which can kill.'));
   w.later(11, () => say('The drip brings tiny bubbles of fat. The drug inside was made only for him.'));
   w.later(20, () => say('Vessels in the liver have open windows. A bubble goes through.'));
   w.later(36.5, () => say('Inside the cell the editor is built, and carried into the nucleus.'));
@@ -414,11 +414,11 @@ export default (w, a) => {
     w.later(2.2, () => { sound.note(12, .12); say('The A becomes a G. The DNA isn’t cut in two, and the gene reads right.'); });
     w.later(9.6, () => w.tween(1.6, (p) => { openK.flip = 1 - p * p * (3 - 2 * p); }));
     w.later(12.5, () => { st = 'protein'; t0 = w.t; mito.visible = true;
-      say('His copy stopped at 334 of 1,500. The whole enzyme clears the ammonia.'); });
+      say('His body quit building this enzyme at piece 334 of 1,500. The whole one clears the ammonia.'); });
     w.later(20.6, () => say('KJ is walking and talking now. It isn’t a cure, but he needs less medicine.'));
     w.later(27, () => { st = 'turn'; t0 = w.t; });
     w.later(28.8, () => { plate.visible = true; mito.visible = base.visible = false; dnaMesh.visible = false; letters.visible = false; editor.visible = false; st = 'more'; t0 = w.t;
-      say('The trial covers seven genes. Five more children, each with their own drug.'); });
+      say('A trial has opened for five more children. Each would get a drug made only for them.'); });
     w.later(34, () => w.win(6));
   };
 

@@ -67,9 +67,9 @@ export default (w, a) => {
     let x = p.x + .5, z = p.z - 6; if (tap) { ray.setFromCamera(nd.set(tap.x, tap.y), cam); const o = ray.ray.origin, d = ray.ray.direction, k = d.y < -.01 ? -o.y / d.y : 60; x = o.x + d.x * k; z = o.z + d.z * k; }
     const dx = x - p.x, dz = min(z - p.z, -2.2), l = hypot(dx, dz), k = clamp(l, 4.4, 7) / l; F.set(clamp(p.x + dx * k, -6, 9), 0, p.z + dz * k); at('throw'); w.hush = 1; perk = 1;
   };
-  const call = () => { at('come'); F.set(p.x, 0, p.z - 13); CR.call(F, w.t); }; const count = () => { if (w.c3) return; w.c3 = 1; say('These are the 1,317 dogs in the trial.', .8); say('Half of them get a dummy tablet, and nobody’s told which.', .6); say('Vets will follow them all for up to four years.', .8); };
+  const call = () => { at('come'); F.set(p.x, 0, p.z - 13); CR.call(F, w.t); }; const count = () => { if (w.c3) return; w.c3 = 1; say('1,317 old dogs joined the trial.', .8); say('Half of them get a dummy tablet, and nobody’s told which.', .6); say('Vets will follow them all for up to four years.', .8); };
   const close = () => { at('two'); Y.show(true); Y.p.set(p.x + 4.6, 0, p.z - 1.2); Y.yaw = -PI / 2; w.yv = 0; };
-  w.later(.9, () => { say('Loyal is testing a daily tablet that might help old dogs live longer.', .8); });
+  w.later(.9, () => { say('A company called Loyal is testing a daily tablet that might help old dogs live longer.', .8); });
 
   w.look = { bloom: .30, th: 1.05, ex: 1.0, sat: 1.05, con: 1.04, vig: .42, dof: 0, focus: 1.1, range: 1.2 };
   w.mode = () => st === 'give' || st === 'stick' ? 'go' : 'walk'; w.tool = () => p;

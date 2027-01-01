@@ -13,12 +13,12 @@ import { night } from './big-coral-night.js';
 const SCANS = { cerv1: ['', '_lo', '_xl'], cerv2: ['', '_lo', '_xl'], palmata: ['', '_lo', '_xl'], diploria: ['', '_lo', '_xl'], strigosa: ['', '_lo', '_xl'] }, D = 'coral/v2/';
 export const load = async (L) => { const J = Object.entries(SCANS).flatMap(([n, q]) => q.map((e) => [n, e])), [G, polyp, sky, gravel, sand, sandN, soft, ray, hand, turtle, ...fish] = await Promise.all([Promise.all(J.map(([n, e]) => L.glb(D + n + e + '.glb'))), L.tex(D + 'polyp.webp', { data: 1 }), L.tex(D + 'sky.webp', { data: 1 }), L.tex('coral/limestone_diff.webp'), L.tex('coral/sand_diff.webp'), L.tex('coral/sand_nor.webp', { data: 1 }), L.tex(D + 'soft.webp', { data: 1 }), L.glb(D + 'ray.glb'), L.glb(D + 'hand.glb'), L.glb(D + 'turtle.glb'), ...FISH.map((n) => L.glb(D + n + '.glb'))]); return { J, G, polyp, sky, gravel, sand, sandN, soft, ray, hand, turtle, fish }; };
 const SAY = {
-  storm: 'In 2019 a hurricane took 20 of their 30 tanks, and every coral.',
-  meet: 'They were cut from one coral, so they can join back into one.',
+  storm: 'Coral Vita’s farm in the Bahamas. In 2019 a hurricane took 20 of the 30 tanks, and every coral.',
+  meet: 'Cut this small, coral grows much faster. Pieces of one coral join back into one.',
   reef: 'Heat, disease and storms did this.',
   small: 'The Caribbean has lost about half its living coral since 1980.',
   spawn: 'Star corals spawn together, a few nights after August’s full moon.',
-  mote: 'Star corals Mote planted in Florida in 2015 were doing this by 2020.',
+  mote: 'Star corals grown from cut pieces, planted in Florida in 2015, were doing this by 2020.',
 };
 const YRS = 10, NC = 2, NP = 4; // pieces to plant: cookies of star coral on the old head, then staghorn on the rock
 export default (w, a) => {

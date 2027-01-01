@@ -27,7 +27,8 @@ export function view(porch, P) {
   void main(){vec2 d=v*vec2(asp,1.)*tf*57.29-vec2(0.,up);vec2 r=d-g;float e=length(r);
     // sight round a dead patch is weak and bends a little
     float edge=8.6+1.1*(n1(r/max(e,.01)*1.7+9.)-.5)+.5*(n1(r*.55+4.)-.5);vec2 w=sc*1.1*exp(-pow((e-edge-1.5)/2.6,2.))*(vec2(n1(d*.35+T*.05),n1(d*.35+31.-T*.05))-.5)*2.;vec2 b=d+w;
-    float S=sc*(.46+.040*max(0.,e-7.));vec3 c=vec3(0.);float W=0.,j=h1(gl_FragCoord.xy)*6.283;if(S<.01)c=seen(d,0.);else{for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,a=float(i)*2.39996+j;float k=sqrt(f);c+=seen(b+vec2(cos(a),sin(a))*k*S*2.,clamp(log2(S*68.*.42),0.,7.))*exp(-f*1.6);W+=exp(-f*1.6);}c/=W;}
+    // close to the patch is worst; the paper sits there. The garden's out where sight is still good
+    float S=sc*mix(.46+.040*max(0.,e-7.),.10+.007*e,smoothstep(0.,1.2,box(d,vec2(${PW / 2}.,${PH / 2}),.12))*smoothstep(8.,15.,e));vec3 c=vec3(0.);float W=0.,j=h1(gl_FragCoord.xy)*6.283;if(S<.01)c=seen(d,0.);else{for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,a=float(i)*2.39996+j;float k=sqrt(f);c+=seen(b+vec2(cos(a),sin(a))*k*S*2.,clamp(log2(S*68.*.42),0.,7.))*exp(-f*1.6);W+=exp(-f*1.6);}c/=W;}
     c*=day;float hole=sc*(1.-smoothstep(edge-2.2,edge+1.1,e));vec3 dk=vec3(.0055,.005,.0065)*(1.+.5*n1(r*.8+T*.12));c=mix(c,dk,hole);
     // what the chip sends: each pixel is either on or off, and the brain joins them up
     if(pr>.001){vec2 p=r/${PIT.toFixed(5)};vec2 h0=hexat(p);float s=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 h=h0+vec2(x,y);if(!onchip(h))continue;vec2 q=hexpos(h);float o=smoothstep(.34,.50,inkat(g+q*${PIT.toFixed(5)}/zoom,log2(68.*${PIT.toFixed(5)}*1.25/zoom)));vec2 z=p-q;s+=o*exp(-dot(z,z)*1.25);}
